@@ -4,7 +4,5 @@ A test repo for our group 1!
 
 Hiya gang! This is just a React template for everyone, here's the commands to get it up & running!
 
-```
-git clone https://github.com/naz01235/TripStack-Group1.git
-npm install
-```
+`git clone https://github.com/naz01235/TripStack-Group1.git
+npm install`

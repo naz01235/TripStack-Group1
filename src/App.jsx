@@ -1,8 +1,16 @@
-import { useState } from "react";
 import "./App.css";
+import "./pages/dashboard/dashboard.jsx";
+import "./components/nav/navbar.jsx";
 
 function App() {
-  return;
+  return (
+    <main>
+      <div>
+        <navBar />
+        <Dashboard />
+      </div>
+    </main>
+  );
 }
 
 export default App;
