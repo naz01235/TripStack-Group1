@@ -14,6 +14,8 @@ export default navBar({ onSearch, onNewTrip, onTabSwitch });
     if (onSearch) onSearch(value);
   };
 
+  // need a function to handle a tab changing
+
   return (
     <navBar className="navbar">
       <div className="navbar-inner">
