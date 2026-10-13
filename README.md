@@ -1,8 +1,1 @@
-# Group1Test
-
-A test repo for our group 1!
-
-Hiya gang! This is just a React template for everyone, here's the commands to get it up & running!
-
-`git clone https://github.com/naz01235/TripStack-Group1.git
-npm install`
+# This is a test branch for building a navBar component and button component, it's not finished yet so don't worry and don't merge! :) 
