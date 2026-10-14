@@ -1,0 +1,15 @@
+/* basically just replicate the navBar css, will add tomorrow or today rather lol */
+
+.button-style {
+  background: #ffffff;
+  border: 1px solid #000000;
+  font-size: 0.85rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background-color: #f7f7f7;
+}

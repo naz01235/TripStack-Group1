@@ -1,35 +1,78 @@
-/* fill in css tomorrow */
 .navbar {
   background-color: #ffffff;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 24px;
+  border-bottom: 2px solid #000000;
 }
 
 .navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin: 0 auto;
+  max-width: 1200px;
 }
 
 .nav-left,
 .nav-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .nav-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .nav-main-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .nav-subtitle {
+  font-size: 0.75rem;
+  margin: 0;
+  color: #333333;
 }
 
 .search-box {
+  position: relative;
+  width: 260px; /* change this later to a smaller width */
 }
 
 .search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 10px;
+  border: 1px solid #000000;
+  outline: none;
 }
 
 .search-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%); /* change this later away from a transform */
+  pointer-events: none;
+  font-size: 0.85rem;
 }
 
 .action-btn,
 .tab-btn {
+  background: #ffffff;
+  border: 1px solid #000000;
+  font-size: 0.85rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .action-btn:hover,
@@ -42,10 +85,17 @@
 }
 
 .action-btn {
+  height: 36px;
+  padding: 0 16px;
+  font-weight: 600;
 }
 
 .tab-btn {
+  height: 34px;
+  padding: 0 16px;
 }
 
-.tabs-btn {
+.tabs-row {
+  display: flex;
+  gap: 8px;
 }
