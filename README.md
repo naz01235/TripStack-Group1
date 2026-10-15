@@ -9,11 +9,11 @@ git clone https://github.com/naz01235/TripStack-Group1.git
 npm install
 npm run dev
 ```
+
 # Here is my branch
- added my branch called Patrizia where I am going to push all my work!
 
-# Here is Naz's branch
-Hi My name is Naz!
+added my branch called Tathiana where I am going to push all my work!
 
-# Here is Filipa's Branch
-Testing it out
+# Here is Tathiana's branch
+
+Hi My name is Tathiana!
