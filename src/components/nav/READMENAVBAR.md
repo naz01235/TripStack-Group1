@@ -1,6 +1,15 @@
+# Hello! Instructions on how to use NavBar, routes & button
+
+Firstly, make sure to install React-router-dom
+
+```
+npm install react-router-dom
+
+```
+
 To use the NavBar inside your file you can do the following, import the custom layout and main config file:
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 import NavBar from "./components/nav/navBar.jsx";
@@ -10,7 +19,7 @@ import NavLayout from "./components/nav/navLayout.jsx";
 To add custom buttons in the NavBar, define an array variable with the name and URL path parameters of
 the links:
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 
@@ -26,7 +35,7 @@ export default function Users() {
 
 To change the main title or subtitle, target the ".nav-title":
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 <div className="nav-title">
@@ -41,7 +50,7 @@ this so refactoring is welcome but as of now, I think this is okay to match our 
 
 To add the button, drop this function inside your file:
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 const handleButtonClick = () => {
@@ -51,7 +60,7 @@ const handleButtonClick = () => {
 
 And then call this function inside your main or body etc inside your file
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 
@@ -61,7 +70,7 @@ And then call this function inside your main or body etc inside your file
 
 Here is a full example of using the NavBar & button in a new file.
 
-###EXAMPLE
+### EXAMPLE
 
 ```
 
@@ -103,9 +112,12 @@ export default function NewPage() {
 
 ```
 
-TDLR if you want to use these:
-You import NavBar and NavLayout
-You need an array and routes for new buttons
+## TLDR if you want to use these:
 
-You need to declare a button function handler
-You need to call the function
+- You import NavBar and NavLayout
+
+- You need an array and routes for new **NAV** buttons
+
+- You need to declare a button function handler
+
+- You need to call the function
