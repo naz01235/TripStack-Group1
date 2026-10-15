@@ -4,22 +4,9 @@
   width: 100%;
   padding: 14px 24px;
   border-bottom: 2px solid #000000;
-}
-
-.navbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
-  margin: 0 auto;
-  max-width: 1200px;
-}
-
-.nav-left,
-.nav-right {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
 .nav-title {
@@ -28,76 +15,68 @@
   gap: 2px;
 }
 
-.nav-main-title {
+.nav-title h1 {
   margin: 0;
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1;
 }
 
-.nav-subtitle {
+.nav-title p {
   font-size: 0.75rem;
   margin: 0;
   color: #333333;
 }
 
-.search-box {
-  position: relative;
-  width: 260px; /* change this later to a smaller width */
+.nav-links {
+  display: flex;
+  gap: 8px;
 }
 
-.search-input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 36px;
-  padding: 0 32px 0 10px;
-  border: 1px solid #000000;
-  outline: none;
-}
-
-.search-icon {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%); /* change this later away from a transform */
-  pointer-events: none;
-  font-size: 0.85rem;
-}
-
-/* overriding the automatice blue on navlinks to match wireframe & they look ugly with default YUCK */
-.tab-btn,
-.tab-btn:visited {
+.nav-item {
   background: #ffffff;
   border: 1px solid #000000;
-  text-decoration: none; /* gets rid of ugly underline on links */
-  box-sizing: border-box;
-  padding: 0 16px;
-  height: 34px;
-  font-size: 0.85rem;
-  display: inline-flex;
-  cursor: pointer;
-  color: #000000; /* overrides the blue colour on the navlinks */
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-.tab-btn:hover {
-  background-color: #f7f7f7;
   color: #000000;
+  padding: 0 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  justify-content: center;
+  align-items: center;
+  height: 34px;
+  text-decoration: none;
 }
 
-.tab-btn.active {
+.nav-item:active {
   background-color: #eaeaea;
   font-weight: 700;
 }
 
-.tab-btn {
-  height: 34px;
-  padding: 0 16px;
+.nav-item:hover {
+  background-color: #dedddd;
 }
 
-.tabs-row {
+.search-box {
   display: flex;
-  gap: 8px;
+  width: 240px; /* change this later to a smaller width */
+  align-items: center;
+  border: 1px solid #000000;
+  padding-right: 10px; /* change this later if it doesn't look right*/
+}
+
+.search-box input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  border: none;
+  outline: none;
+}
+
+.search-box span {
+  font-size: 0.85rem;
+  user-select: none;
+  pointer-events: none;
 }

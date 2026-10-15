@@ -1,1 +1,0 @@
-# This is a test branch for building a navBar component and button component so I can test/play with our layout according to Tatiana's wireframe, it's not finished yet so don't worry and don't merge!:)

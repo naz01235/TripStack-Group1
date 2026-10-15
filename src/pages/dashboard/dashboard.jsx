@@ -3,7 +3,7 @@ import React from "react";
 export default function Dashboard() {
   return (
     <header>
-      <NavBar onSearch={handleSearch} />
+      <h1>Dashboard placeholder</h1>
     </header>
   );
 }
