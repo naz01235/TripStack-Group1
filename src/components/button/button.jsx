@@ -1,4 +1,4 @@
-import Button from "./buttonStyle.css";
+import "./buttonStyle.css";
 
 export default function Button({ children, onClick, type = "button" }) {
   return (

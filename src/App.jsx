@@ -1,27 +1,43 @@
 import "./App.css";
+import React, { useState } from "react";
+import Button from "./components/button/button.jsx";
 import Dashboard from "./pages/dashboard/dashboard.jsx";
-import NavBar from "./components/nav/navbar.jsx";
-// had button & dashboard here but removed for now to test just the navBar
-// and button was affecting the nav displaying, will fix later
 
-// navbar with these specific tabs are here atm for presentation purposes
-// but they will be on the actual dashboard page
-function App() {
-  const handleSearch = (query) => console.log("Searching for:", query);
-  const handleNewTrip = () => console.log("Create New Trip clicked!");
-  const handleTabSwitch = (tab) => console.log("Switched to tab:", tab);
+import NavBar from "./components/nav/navbar.jsx";
+import AllTripsPage from "./pages/AllTrips/AllTripsPage.jsx";
+import UpcomingPage from "./pages/upcoming/UpcomingPage.jsx";
+import PastPage from "./pages/PastPage/PastPage.jsx";
+import NewTripPage from "./pages/newTrip/NewTripPage.jsx";
+
+export default function App() {
+  const handleSearch = (query) => console.log("Searching:", query);
+  const handleButtonClick = (button) => console.log("Clicked button!", button);
+  const [activeTab, setActiveTab] = useState("All Trips");
+
+  // will change away from useState to Outlet later
+  const tabViews = {
+    "All Trips": <AllTripsPage />,
+    Upcoming: <UpcomingPage />,
+    Past: <PastPage />,
+    "New Trip": <NewTripPage />,
+  };
 
   return (
     <main>
       <div>
         <NavBar
           onSearch={handleSearch}
-          onNewTrip={handleNewTrip}
-          onTabSwitch={handleTabSwitch}
+          onTabSwitch={(tab) => setActiveTab(tab)} // remove this later
         />
+      </div>
+
+      <div className="page-content-area" style={{ marginTop: "20px" }}>
+        {tabViews[activeTab]}
+      </div>
+
+      <div style={{ marginTop: "20px" }}>
+        <Button onClick={handleButtonClick}>Click me!</Button>
       </div>
     </main>
   );
 }
-
-export default App;

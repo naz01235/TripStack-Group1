@@ -64,30 +64,32 @@
   font-size: 0.85rem;
 }
 
-.action-btn,
-.tab-btn {
+/* overriding the automatice blue on navlinks to match wireframe & they look ugly with default YUCK */
+.tab-btn,
+.tab-btn:visited {
   background: #ffffff;
   border: 1px solid #000000;
+  text-decoration: none; /* gets rid of ugly underline on links */
+  box-sizing: border-box;
+  padding: 0 16px;
+  height: 34px;
   font-size: 0.85rem;
+  display: inline-flex;
   cursor: pointer;
+  color: #000000; /* overrides the blue colour on the navlinks */
   align-items: center;
   justify-content: center;
   white-space: nowrap;
 }
 
-.action-btn:hover,
 .tab-btn:hover {
   background-color: #f7f7f7;
+  color: #000000;
 }
 
 .tab-btn.active {
   background-color: #eaeaea;
-}
-
-.action-btn {
-  height: 36px;
-  padding: 0 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tab-btn {

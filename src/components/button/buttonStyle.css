@@ -1,6 +1,4 @@
-/* basically just replicate the navBar css, will add tomorrow or today rather lol */
-
-.button-style {
+.custom-btn {
   background: #ffffff;
   border: 1px solid #000000;
   font-size: 0.85rem;
@@ -10,6 +8,15 @@
   white-space: nowrap;
 }
 
-.button:hover {
+.custom-btn:hover {
   background-color: #f7f7f7;
+}
+
+.custom-btn.active {
+  background-color: #eaeaea;
+}
+
+.custom-btn {
+  height: 34px;
+  padding: 0 16px;
 }

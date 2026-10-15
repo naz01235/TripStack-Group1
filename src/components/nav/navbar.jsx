@@ -1,11 +1,9 @@
 import React, { useState } from "react";
+import { NavLink } from "react-router-dom";
 import "./navBar.css";
 
-export default function NavBar({ onSearch, onNewTrip, onTabSwitch }) {
+export default function NavBar({ onSearch }) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState("All Trips");
-
-  const tabs = ["All Trips", "Upcoming", "Past"];
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -13,10 +11,12 @@ export default function NavBar({ onSearch, onNewTrip, onTabSwitch }) {
     if (onSearch) onSearch(value);
   };
 
-  const handleTabClick = (tab) => {
-    setActiveTab(tab);
-    if (onTabSwitch) onTabSwitch(tab);
-  };
+  const tabs = [
+    { name: "All Trips", path: "/all-trips" },
+    { name: "Upcoming", path: "/upcoming" },
+    { name: "Past", path: "/past" },
+    { name: "New Trip", path: "/new-trip" },
+  ];
 
   return (
     <nav className="navbar">
@@ -30,14 +30,13 @@ export default function NavBar({ onSearch, onNewTrip, onTabSwitch }) {
 
         <div className="tabs-row">
           {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              className={`tab-btn ${activeTab === tab ? "active" : ""}`} // ternary will be changed later, wouldn't work with consts but I hate ternary's/not readable enough
-              onClick={() => handleTabClick(tab)}
+            <NavLink
+              key={tab.name}
+              to={tab.path}
+              className={({ isAcive }) => "tab-btn" + (isAcive ? "active" : "")} // going to change this! couldn't get it to work without a ternary - so isn't very readable atm
             >
-              {tab}
-            </button>
+              {tab.name}
+            </NavLink>
           ))}
         </div>
 
@@ -54,14 +53,10 @@ export default function NavBar({ onSearch, onNewTrip, onTabSwitch }) {
               🔍
             </span>
           </div>
-
-          <button type="button" className="action-btn" onClick={onNewTrip}>
-            New Trip
-          </button>
         </div>
       </div>
     </nav>
   );
 }
 
-// this code hated me, had to put it in return which I didn't realise :'(
+// this code hated me
