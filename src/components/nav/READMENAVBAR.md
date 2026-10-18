@@ -1,4 +1,10 @@
-To use the NavBar inside your file you can do the following, import the custom layout and main config file:
+To use the NavBar inside your file you can do the following:
+
+```
+npm install lucide-react
+```
+
+Secondly, import the custom layout and main navBar file:
 
 ###EXAMPLE
 
@@ -105,7 +111,7 @@ export default function NewPage() {
 
 TDLR if you want to use these:
 You import NavBar and NavLayout
-You need an array and routes for new buttons
+You need an array and routes for new buttons inside the navbar
 
 You need to declare a button function handler
 You need to call the function
