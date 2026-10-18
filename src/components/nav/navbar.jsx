@@ -1,9 +1,35 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 import "./navBar.css";
 
-export default function NavBar({ links = [] }) {
+export default function NavBar() {
+  const location = useLocation();
+
+  const dashboardTabs = [
+    {
+      name: "Dashboard",
+      path: "/",
+      name: "Trips",
+      path: "/trips",
+    },
+  ];
+
+  const tripTabs = [
+    {
+      name: "All trips",
+      path: "/trips",
+      name: "Upcoming",
+      path: "/trips/upcoming",
+      name: "Past",
+      path: "/trips/past",
+      name: "New Trips",
+      path: "/trips/newtrips",
+    },
+  ];
+
+  const showTripTabs = location.pathname.startsWith("/trips");
+
   return (
     <nav className="navbar" role="navigation" aria-label="main navigation">
       <div className="nav-title">
@@ -36,5 +62,4 @@ export default function NavBar({ links = [] }) {
     </nav>
   );
 }
-// don't know the sensibility in using an emoji thingy for the maginifer glass in search bar, will research other ways to implement
 // going to try lucide-react

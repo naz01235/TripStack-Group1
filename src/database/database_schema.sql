@@ -8,7 +8,7 @@ USE TripStack;
 CREATE TABLE users (
 	user_id INT AUTO_INCREMENT PRIMARY KEY,
 	name VARCHAR(100) NOT NULL,
-	email VARCHAR() NOT NULL,
+	email VARCHAR(250) NOT NULL UNIQUE,
 );
 
 CREATE TABLE trips (
@@ -32,6 +32,7 @@ CREATE TABLE trip_collaborators (
 CREATE TABLE board_items (
 	item_id AUTO_INCREMENT PRIMARY KEY, 
 	trip_id INT NOT NULL,
+	user_id INT NOT NULL,
 	category ENUM('Dining', 'Stay', 'Flight', 'Transport') NOT NULL,
 	title VARCHAR(200) NULL,
 	description TEXT NULL,
@@ -39,6 +40,7 @@ CREATE TABLE board_items (
 	media_url TEXT NULL,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
 	FOREIGN KEY (trip_id) REFERENCES trips(trip_id)
+	FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
 
 CREATE TABLE flight_details (

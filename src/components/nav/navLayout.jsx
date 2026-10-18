@@ -5,8 +5,10 @@ import NavBar from "./navbar.jsx";
 export default function NavLayout({ links }) {
   return (
     <div>
-      <NavBar links={links} />
-      <main style={{ marginTop: "20px", margin: "0 auto", maxWidth: "1200px" }}>
+      <NavBar />
+      <main
+        style={{ margin: "20px 0 auto", maxWidth: "1200px", padding: "0 20px" }}
+      >
         <Outlet />
       </main>
     </div>
