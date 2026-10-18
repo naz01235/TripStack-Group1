@@ -7,28 +7,18 @@ export default function NavBar() {
   const location = useLocation();
 
   const dashboardTabs = [
-    {
-      name: "Dashboard",
-      path: "/",
-      name: "Trips",
-      path: "/trips",
-    },
+    { name: "Dashboard", path: "/" },
+    { name: "Trips", path: "/trips" },
   ];
 
   const tripTabs = [
-    {
-      name: "All trips",
-      path: "/trips",
-      name: "Upcoming",
-      path: "/trips/upcoming",
-      name: "Past",
-      path: "/trips/past",
-      name: "New Trips",
-      path: "/trips/newtrips",
-    },
+    { name: "All trips", path: "/trips" },
+    { name: "Upcoming", path: "/trips/upcoming" },
+    { name: "Past", path: "/trips/past" },
+    { name: "New Trips", path: "/trips/newtrips" },
   ];
 
-  const showTripTabs = location.pathname.startsWith("/trips");
+  const isOnTrips = location.pathname.startsWith("/trips");
 
   return (
     <nav className="navbar" role="navigation" aria-label="main navigation">
@@ -38,17 +28,38 @@ export default function NavBar() {
       </div>
 
       <div className="nav-links">
-        {links.map((link) => (
+        {dashboardTabs.map((link) => (
           <NavLink
             key={link.path}
             to={link.path}
             className={({ isActive }) =>
-              isActive ? "nav-item active" : "nav-item"
+              isActive || (link.path === "/trips" && isOnTrips)
+                ? "nav-item active"
+                : "nav-item"
             }
+            end={link.path === "/"}
           >
             {link.name}
           </NavLink>
         ))}
+
+        {isOnTrips && (
+          <>
+            <span className="nav-divider">|</span>
+            {tripTabs.map((subLink) => (
+              <NavLink
+                key={subLink.path}
+                to={subLink.path}
+                className={({ isActive }) =>
+                  isActive ? "nav-item active" : "nav-item"
+                }
+                end={subLink.path === "/trips"}
+              >
+                {subLink.name}
+              </NavLink>
+            ))}
+          </>
+        )}
       </div>
 
       <div className="search-box">
@@ -62,4 +73,3 @@ export default function NavBar() {
     </nav>
   );
 }
-// going to try lucide-react

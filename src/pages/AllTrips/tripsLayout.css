@@ -1,0 +1,39 @@
+.trips-layout-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sub-nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.sub-nav-item {
+  background: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 0 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  justify-content: center;
+  align-items: center;
+  height: 34px;
+  text-decoration: none;
+}
+
+.sub-nav-item:active {
+  background-color: #eaeaea;
+  font-weight: 700;
+}
+
+.sub-nav-item:hover {
+  background-color: #dedddd;
+}
+
+.trips-tab-viewport {
+  margin-top: 0.4rem;
+}
