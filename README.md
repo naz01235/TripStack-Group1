@@ -18,6 +18,10 @@ added my branch called Patrizia where I am going to push all my work!
 
 Hi My name is Naz!
 
+# Here is Steph's branch
+
+Hellooooooo! I'm currently listening to Dive by Nirvana :P and I endeavour to code despite my melting brain lol
+
 # Here is Filipa's Branch
 
 Testing it out
