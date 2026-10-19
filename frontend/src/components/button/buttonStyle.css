@@ -1,0 +1,22 @@
+.custom-btn {
+  background: #ffffff;
+  border: 1px solid #000000;
+  font-size: 0.85rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.custom-btn:hover {
+  background-color: #dedddd;
+}
+
+.custom-btn.active {
+  background-color: #eaeaea;
+}
+
+.custom-btn {
+  height: 34px;
+  padding: 0 16px;
+}
