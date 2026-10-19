@@ -3,11 +3,13 @@ import React from "react";
 import { Routes, Route } from "react-router-dom";
 import NavLayout from "./components/nav/navLayout.jsx";
 import Home from "./pages/homePage/home.jsx";
-import TripsLayout from "./pages/AllTrips/tripsLayout.jsx";
 import AllTripsPage from "./pages/AllTrips/AllTripsPage.jsx";
 import UpcomingPage from "./pages/upcoming/UpcomingPage.jsx";
 import PastTrips from "./pages/PastPage/PastPage.jsx";
-import NewTrip from "./pages/newTrip/NewTripPage.jsx";
+import NewTripPage from "./pages/newTrip/NewTripPage.jsx";
+import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
+import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
+import AddStackPage from "./pages/addStack/addStackPage.jsx";
 
 export default function App() {
   return (
@@ -15,12 +17,19 @@ export default function App() {
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
 
-        <Route path="/trips" element={<TripsLayout />}>
+        <Route path="/trips">
           <Route index element={<AllTripsPage />} />
 
-          <Route path="upcoming" element={<UpcomingPage />} />
-          <Route path="past" element={<PastTrips />} />
-          <Route path="new" element={<NewTrip />} />
+          <Route path="/trips/upcoming" element={<UpcomingPage />} />
+          <Route path="/trips/past" element={<PastTrips />} />
+          <Route path="/trips/new" element={<NewTripPage />} />
+        </Route>
+
+        <Route path="/boards">
+          <Route index element={<TripBoardsPage />} />
+
+          <Route path="/boards/addflight" element={<AddFlightPage />} />
+          <Route path="/boards/addstack" element={<AddStackPage />} />
         </Route>
       </Route>
     </Routes>
