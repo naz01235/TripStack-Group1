@@ -1,3 +1,6 @@
+import { useState } from "react"
+import AddDiscovery from './AddDiscovery.jsx'
+import GetDiscovery from './GetDiscovery.jsx'
 import "./App.css";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
@@ -11,6 +14,14 @@ import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 
+function App() {
+  return (
+    <div>
+      <AddDiscovery/>
+      <GetDiscovery/>
+    </div>
+  );
+}
 export default function App() {
   return (
     <Routes>
