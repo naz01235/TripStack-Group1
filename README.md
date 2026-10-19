@@ -19,7 +19,9 @@ added my branch called Patrizia where I am going to push all my work!
 Hi My name is Naz!
 
 # Here is Steph's branch
+
 Hellooooooo! I'm currently listening to Dive by Nirvana :P and I endeavour to code despite my melting brain lol
+
 # Here is Filipa's Branch
 
 Testing it out
@@ -47,4 +49,4 @@ Most travel apps start with the itinerary. TripStack starts with the inspiration
 - See everything associated with a trip in one visual overview
 - Select the ideas they want to include in their trip and update
 - View selected ideas in a future itinerary
-Testing it out
+  Testing it out
