@@ -99,7 +99,7 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
   }
 });
 
-// POST CODE for Microlink API, scraps data from links and shows thumbails, needed for add stack
+// POST CODE for Microlink API, scraps data from links and shows thumbails, needed for add stack & boards
 (api.post("/api/trips/:tripId/stacks"),
   async (req, res) => {
     const { tripId } = req.params;
@@ -159,7 +159,20 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
 
 // POST CODE for add flight, changed from Amadeus to duffel API because it's free
 
-// DELETE CODE to remove a board item & its data
+// DELETE CODE to remove a board item
+api.delete("api/board-items/:itemId", async (req, res) => {
+  const { itemId } = req.params;
+
+  try {
+    await pool
+      .promise()
+      .query("DELETE FROM board_items WHERE item_id = ?", [itemId]);
+    return res.status(200).json({ message: "Card deleted successfully" });
+  } catch {
+    console.error("Error process deletion query:", error.message);
+    return res.status().json({ error: "Failed to delete board item" });
+  }
+});
 
 api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);
