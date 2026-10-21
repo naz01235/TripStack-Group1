@@ -1,0 +1,31 @@
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  justify-content: space-between;
+  padding: 12px;
+  min-height: 160px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #000000;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #000000;
+  border-top: 1px solid #000000;
+  margin-top: 8px;
+  padding-top: 5px;
+  font-size: 10px;
+}
