@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Bed, Car, Compass, FileText, Plane, Utensils } from "lucide-react";
 import styles from "./tripCard.css";
 
@@ -13,5 +13,12 @@ const icons_linked = {
 };
 
 export default function TripCard(item, onDelete, onEdit) {
+  // add params
+  const {} = item;
+  // put initial state and setter here later
+  const [] = useState(false);
+
+  // formate dates to match wireframe and look nicer
+  // should go header -> badge -> actionButtons -> if onClick for onDelete & onEdit
   return;
 }
