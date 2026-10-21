@@ -152,12 +152,109 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
         created_at: new Date(),
       });
     } catch (error) {
-      console.log("", error.message);
-      return res.status(500).json({});
+      console.log("Error inserting new stack data:", error.message);
+      return res.status(500).json({ error: "Saving new stack data failed" });
     }
   });
 
 // POST CODE for add flight, changed from Amadeus to duffel API because it's free
+api.post("/api/trips/:tripId/flights", async (req, res) => {
+  const { tripId } = req.params;
+  const { originCode, destinationCode, departureCode, passengerCount, userId } =
+    req.body;
+
+  try {
+    let flightNumber = "DF-77";
+    let description = "Flight search from ${originCode} to ${destinationCode}";
+
+    // api test request using api token
+    if (process.env.DUFFEL_API_KEY) {
+      try {
+        const response = await fetch("https://duffel.com", {
+          method: "POST",
+          headers: {
+            Authorisation: `Bearer ${process.env.DUFFEL_API_KEY}`,
+            "Duffel-Version": "v2",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            data: {
+              slices: [
+                {
+                  origin: originCode,
+                  destination: destinationCode,
+                  departure_date: departureCode,
+                },
+              ],
+              passengers: Array(passengerCount || 1).fill({ type: "adult" }),
+              cabin_class: "economy",
+            },
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data.data?.offers?.length > 0) {
+          const firstOffer = data.data.offers[0];
+          flightNumber =
+            firstOffer.allowed_passenger_identity_documents?.[0] ||
+            "DF-${100 + Math.random() * 900)}";
+          description =
+            "Best test offer: £${firstOffer.total_amount} through ${firstOffer.owner.name}";
+        }
+      } catch (apiErr) {
+        console.warn(
+          "Could not fetch Duffel api data, default test values will be used:",
+          apiErr.message,
+        );
+      }
+    }
+
+    // reference to params in board table in db
+    const [boardResult] = await pool
+      .promise()
+      .query('INSERT INTO board_items () VALUES (?, ?, "Flight", ?, ?)', [
+        tripId,
+        userId || 1,
+        "Flight route to $destinationCode",
+        description,
+      ]);
+
+    const newItemId = boardResult.insertId;
+
+    await pool
+      .promise()
+      .query(
+        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
+        [
+          newItemId,
+          flightNumber,
+          originCode,
+          destinationCode,
+          departureDate,
+          departureDate,
+        ],
+      );
+
+    return res.status(201).json({
+      item_id: newItemId,
+      trip_id: parseInt(tripId),
+      category: "Flight",
+      title: "Flight route to ${destinationCode}",
+      description,
+      flight_number: flightNumber,
+      departure_airport: originCode,
+      arrival_airport: destinationCode,
+      created_at: new Date(),
+    });
+  } catch (error) {
+    console.error(
+      "Duffel or database has failed transaction process:",
+      error.message,
+    );
+    return res.status(500).json({ error: "Processing flight data failed" });
+  }
+});
 
 // DELETE CODE to remove a board item
 api.delete("api/board-items/:itemId", async (req, res) => {
