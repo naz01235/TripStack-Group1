@@ -160,8 +160,14 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
 // POST CODE for add flight, changed from Amadeus to duffel API because it's free
 api.post("/api/trips/:tripId/flights", async (req, res) => {
   const { tripId } = req.params;
-  const { originCode, destinationCode, departureCode, passengerCount, userId } =
-    req.body;
+  const {
+    originCode,
+    destinationCode,
+    departureDate,
+    departureCode,
+    passengerCount,
+    userId,
+  } = req.body;
 
   try {
     let flightNumber = "DF-77";
@@ -213,27 +219,23 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
     // reference to params in board table in db
     const [boardResult] = await pool
       .promise()
-      .query('INSERT INTO board_items () VALUES (?, ?, "Flight", ?, ?)', [
-        tripId,
-        userId || 1,
-        "Flight route to $destinationCode",
-        description,
-      ]);
+      .query(
+        'INSERT INTO board_items (trip_id, user_id, category, title, description) VALUES (?, ?, "Flight", ?, ?)',
+        [
+          tripId,
+          userId || 1,
+          "Flight route to ${destinationCode}",
+          description,
+        ],
+      );
 
     const newItemId = boardResult.insertId;
 
     await pool
       .promise()
       .query(
-        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
-        [
-          newItemId,
-          flightNumber,
-          originCode,
-          destinationCode,
-          departureDate,
-          departureDate,
-        ],
+        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?)",
+        [newItemId, flightNumber, originCode, destinationCode, departureDate],
       );
 
     return res.status(201).json({
