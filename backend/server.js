@@ -161,17 +161,17 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
 api.post("/api/trips/:tripId/flights", async (req, res) => {
   const { tripId } = req.params;
   const {
-    originCode,
-    destinationCode,
-    departureDate,
-    departureCode,
-    passengerCount,
+    originCode, // From: "London" on wireframe
+    destinationCode, // To: "Tokyo" on wireframe
+    departureDate, // From Date: "2026-10-12" remember dates are the other way around ME
+    returnDate, // To Date: "2026-10-22"
+    notes, // Notes box
     userId,
   } = req.body;
 
   try {
     let flightNumber = "DF-77";
-    let description = "Flight search from ${originCode} to ${destinationCode}";
+    let apiDescription = `Flight search from ${originCode} to ${destinationCode}`; // Fixed: Changed to backticks
 
     // api test request using api token
     if (process.env.DUFFEL_API_KEY) {
@@ -179,7 +179,7 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
         const response = await fetch("https://duffel.com", {
           method: "POST",
           headers: {
-            Authorisation: `Bearer ${process.env.DUFFEL_API_KEY}`,
+            Authorization: `Bearer ${process.env.DUFFEL_API_KEY}`,
             "Duffel-Version": "v2",
             "Content-Type": "application/json",
           },
@@ -189,10 +189,15 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
                 {
                   origin: originCode,
                   destination: destinationCode,
-                  departure_date: departureCode,
+                  departure_date: departureDate,
+                },
+                {
+                  origin: destinationCode,
+                  destination: originCode,
+                  departure_date: returnDate,
                 },
               ],
-              passengers: Array(passengerCount || 1).fill({ type: "adult" }),
+              passengers: [{ type: "adult" }],
               cabin_class: "economy",
             },
           }),
@@ -204,9 +209,8 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
           const firstOffer = data.data.offers[0];
           flightNumber =
             firstOffer.allowed_passenger_identity_documents?.[0] ||
-            "DF-${100 + Math.random() * 900)}";
-          description =
-            "Best test offer: £${firstOffer.total_amount} through ${firstOffer.owner.name}";
+            `DF-${Math.floor(100 + Math.random() * 900)}`; // Fixed: Changed to backticks & removed stray )
+          apiDescription = `Best test offer: £${firstOffer.total_amount} through ${firstOffer.owner.name}`; // Fixed: Changed to backticks
         }
       } catch (apiErr) {
         console.warn(
@@ -216,6 +220,10 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
       }
     }
 
+    const mergedDescription = notes
+      ? `${notes} (${apiDescription})`
+      : apiDescription; // Fixed: Changed to backticks
+
     // reference to params in board table in db
     const [boardResult] = await pool
       .promise()
@@ -224,8 +232,8 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
         [
           tripId,
           userId || 1,
-          "Flight route to ${destinationCode}",
-          description,
+          `Flight route to ${destinationCode}`,
+          mergedDescription,
         ],
       );
 
@@ -234,16 +242,23 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
     await pool
       .promise()
       .query(
-        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?)",
-        [newItemId, flightNumber, originCode, destinationCode, departureDate],
+        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
+        [
+          newItemId,
+          flightNumber,
+          originCode,
+          destinationCode,
+          departureDate,
+          returnDate,
+        ],
       );
 
     return res.status(201).json({
       item_id: newItemId,
       trip_id: parseInt(tripId),
       category: "Flight",
-      title: "Flight route to ${destinationCode}",
-      description,
+      title: `Flight route to ${destinationCode}`, // Fixed: Changed to backticks
+      description: mergedDescription,
       flight_number: flightNumber,
       departure_airport: originCode,
       arrival_airport: destinationCode,
@@ -266,6 +281,10 @@ api.delete("api/board-items/:itemId", async (req, res) => {
     await pool
       .promise()
       .query("DELETE FROM board_items WHERE item_id = ?", [itemId]);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Board item cannot be found" });
+    }
     return res.status(200).json({ message: "Card deleted successfully" });
   } catch {
     console.error("Error process deletion query:", error.message);

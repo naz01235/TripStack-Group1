@@ -18,7 +18,7 @@ export default function TripCard(item, onDelete, onEdit) {
   // put initial state and setter here later
   const [] = useState(false);
 
-  // formate dates to match wireframe and look nicer
+  // format dates to match wireframe and look nicer
   // should go header -> badge -> actionButtons -> if onClick for onDelete & onEdit
   return;
 }
