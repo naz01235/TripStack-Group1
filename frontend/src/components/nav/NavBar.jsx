@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Search } from "lucide-react";
+import {SearchBar} from "../SearchBar.jsx"
 import "./navBar.css";
 
 export default function NavBar() {
@@ -36,6 +36,45 @@ export default function NavBar() {
       </div>
 
       <div className="nav-links">
+
+        {isOnTrips && (
+          <>
+            {tripTabs.map((subLink) => (
+              <NavLink
+              key={subLink.path}
+              to={subLink.path}
+              className={({ isActive }) =>
+                isActive ? "nav-item active" : "nav-item"
+            }
+            end={subLink.path === "/trips"}
+            >
+                {subLink.name}
+              </NavLink>
+            ))}
+           <span className="nav-divider">|</span>
+
+          </>
+        )}
+
+        {isOnBoards && (
+          <>
+            {boardTabs.map((subLink) => (
+              <NavLink
+              key={subLink.path}
+              to={subLink.path}
+              className={({ isActive }) =>
+                isActive ? "nav-item active" : "nav-item"
+            }
+            end={subLink.path === "/boards"}
+            >
+                {subLink.name}
+              </NavLink>
+            ))}
+            <span className="nav-divider">|</span>
+
+          </>
+        )}
+        
         {dashboardTabs.map((link) => (
           <NavLink
             key={link.path}
@@ -52,52 +91,10 @@ export default function NavBar() {
             {link.name}
           </NavLink>
         ))}
-
-        {isOnTrips && (
-          <>
-            <span className="nav-divider">|</span>
-            {tripTabs.map((subLink) => (
-              <NavLink
-                key={subLink.path}
-                to={subLink.path}
-                className={({ isActive }) =>
-                  isActive ? "nav-item active" : "nav-item"
-                }
-                end={subLink.path === "/trips"}
-              >
-                {subLink.name}
-              </NavLink>
-            ))}
-          </>
-        )}
-
-        {isOnBoards && (
-          <>
-            <span className="nav-divider">|</span>
-            {boardTabs.map((subLink) => (
-              <NavLink
-                key={subLink.path}
-                to={subLink.path}
-                className={({ isActive }) =>
-                  isActive ? "nav-item active" : "nav-item"
-                }
-                end={subLink.path === "/boards"}
-              >
-                {subLink.name}
-              </NavLink>
-            ))}
-          </>
-        )}
       </div>
 
-      <div className="search-box">
-        <Search className="search-icon" size={20} aria-hidden="true" />
-        <input
-          type="text"
-          placeholder="Search your adventures"
-          aria-label="Search your adventures"
-        />
-      </div>
+        <SearchBar />
+
     </nav>
   );
 }
