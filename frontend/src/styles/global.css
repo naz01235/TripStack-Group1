@@ -1,0 +1,83 @@
+/* TripStack global styles
+   Import the shared variables, then define browser-wide defaults.
+*/
+
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: var(--font-large);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--color-primary);
+}

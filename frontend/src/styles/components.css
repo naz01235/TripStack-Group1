@@ -1,0 +1,53 @@
+/* TripStack reusable component styles
+   Use these classes for common buttons, fields, cards, chips and images.
+*/
+
+/* Buttons */
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs, selects and text areas */
+.input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--color-text-primary);
+  background: var(--input-background);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Cards */

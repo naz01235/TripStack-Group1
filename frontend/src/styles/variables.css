@@ -1,0 +1,86 @@
+/* TripStack design variables
+   This file contains the shared values used throughout the UI.
+   Current brand greens: forest green and sage green.
+*/
+
+:root {
+  /* Brand colours */
+  --color-forest: #385c29;
+  --color-sage: #9aa15c;
+  --color-dark-walnut: #6e290e;
+
+  /* Background */
+  --color-background: #fdfbf7;
+  --color-surface: #ffffff;
+
+  /* Light theme */
+  --color-primary: var(--color-forest);
+  --color-primary-hover: #2c4721;
+  --color-secondary: var(--color-sage);
+
+  /* Text and borders */
+  --color-text-primary: #2c2621;
+  --color-text-secondary: #62685a;
+  --color-text-placeholder: #a89f95;
+  --input-border: #d2b48c;
+  --divider-border: #e0d7c9;
+  --input-background: #ffffff;
+  --input-focus-border: var(--color-sage);
+
+  /* Feedback */
+  --color-success: #287a45;
+  --color-warning: #946200;
+  --color-error: #b42318;
+  --color-info: #2463a6;
+
+  /* Typography */
+  --font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  --font-small: 12px;
+  --font-body: 14px;
+  --font-medium: 16px;
+  --font-large: 20px;
+  --font-heading: 24px;
+  --font-display: 32px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Shape and elevation */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+/* Dark theme is activated by setting data-theme="dark". */
+[data-theme='dark'] {
+  --color-primary: #9aa15c;
+  --color-primary-hover: #b1b77c;
+  --color-secondary: #b1b77c;
+
+  /* Background */
+  --color-background: #1e231b;
+  --color-surface: #292f25;
+
+  /* Text and borders */
+  --color-text-primary: #f4f5ef;
+  --color-text-secondary: #c4c9bb;
+  --color-border: #535c49;
+  --color-divider: #414a39;
+
+  /* Feedback */
+  --color-success: #78c58d;
+  --color-warning: #ffd166;
+  --color-error: #ff8a80;
+  --color-info: #8cc8ff;
+}
