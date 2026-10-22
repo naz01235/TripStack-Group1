@@ -15,6 +15,7 @@ export default function Home() {
       <main className="main-content">
         <p>Main content placeholder</p>
       </main>
+
     </div>
   );
 }
