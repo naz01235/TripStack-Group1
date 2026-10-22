@@ -55,13 +55,14 @@
 }
 
 .textarea {
-  border: 1px solid #000000;
-  padding: 5px;
+  border: 1px solid var(--input-border);
+  padding: 10px 12px;
   width: 100%;
-  background-color: #ffffff;
+  background: var(--input-background);
   box-sizing: border-box;
   outline: none;
-  font-size: 13px;
+  font-size: var(--font-body);
+  font-family: inherit;
   resize: vertical;
 }
 
