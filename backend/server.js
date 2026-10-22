@@ -82,7 +82,7 @@ api.listen(port, () => {
 });
 
 // GET CODE for trip boards, retrieves info for board items and loads them
-api.get("/api/trips/:tripId/board", async (res, req) => {
+api.get("/api/trips/:tripId/board", async (req, res) => {
   const { tripId } = req.params;
   try {
     const query = `
@@ -92,7 +92,7 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
       WHERE b.trip_id = ? 
       ORDER BY b.created_at DESC
     `;
-    const [rows] = await pool.promise.query(query, [tripId]);
+    const [rows] = await pool.promise().query(query, [tripId]);
     return res.status(200).json(rows);
   } catch (error) {
     console.error("Error retrieving the board records:", error.message);
@@ -100,62 +100,61 @@ api.get("/api/trips/:tripId/board", async (res, req) => {
 });
 
 // POST CODE for Microlink API, scraps data from links and shows thumbails, needed for add stack & boards
-(api.post("/api/trips/:tripId/stacks"),
-  async (req, res) => {
-    const { tripId } = req.params;
-    const { url, category, userId } = req.body;
+api.post("/api/trips/:tripId/stacks", async (req, res) => {
+  const { tripId } = req.params;
+  const { url, category, userId } = req.body;
 
-    try {
-      let title = "Bookmarked link";
-      let description = "No description details passed.";
-      let media_url = null;
+  try {
+    let title = "Bookmarked link";
+    let description = "No description details passed.";
+    let media_url = null;
 
-      if (url) {
-        try {
-          const MicrolinkUrl = "https://microlink.io{encodeURIComponent(url)}";
-          const scraperData = await fetch(microlinkUrl);
-          const scraperRes = await scraperRes.json();
+    if (url) {
+      try {
+        const microlinkUrl = "https://microlink.io{encodeURIComponent(url)}";
+        const scraperData = await fetch(microlinkUrl);
+        const scraperRes = await scraperRes.json();
 
-          if (scraperData.status === "success") {
-            title = scraperData.data.title || title;
-            description = scraperData.data.description || description;
-            media_url = scraperData.data.image?.url || null;
-          }
-        } catch (scrapeErr) {
-          console.warn("Link scraper could not connect");
+        if (scraperData.status === "success") {
+          title = scraperData.data.title || title;
+          description = scraperData.data.description || description;
+          media_url = scraperData.data.image?.url || null;
         }
+      } catch (scrapeErr) {
+        console.warn("Link scraper could not connect");
       }
-
-      const [result] = await pool
-        .promise()
-        .query(
-          "INSERT INTO board_items (trip_id, user_id, category, title, description, source_url, media_url) VALUES (?, ?, ?, ?, ?, ?, ?)",
-          [
-            tripId,
-            userId || 1,
-            category || "Activity",
-            title,
-            description,
-            url || null,
-            media_url,
-          ],
-        );
-
-      return res.status(201).json({
-        item_id: result.insertId,
-        trip_id: parseInt(),
-        category: category || "Activity",
-        title,
-        description,
-        source_url: url || null,
-        media_url,
-        created_at: new Date(),
-      });
-    } catch (error) {
-      console.log("Error inserting new stack data:", error.message);
-      return res.status(500).json({ error: "Saving new stack data failed" });
     }
-  });
+
+    const [result] = await pool
+      .promise()
+      .query(
+        "INSERT INTO board_items (trip_id, user_id, category, title, description, source_url, media_url) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [
+          tripId,
+          userId || 1,
+          category || "Activity",
+          title,
+          description,
+          url || null,
+          media_url,
+        ],
+      );
+
+    return res.status(201).json({
+      item_id: result.insertId,
+      trip_id: parseInt(tripId),
+      category: category || "Activity",
+      title,
+      description,
+      source_url: url || null,
+      media_url,
+      created_at: new Date(),
+    });
+  } catch (error) {
+    console.log("Error inserting new stack data:", error.message);
+    return res.status(500).json({ error: "Saving new stack data failed" });
+  }
+});
 
 // POST CODE for add flight, changed from Amadeus to duffel API because it's free
 api.post("/api/trips/:tripId/flights", async (req, res) => {
@@ -286,7 +285,7 @@ api.delete("api/board-items/:itemId", async (req, res) => {
       return res.status(404).json({ error: "Board item cannot be found" });
     }
     return res.status(200).json({ message: "Card deleted successfully" });
-  } catch {
+  } catch (error) {
     console.error("Error process deletion query:", error.message);
     return res.status().json({ error: "Failed to delete board item" });
   }

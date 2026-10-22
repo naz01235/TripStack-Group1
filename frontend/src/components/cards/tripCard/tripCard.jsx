@@ -12,7 +12,7 @@ const icons_linked = {
   Note: FileText,
 };
 
-export default function TripCard(item, onDelete, onEdit) {
+export default function TripCard({ item, onDelete, onEdit }) {
   // add params
   const {} = item;
   // put initial state and setter here later

@@ -1,0 +1,94 @@
+.boardPageWrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-background);
+}
+
+.boardHeader {
+  display: flex;
+  gap: var(--space-xs);
+  flex-direction: column;
+}
+
+.boardHeader h2 {
+  color: var(--color-text-primary);
+  font-size: var(--font-heading);
+  font-weight: var(--weight-bold);
+  margin: 0;
+}
+
+.boardMetaData {
+  color: var(--color-text-secondary);
+  font-size: var(--font-small);
+  margin: var(--space-xs) 0 0 0;
+}
+
+.boardControlsRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  width: 100%;
+}
+
+.filterPill {
+  background-color: var(--color-surface);
+  border: 1px solid var(--input-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-small);
+  font-weight: var(--weight-medium);
+  padding: 6px var(--space-md);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterPillsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.filterPill.active {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+.filterPill:hover {
+  background-color: var(--color-background);
+  border-color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+}
+
+.boardGridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+
+  align-items: start;
+
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+.emptyBoardNotice {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-xl);
+  border: 2px dashed var(--divider-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 680px) {
+  .boardControlsRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .boardGridContainer {
+    grid-template-columns: 1fr;
+  }
+}
