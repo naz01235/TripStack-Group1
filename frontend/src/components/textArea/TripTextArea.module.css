@@ -1,0 +1,29 @@
+.textareaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs, 4px);
+  width: 100%;
+}
+
+.fieldLabel {
+  color: var(--color-text-primary);
+  font-size: var(--font-small, 12px);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.customTextArea {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+requiredStar {
+  color: (--color-error, #b42318);
+}
+
+.customTextArea:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 2px var(--color-secondary);
+}
