@@ -1,4 +1,3 @@
-import { useState } from "react";
 import AddDiscovery from "./AddDiscovery.jsx";
 import GetDiscovery from "./GetDiscovery.jsx";
 import "./App.css";

@@ -1,0 +1,74 @@
+.container {
+  background-color: #ffffff;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: 15px;
+  border: 1px solid #000000;
+}
+
+.title {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.label {
+  letter-spacing: 0.05rem;
+  color: #000000;
+  text-transform: uppercase;
+  display: block;
+  font-weight: bold;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.fieldGroup {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.input,
+.select {
+  border: 1px solid #000000;
+  padding: 5px;
+  width: 100%;
+  background-color: #ffffff;
+  color: #000000;
+  box-sizing: border-box;
+  outline: none;
+  font-size: 14px;
+}
+
+.input:focus,
+.select:focus {
+  background-color: #385c29;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.submitBtn {
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: bold;
+  padding: 8px 12px;
+  cursor: pointer;
+  letter-spacing: 0.05rem;
+  width: 100%;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.submitBtn:disabled {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  border-color: #9ca3af;
+}
+
+.submitBtn:hover {
+  background-color: #f0f0f0;
+}
