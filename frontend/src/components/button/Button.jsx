@@ -1,11 +1,11 @@
 // import "./buttonStyle.css";
 
 export default function Button({
-  children,
+  children, //The text displayed inside the button
   onClick,
   type = 'button',
   className = '',
-  active = false,
+  active = false, //Indicates whether the category is currently selected
 }) {
   return (
     <button
