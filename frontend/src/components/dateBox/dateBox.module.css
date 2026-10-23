@@ -1,0 +1,35 @@
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 240px;
+  gap: var(--space-xs, 4px);
+}
+
+.fieldLabel {
+  letter-spacing: 0.5px;
+  font-size: var(--font-small, 12px);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  user-select: none;
+  color: var(--color-text-primary);
+}
+
+.requiredStar {
+  color: var(--color-error, #b42318);
+}
+
+.fieldGroup :global(.input) {
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldGroup :global(.input) :focus {
+  border-color: var(--input-focus-border) !important;
+  box-shadow: 0 0 0 2px var(--color-secondary);
+}

@@ -1,7 +1,7 @@
 import React from "react";
-import styles from "./TripTextArea.module.css";
+import "./textArea.css";
 
-export default function TripTextArea({
+export default function TextArea({
   label,
   id,
   value,
@@ -10,19 +10,19 @@ export default function TripTextArea({
   required = false,
 }) {
   return (
-    <div className={styles.TripTextArea}>
-      <label htmlFor={id} className={styles.fieldLabel}>
-        {label} {required && <span className={styles.requiredStar}>*</span>}
+    <div className="TextArea">
+      <label htmlFor={id} className="fieldLabel">
+        {label} {required && <span className="requiredStar">*</span>}
       </label>
 
-      <textarea
+      <textArea
         id={id}
         name={id}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className={styles.customTextarea}
+        className="customTextArea"
       />
     </div>
   );
