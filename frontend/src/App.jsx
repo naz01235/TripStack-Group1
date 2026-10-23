@@ -15,6 +15,7 @@ import AddStackPage from "./pages/addStack/addStackPage.jsx";
 
 export default function App() {
   return (
+
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
@@ -42,3 +43,4 @@ export default function App() {
     </Routes>
   );
 }
+

@@ -1,3 +1,14 @@
+import Button from "../../components/button/Button.jsx";
+import "./NewTripPage.css";
+
 export default function NewTripPage() {
-  return <h2>New Trip placeholder</h2>;
+  return (
+    <div className="new-trip-page">
+      <h2>New Trip</h2>
+
+      <div className="create-trip-button">
+        <Button>Create trip</Button>
+      </div>
+    </div>
+  );
 }
