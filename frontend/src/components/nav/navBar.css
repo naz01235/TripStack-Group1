@@ -64,16 +64,20 @@
     color 0.2s ease;
 }
 
-.nav-item:active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-surface);
+.nav-item.active {
+  background-color: #385C29;
+  border-color: #385C29;
+  color: #FFFFFF;
   font-weight: var(--weight-semibold);
 }
 
-.nav-item:hover {
-  background-color: #dedddd;
+
+  .nav-item:hover {
+  background-color: #9AA15C;
+  border-color: #9AA15C;
+  color: #FFFFFF;
 }
+
 
 .search-box {
   display: flex;
