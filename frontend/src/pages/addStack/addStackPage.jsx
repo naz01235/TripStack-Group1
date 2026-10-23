@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./addStack.module.css";
 import TextArea from "../../components/textArea/textArea";
+import Button from "../../components/button/Button";
 
 export default function AddStackPage() {
   const [description, setDescription] = useState("");
@@ -17,6 +18,8 @@ export default function AddStackPage() {
         placeholder="Add details about your itinerary, packing lists, or important travel highlights..."
         required={true}
       />
+
+      <Button> Create </Button>
     </div>
   );
 }
