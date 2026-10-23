@@ -1,4 +1,8 @@
-import {useState} from "react";
+import React, {useState} from "react";
+import styles from "./addDiscovery.module.css"
+import InputBox from "../../components/inputBox/inputBox";
+import TextArea from "../../components/textArea/textArea";
+
 
 function AddDiscovery () {
     const [discovery, setDiscovery] = useState({   //set the initial state of input to empty
@@ -52,33 +56,42 @@ function AddDiscovery () {
     }
 
 return (
-    <form onSubmit={handleSubmit}>
-        {/* trip id field */}
-        <div>
-        <label htmlFor="trip_id">Trip Id</label>
-            <input 
-                type="number" 
-                id="trip_id" 
-                name="trip_id" 
-                value={discovery.trip_id} 
-                onChange={handleChange} 
+    <form className={styles.container} onSubmit={handleChange}>
+        <div className={styles.header}>
+            <h2>Create a Discovery</h2>
+        </div>
+        {/* <div className={styles.formGrid}> */}
+         {/* trip id field */}   
+        <div className={styles.containerGroup}>
+            <InputBox
+                label="Trip Id"
+                type="number"
+                id="trip_id"
+                name="trip_id"
+                value={discovery.trip_id}
+                onChange={handleChange}
+                placeholder="trip Id"
+                maxLength={9}
                 required
             />
         </div>
+        
         {/* user id field */}
-        <div>
-        <label htmlFor="user_id">User Id</label>
-            <input 
-                type="number" 
-                id="user_id" 
-                name="user_id" 
-                value={discovery.user_id} 
-                onChange={handleChange} 
+        <div  className={styles.containerGroup}>
+            <InputBox
+                label="User Id"
+                type="number"
+                id="user_id"
+                name="user_id"
+                value={discovery.user_id}
+                onChange={handleChange}
+                placeholder="user Id"
+                maxLength={9}
                 required
-            />
+            />    
         </div>
         {/* category field */}
-        <div>
+        <div  className={styles.containerGroup}>
             <label htmlFor="category">Category</label>
             <select 
                 id="category" 
@@ -94,58 +107,63 @@ return (
             </select>
         </div>
         {/* title field */}
-        <div>
-        <label htmlFor="title">Title</label>
-            <input 
-                type="text" 
-                id="title" 
-                name="title" 
-                maxLength="200"
+        <div  className={styles.containerGroup}>
+            <InputBox
+                label="Title"
+                type="text"
+                id="title"
+                name="title"
                 value={discovery.title}
                 onChange={handleChange}
-                // required
-            />
+                placeholder="Title..."
+                maxLength={20}
+                required
+            />    
         </div>
         {/* description field */}
-        <div>
-        <label htmlFor="description">Description</label>
-            <input 
-                type="text" 
-                id="description" 
-                name ="description" 
-                value={discovery.description} 
-                onChange={handleChange} 
-                // required
+        <div  className={styles.containerGroup}>
+            <TextArea
+                label="Description"
+                id="description"
+                name="description"
+                value={discovery.description}
+                onChange={handleChange}
+                placeholder="Insert description here..."
             />
         </div>
+
         {/* link field */}
-        <div>
-            <label htmlFor="source_url">Source URL</label>
-            <input
-            id="source_url"
-            name="source_url"
-            type="url"
-            maxLength="2048"
-            value={discovery.source_url}
-            onChange={handleChange}
-            //   required  
-            />
+        <div  className={styles.containerGroup}>
+            <InputBox
+                label="Source URL"
+                type="url"
+                id="source_url"
+                name="source_url"
+                value={discovery.source_url}
+                onChange={handleChange}
+                placeholder="Link..."
+                maxLength={2048}
+                required
+            />    
         </div>
         {/* photos field */}
-        <div>
-            <label htmlFor="media_url">Media URL</label>
-            <input
-            id="media_url"
-            name="media_url"
-            type="url"
-            maxLength="2048"
-            value={discovery.media_url}
-            onChange={handleChange}
-            //   required
-            />
+        <div  className={styles.containerGroup}>
+            <InputBox
+                label="Media URL"
+                type="url"
+                id="media_url"
+                name="media_url"
+                value={discovery.media_url}
+                onChange={handleChange}
+                placeholder="media url"
+                maxLength={2048}
+                required
+            />    
         </div>
+     {/* </div> */}
         <button type="submit">Submit</button>
     </form>
+
     
 )
 }
