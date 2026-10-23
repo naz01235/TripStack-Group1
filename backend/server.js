@@ -81,8 +81,9 @@ api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);
 });
 
+// commenting this out for now, was testing api's
 // GET CODE for trip boards, retrieves info for board items and loads them
-api.get("/api/trips/:tripId/board", async (req, res) => {
+/*api.get("/api/trips/:tripId/board", async (req, res) => {
   const { tripId } = req.params;
   try {
     const query = `
@@ -293,4 +294,4 @@ api.delete("api/board-items/:itemId", async (req, res) => {
 
 api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);
-});
+}); */
