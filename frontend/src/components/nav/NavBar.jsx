@@ -1,7 +1,7 @@
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import {SearchBar} from "../SearchBar.jsx"
 import "./navBar.css";
+import { SearchBar } from "../searchBar/SearchBar";
 
 export default function NavBar() {
   const location = useLocation();
