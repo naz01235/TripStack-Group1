@@ -1,3 +1,42 @@
+import { useState,useEffect } from "react";
+
 export default function UpcomingPage() {
-  return <h2>Upcoming Trips placeholder</h2>;
+
+  const [upTrips, setUpTrips] = useState([]); 
+
+  useEffect(()=> {
+          const getUpTrip= async () => {
+              try {
+                  const response = await fetch("http://localhost:3000/upcomingtrip");
+                  const data = await response.json();
+                  if (!response.ok) {
+                      throw new Error (
+                          data.message || "Fetching past trips failed"
+                      )};
+                  setUpTrips(data.upTrips)  // see line 96 in server.js 
+                  console.log(data.upTrips)
+              } catch(error) {
+                  console.error("Error fetching past trips:", error.message)
+              }  
+          };
+          getUpTrip()
+      },[]);
+
+  return (
+    <div>
+      <h2>Upcoming Trips List</h2>
+      {upTrips.length=== 0 ? "You don't have any upcoming trip. You need holiday!" :
+        <ol>
+          {upTrips.map((trip) => (
+            <li key={trip.trip_id}>
+              <h3>{trip.destination_name}</h3>
+              <p>Departure: {trip.start_date}</p>
+              <p>Return: {trip.end_date}</p>
+              <p>Description:{trip.description_text}</p>
+            </li>
+          ))}
+        </ol>
+        }
+    </div>
+  );
 }
