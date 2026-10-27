@@ -6,13 +6,13 @@ const mysql = require("mysql2");
 // creating a pool
 const pool = mysql.createPool({
   host: "localhost",
-  user: "root",
-  password: process.env.password,
-  database: "TripStack",
+  user: process.env.user, //add your user to your .env
+  password: process.env.password, //add your password to your .env
+  database: process.env.database, //add your database name to your .env
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  dateStrings: true, //added to normalise DATE from trips table
+  dateStrings: true, //added to normalize DATE from trips table
 });
 
 const port = 3000;
@@ -169,10 +169,9 @@ api.delete("/pasttrip/:id", async (req, res) => {
   const tripId = req.params.id;
 
   try {
-    const [result] = await pool.promise().query(
-      "DELETE FROM trips WHERE trip_id = ?",
-      [tripId]
-    );
+    const [result] = await pool
+      .promise()
+      .query("DELETE FROM trips WHERE trip_id = ?", [tripId]);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
@@ -198,10 +197,9 @@ api.delete("/upcomingtrip/:id", async (req, res) => {
   const tripId = req.params.id;
 
   try {
-    const [result] = await pool.promise().query(
-      "DELETE FROM trips WHERE trip_id = ?",
-      [tripId]
-    );
+    const [result] = await pool
+      .promise()
+      .query("DELETE FROM trips WHERE trip_id = ?", [tripId]);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
@@ -222,11 +220,11 @@ api.delete("/upcomingtrip/:id", async (req, res) => {
 });
 //----------------------------------------------------------
 
-
 api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);
 });
 
+// commenting this out for now, was testing api's
 // GET CODE for trip boards, retrieves info for board items and loads them
 api.get("/api/trips/:tripId/board", async (req, res) => {
   const { tripId } = req.params;
