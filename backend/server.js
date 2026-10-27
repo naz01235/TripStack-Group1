@@ -91,8 +91,8 @@ api.post("/board_items", async (req, res) => {
 
 // ---------------------------------Post request for new trip
 
-api.post("/newtrip", async(req,res) => {
-  const newTrip = req.body
+api.post("/newtrip", async (req, res) => {
+  const newTrip = req.body;
   try {
     const [result] = await pool.promise().query(
       `INSERT INTO trips 
@@ -102,20 +102,19 @@ api.post("/newtrip", async(req,res) => {
         newTrip.destination_name,
         newTrip.start_date || null,
         newTrip.end_date || null,
-        newTrip.description_text
-      ]
+        newTrip.description_text,
+      ],
     );
-    console.log("New Trip detatils:",newTrip);
+    console.log("New Trip detatils:", newTrip);
     return res.status(201).json({
-      message:"New Trip created successfully",
-      id: result.insertId
+      message: "New Trip created successfully",
+      id: result.insertId,
     });
-
-  } catch(error) {
-    console.error("Error creting new trip:", error.message)
+  } catch (error) {
+    console.error("Error creting new trip:", error.message);
     return res.status(500).json({
-      message: "Creating new trip failed"
-    })
+      message: "Creating new trip failed",
+    });
   }
 });
 
