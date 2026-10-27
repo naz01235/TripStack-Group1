@@ -89,6 +89,36 @@ api.post("/board_items", async (req, res) => {
   }
 });
 
+// ---------------------------------Post request for new trip
+
+api.post("/newtrip", async(req,res) => {
+  const newTrip = req.body
+  try {
+    const [result] = await pool.promise().query(
+      `INSERT INTO trips 
+      (destination_name,start_date,end_date,description_text) 
+      VALUES (?,?,?,?)`,
+      [
+        newTrip.destination_name,
+        newTrip.start_date || null,
+        newTrip.end_date || null,
+        newTrip.description_text
+      ]
+    );
+    console.log("New Trip detatils:",newTrip);
+    return res.status(201).json({
+      message:"New Trip created successfully",
+      id: result.insertId
+    });
+
+  } catch(error) {
+    console.error("Error creting new trip:", error.message)
+    return res.status(500).json({
+      message: "Creating new trip failed"
+    })
+  }
+});
+
 // --------------------------------- GET request for past trips
 
 api.get("/pasttrip", async (req, res) => {

@@ -2,7 +2,15 @@ import React, {useState} from "react";
 import styles from "./addDiscovery.module.css"
 import InputBox from "../../components/inputBox/inputBox";
 import TextArea from "../../components/textArea/textArea";
+import Dropdown from "../../components/dropdown/dropDown";
+import Button from "../../components/button/Button";
 
+const categoryOptions = [
+  { label: "Dining", value: "Dining" },
+  { label: "Stay", value: "Stay" },
+  { label: "Flight", value: "Flight" },
+  { label: "Transport", value: "Transport" },
+];
 
 function AddDiscovery () {
     const [discovery, setDiscovery] = useState({   //set the initial state of input to empty
@@ -60,7 +68,6 @@ return (
         <div className={styles.header}>
             <h2>Create a Discovery</h2>
         </div>
-        {/* <div className={styles.formGrid}> */}
          {/* trip id field */}   
         <div className={styles.containerGroup}>
             <InputBox
@@ -92,19 +99,15 @@ return (
         </div>
         {/* category field */}
         <div  className={styles.containerGroup}>
-            <label htmlFor="category">Category</label>
-            <select 
-                id="category" 
-                name="category" 
-                value={discovery.category} 
-                onChange={handleChange} 
+            <Dropdown
+                label="Category"
+                id="category"
+                name ="category"
+                value={discovery.category}
+                onChange={handleChange}
+                options={categoryOptions}
                 required
-            >
-                <option value= "Dining">Dining</option>
-                <option value="Stay">Stay</option>
-                <option value="Flight">Flight</option>
-                <option value="Transport">Transport</option>
-            </select>
+            />
         </div>
         {/* title field */}
         <div  className={styles.containerGroup}>
@@ -160,8 +163,9 @@ return (
                 required
             />    
         </div>
-     {/* </div> */}
-        <button type="submit">Submit</button>
+        <div className={styles.containerGroup}>
+            <Button type="submit">Submit</Button>
+        </div>
     </form>
 
     
