@@ -11,7 +11,8 @@ const pool =mysql.createPool({
     database:'TripStack',
     waitForConnections:true,
     connectionLimit:10,
-    queueLimit:0
+    queueLimit:0,
+    dateStrings:true    //added to normalize DATE from trips table
 });
 
 const port = 3000;
@@ -27,7 +28,7 @@ api.get("/", (req, res) => {
   res.send("My database is working!");
 });
 
-// -------------------------------------------------GET request
+// ---------------------------GET request to retrieve from board items table
 
 api.get("/board_items/:user_id/:trip_id", async(req,res) => {
     try {
@@ -50,7 +51,7 @@ api.get("/board_items/:user_id/:trip_id", async(req,res) => {
     }
 });
 
-// -------------------------------------------------POST request
+// --------------------POST request to insert into board items table
 
 api.post ("/board_items", async(req,res) => {
     const discovery = req.body;
@@ -81,6 +82,48 @@ api.post ("/board_items", async(req,res) => {
             message:"Saving data failed"
         });
     }
+});
+
+// --------------------------------- GET request for past trips
+
+api.get("/pasttrip", async(req,res) => {
+    try {
+      const [rows]= await pool.promise().query (
+        "SELECT * FROM trips WHERE start_date < CURRENT_DATE ORDER BY start_date ASC"
+      )
+      console.log("Past trips:", rows)
+      res.status(200).json ({
+        message : "Past trips retrieved successfully",
+        pastTrips:rows
+      })
+    } catch(error) {
+      console.error("Error:",error.message);
+      return res.status(500).json({
+        message : "Failed to retrieve past trips"
+      });
+    }
+      
+});
+
+// --------------------------------- GET request for upcoming trips
+
+api.get("/upcomingtrip", async(req,res) => {
+    try {
+      const [rows]= await pool.promise().query (
+        "SELECT * FROM trips WHERE start_date > CURRENT_DATE ORDER BY start_date ASC"
+      )
+      console.log("Upcoming trips:", rows)
+      res.status(200).json ({
+        message : "Upcoming trips retrieved successfully",
+        upTrips:rows
+      })
+    } catch(error) {
+      console.error("Error:",error.message);
+      return res.status(500).json({
+        message : "Failed to retrieve upcoming trips"
+      });
+    }
+      
 });
 
 
