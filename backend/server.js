@@ -6,9 +6,9 @@ const mysql = require("mysql2");
 // creating a pool
 const pool = mysql.createPool({
   host: "localhost",
-  user: `${process.env.DBUSER}`, //use dotenv file for user
-  password: `${process.env.DBPASSWORD}`, //use dotenv file for password
-  database: `${process.env.DBNAME}`, //use dotenv file for database names
+  user: "root",
+  password: process.env.password,
+  database: "TripStack",
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
@@ -63,8 +63,8 @@ api.post("/board_items", async (req, res) => {
   try {
     //result hold information from the INSERT query like id automatically generated , affected row, info etc
     const [result] = await pool.promise().query(
-      `INSERT INTO board_items
-            (trip_id,user_id,category,title,description,source_url,media_url)
+      `INSERT INTO board_items                     
+            (trip_id,user_id,category,title,description,source_url,media_url)  
             VALUES (?,?,?,?,?,?,?)`,
       [
         discovery.trip_id,
@@ -143,10 +143,10 @@ api.listen(port, () => {
   const { tripId } = req.params;
   try {
     const query = `
-      SELECT b.*, f.flight_number, f.departure_airport, f.arrival_airport
+      SELECT b.*, f.flight_number, f.departure_airport, f.arrival_airport 
       FROM board_items b
       LEFT JOIN flight_details f ON b.item_id = f.item_id
-      WHERE b.trip_id = ?
+      WHERE b.trip_id = ? 
       ORDER BY b.created_at DESC
     `;
     const [rows] = await pool.promise().query(query, [tripId]);
