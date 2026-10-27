@@ -1,26 +1,28 @@
-require('dotenv').config();  //adding dotenv to hide password
-const cors = require("cors")
+require("dotenv").config(); //adding dotenv to hide password
+const cors = require("cors");
 const express = require("express");
 const mysql = require("mysql2");
 
 // creating a pool
-const pool =mysql.createPool({
-    host:'localhost',
-    user:'root',
-    password: process.env.password,
-    database:'TripStack',
-    waitForConnections:true,
-    connectionLimit:10,
-    queueLimit:0,
-    dateStrings:true    //added to normalize DATE from trips table
+const pool = mysql.createPool({
+  host: "localhost",
+  user: `${process.env.DBUSER}`, //use dotenv file for user
+  password: `${process.env.DBPASSWORD}`, //use dotenv file for password
+  database: `${process.env.DBNAME}`, //use dotenv file for database names
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  dateStrings: true, //added to normalize DATE from trips table
 });
 
 const port = 3000;
-const api =express();
+const api = express();
 
-api.use(cors({
-    origin: "http://localhost:5173"
-}));
+api.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 
 api.use(express.json());
 
@@ -30,108 +32,110 @@ api.get("/", (req, res) => {
 
 // ---------------------------GET request to retrieve from board items table
 
-api.get("/board_items/:user_id/:trip_id", async(req,res) => {
-    try {
-        const user = req.params.user_id
-        const trip = req.params.trip_id
-        
-        const [rows] = await pool.promise().query(
-            "SELECT * FROM board_items WHERE user_id = ? AND trip_id = ?",[user,trip]
-        );
-        console.log(rows)
-        return res.status(200).json({
-            message: "Data retrieved successfully",
-            data : rows
-        });
-    } catch(error) {
-        console.error("Error retrieving data:" ,error.message);
-        return res.status(500).json({
-            message:"Attempt to retrieve data failed"
-        });
-    }
+api.get("/board_items/:user_id/:trip_id", async (req, res) => {
+  try {
+    const user = req.params.user_id;
+    const trip = req.params.trip_id;
+
+    const [rows] = await pool
+      .promise()
+      .query("SELECT * FROM board_items WHERE user_id = ? AND trip_id = ?", [
+        user,
+        trip,
+      ]);
+    console.log(rows);
+    return res.status(200).json({
+      message: "Data retrieved successfully",
+      data: rows,
+    });
+  } catch (error) {
+    console.error("Error retrieving data:", error.message);
+    return res.status(500).json({
+      message: "Attempt to retrieve data failed",
+    });
+  }
 });
 
 // --------------------POST request to insert into board items table
 
-api.post ("/board_items", async(req,res) => {
-    const discovery = req.body;
-    try {       //result hold information from the INSERT query like id automatically generated , affected row, info etc
-        const [result] = await pool.promise().query(   
-            `INSERT INTO board_items                     
-            (trip_id,user_id,category,title,description,source_url,media_url)  
+api.post("/board_items", async (req, res) => {
+  const discovery = req.body;
+  try {
+    //result hold information from the INSERT query like id automatically generated , affected row, info etc
+    const [result] = await pool.promise().query(
+      `INSERT INTO board_items
+            (trip_id,user_id,category,title,description,source_url,media_url)
             VALUES (?,?,?,?,?,?,?)`,
-            [   
-                discovery.trip_id,
-                discovery.user_id,
-                discovery.category,
-                discovery.title,
-                discovery.description,
-                discovery.source_url,
-                discovery.media_url,
-            ]
-            
-        );
-        console.log("Insert result:",discovery)
-        return res.status(201).json({
-            message:"Data added successfully",
-            id:result.insertId  //return the id automatically generated for future refernces
-        });
-    } catch(error) {
-        console.error("Error inserting data:" , error.message);
-        return res.status(500).json({
-            message:"Saving data failed"
-        });
-    }
+      [
+        discovery.trip_id,
+        discovery.user_id,
+        discovery.category,
+        discovery.title,
+        discovery.description,
+        discovery.source_url,
+        discovery.media_url,
+      ],
+    );
+    console.log("Insert result:", discovery);
+    return res.status(201).json({
+      message: "Data added successfully",
+      id: result.insertId, //return the id automatically generated for future refernces
+    });
+  } catch (error) {
+    console.error("Error inserting data:", error.message);
+    return res.status(500).json({
+      message: "Saving data failed",
+    });
+  }
 });
 
 // --------------------------------- GET request for past trips
 
-api.get("/pasttrip", async(req,res) => {
-    try {
-      const [rows]= await pool.promise().query (
-        "SELECT * FROM trips WHERE start_date < CURRENT_DATE ORDER BY start_date ASC"
-      )
-      console.log("Past trips:", rows)
-      res.status(200).json ({
-        message : "Past trips retrieved successfully",
-        pastTrips:rows
-      })
-    } catch(error) {
-      console.error("Error:",error.message);
-      return res.status(500).json({
-        message : "Failed to retrieve past trips"
-      });
-    }
-      
+api.get("/pasttrip", async (req, res) => {
+  try {
+    const [rows] = await pool
+      .promise()
+      .query(
+        "SELECT * FROM trips WHERE start_date < CURRENT_DATE ORDER BY start_date ASC",
+      );
+    console.log("Past trips:", rows);
+    res.status(200).json({
+      message: "Past trips retrieved successfully",
+      pastTrips: rows,
+    });
+  } catch (error) {
+    console.error("Error:", error.message);
+    return res.status(500).json({
+      message: "Failed to retrieve past trips",
+    });
+  }
 });
 
 // --------------------------------- GET request for upcoming trips
 
-api.get("/upcomingtrip", async(req,res) => {
-    try {
-      const [rows]= await pool.promise().query (
-        "SELECT * FROM trips WHERE start_date > CURRENT_DATE ORDER BY start_date ASC"
-      )
-      console.log("Upcoming trips:", rows)
-      res.status(200).json ({
-        message : "Upcoming trips retrieved successfully",
-        upTrips:rows
-      })
-    } catch(error) {
-      console.error("Error:",error.message);
-      return res.status(500).json({
-        message : "Failed to retrieve upcoming trips"
-      });
-    }
-      
+api.get("/upcomingtrip", async (req, res) => {
+  try {
+    const [rows] = await pool
+      .promise()
+      .query(
+        "SELECT * FROM trips WHERE start_date > CURRENT_DATE ORDER BY start_date ASC",
+      );
+    console.log("Upcoming trips:", rows);
+    res.status(200).json({
+      message: "Upcoming trips retrieved successfully",
+      upTrips: rows,
+    });
+  } catch (error) {
+    console.error("Error:", error.message);
+    return res.status(500).json({
+      message: "Failed to retrieve upcoming trips",
+    });
+  }
 });
 
-
-
 api.listen(port, () => {
-    console.log(`Server is now running on port ${port}`);
-})
-
+  console.log(`Server is now running on port ${port}`);
+});
 
 // commenting this out for now, was testing api's
 // GET CODE for trip boards, retrieves info for board items and loads them
@@ -139,10 +143,10 @@ api.listen(port, () => {
   const { tripId } = req.params;
   try {
     const query = `
-      SELECT b.*, f.flight_number, f.departure_airport, f.arrival_airport 
+      SELECT b.*, f.flight_number, f.departure_airport, f.arrival_airport
       FROM board_items b
       LEFT JOIN flight_details f ON b.item_id = f.item_id
-      WHERE b.trip_id = ? 
+      WHERE b.trip_id = ?
       ORDER BY b.created_at DESC
     `;
     const [rows] = await pool.promise().query(query, [tripId]);
