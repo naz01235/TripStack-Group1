@@ -474,7 +474,7 @@ api.delete("/api/board-items/:itemId", async (req, res) => {
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: "Board item cannot be found" });
     }
-    return res.status(200).json({ message: "Card deleted successfully" });
+    return res.status(200).json({ message: "board item deleted successfully" });
   } catch (error) {
     console.error("Error process deletion query:", error.message);
     return res.status().json({ error: "Failed to delete board item" });
