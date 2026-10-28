@@ -1,19 +1,13 @@
-require("dotenv").config(); //adding dotenv to hide password
 const cors = require("cors");
 const express = require("express");
-const mysql = require("mysql2");
-
-// creating a pool
-const pool = mysql.createPool({
-  host: "localhost",
-  user: "root",
-  password: process.env.password,
-  database: "TripStack",
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-  dateStrings: true, //added to normalise DATE from trips table
-});
+const { getBoardItems, postBoardItems } = require("./API/board_items");
+const {
+  postNewTrip,
+  getPastTrips,
+  getUpcomingTrips,
+  deletePastTrip,
+  deleteUpcomingTrip,
+} = require("./API/trips");
 
 const port = 3000;
 const api = express();
@@ -23,210 +17,32 @@ api.use(
     origin: "http://localhost:5173",
   }),
 );
-
 api.use(express.json());
 
 api.get("/", (req, res) => {
   res.send("My database is working!");
 });
 
-// ---------------------------GET request to retrieve from board items table
+//board_items
 
-api.get("/board_items/:user_id/:trip_id", async (req, res) => {
-  try {
-    const user = req.params.user_id;
-    const trip = req.params.trip_id;
+api.get("/board_items/:user_id/:trip_id", getBoardItems);
 
-    const [rows] = await pool
-      .promise()
-      .query("SELECT * FROM board_items WHERE user_id = ? AND trip_id = ?", [
-        user,
-        trip,
-      ]);
-    console.log(rows);
-    return res.status(200).json({
-      message: "Data retrieved successfully",
-      data: rows,
-    });
-  } catch (error) {
-    console.error("Error retrieving data:", error.message);
-    return res.status(500).json({
-      message: "Attempt to retrieve data failed",
-    });
-  }
-});
+api.post("/board_items", postBoardItems);
 
-// --------------------POST request to insert into board items table
+//trips
 
-api.post("/board_items", async (req, res) => {
-  const discovery = req.body;
-  try {
-    //result hold information from the INSERT query like id automatically generated , affected row, info etc
-    const [result] = await pool.promise().query(
-      `INSERT INTO board_items                     
-            (trip_id,user_id,category,title,description,source_url,media_url)  
-            VALUES (?,?,?,?,?,?,?)`,
-      [
-        discovery.trip_id,
-        discovery.user_id,
-        discovery.category,
-        discovery.title,
-        discovery.description,
-        discovery.source_url,
-        discovery.media_url,
-      ],
-    );
-    console.log("Insert result:", discovery);
-    return res.status(201).json({
-      message: "Data added successfully",
-      id: result.insertId, //return the id automatically generated for future refernces
-    });
-  } catch (error) {
-    console.error("Error inserting data:", error.message);
-    return res.status(500).json({
-      message: "Saving data failed",
-    });
-  }
-});
-
-// ---------------------------------Post request for new trip
-
-api.post("/newtrip", async (req, res) => {
-  const newTrip = req.body;
-  try {
-    const [result] = await pool.promise().query(
-      `INSERT INTO trips 
-      (destination_name,start_date,end_date,description_text) 
-      VALUES (?,?,?,?)`,
-      [
-        newTrip.destination_name,
-        newTrip.start_date || null,
-        newTrip.end_date || null,
-        newTrip.description_text,
-      ],
-    );
-    console.log("New Trip detatils:", newTrip);
-    return res.status(201).json({
-      message: "New Trip created successfully",
-      id: result.insertId,
-    });
-  } catch (error) {
-    console.error("Error creting new trip:", error.message);
-    return res.status(500).json({
-      message: "Creating new trip failed",
-    });
-  }
-});
-
-// --------------------------------- GET request for past trips
-
-api.get("/pasttrip", async (req, res) => {
-  try {
-    const [rows] = await pool
-      .promise()
-      .query(
-        "SELECT * FROM trips WHERE start_date < CURRENT_DATE ORDER BY start_date ASC",
-      );
-    console.log("Past trips:", rows);
-    res.status(200).json({
-      message: "Past trips retrieved successfully",
-      pastTrips: rows,
-    });
-  } catch (error) {
-    console.error("Error:", error.message);
-    return res.status(500).json({
-      message: "Failed to retrieve past trips",
-    });
-  }
-});
-
-// --------------------------------- GET request for upcoming trips
-
-api.get("/upcomingtrip", async (req, res) => {
-  try {
-    const [rows] = await pool
-      .promise()
-      .query(
-        "SELECT * FROM trips WHERE start_date > CURRENT_DATE ORDER BY start_date ASC",
-      );
-    console.log("Upcoming trips:", rows);
-    res.status(200).json({
-      message: "Upcoming trips retrieved successfully",
-      upTrips: rows,
-    });
-  } catch (error) {
-    console.error("Error:", error.message);
-    return res.status(500).json({
-      message: "Failed to retrieve upcoming trips",
-    });
-  }
-});
-
-//----------------------------------------DELETE------------
-// ----------------------------DELETE from past trip
-
-api.delete("/pasttrip/:id", async (req, res) => {
-  const tripId = req.params.id;
-
-  try {
-    const [result] = await pool.promise().query(
-      "DELETE FROM trips WHERE trip_id = ?",
-      [tripId]
-    );
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        message: "Trip not found",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Trip deleted successfully",
-    });
-  } catch (error) {
-    console.error("Error deleting trip:", error.message);
-
-    return res.status(500).json({
-      message: "Deleting trip failed",
-    });
-  }
-});
-
-// ---------------------------DELETE from upcoming trip
-
-api.delete("/upcomingtrip/:id", async (req, res) => {
-  const tripId = req.params.id;
-
-  try {
-    const [result] = await pool.promise().query(
-      "DELETE FROM trips WHERE trip_id = ?",
-      [tripId]
-    );
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        message: "Trip not found",
-      });
-    }
-
-    return res.status(200).json({
-      message: "Trip deleted successfully",
-    });
-  } catch (error) {
-    console.error("Error deleting trip:", error.message);
-
-    return res.status(500).json({
-      message: "Deleting trip failed",
-    });
-  }
-});
+//get
+api.get("/pasttrip", getPastTrips);
+api.get("/upcomingtrip", getUpcomingTrips);
+//post
+api.post("/newtrip", postNewTrip);
+//delete
+//these can be refactored into one /trip/:id call.
+api.delete("/pasttrip/:id", deletePastTrip);
+api.delete("/upcomingtrip/:id", deleteUpcomingTrip);
 //----------------------------------------------------------
 
-
-api.listen(port, () => {
-  console.log(`Server is now running on port ${port}`);
-});
-
+// commenting this out for now, was testing api's
 // GET CODE for trip boards, retrieves info for board items and loads them
 api.get("/api/trips/:tripId/board", async (req, res) => {
   const { tripId } = req.params;
