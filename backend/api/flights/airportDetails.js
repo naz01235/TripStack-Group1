@@ -20,7 +20,7 @@ exports.getAirportDetails = async (req, res) => {
           .status(404)
           .json({ error: "Airport code could not be found" });
       }
-      throw new Error("Duffel responded with status: ${response.status}");
+      throw new Error(`Duffel responded with status: ${response.status}`);
     }
 
     const data = await response.json();

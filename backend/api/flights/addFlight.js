@@ -6,14 +6,13 @@ exports.addFlightWithDuffel = async (req, res) => {
     destinationCode, // To: "Tokyo" on wireframe
     departureDate, // From Date: "2026-10-12" remember dates are the other way around ME
     returnDate, // To Date: "2026-10-22"
-    price, // Price input
     notes, // Notes box
     userId,
   } = req.body;
 
   try {
-    let flightNumber = "DF-77";
-    let apiDescription = `Flight search from ${originCode} to ${destinationCode}`; // Fixed: Changed to backticks
+    let flightNumber = "Pending";
+    let apiDescription = `Flight route from ${originCode} to ${destinationCode}`;
 
     // api test request using api token
     if (process.env.DUFFEL_API_KEY) {
@@ -35,14 +34,17 @@ exports.addFlightWithDuffel = async (req, res) => {
                     destination: destinationCode,
                     departure_date: departureDate,
                   },
-                  {
-                    origin: destinationCode,
-                    destination: originCode,
-                    departure_date: returnDate,
-                  },
+                  ...(returnDate
+                    ? [
+                        {
+                          origin: destinationCode,
+                          destination: originCode,
+                          departure_date: returnDate,
+                        },
+                      ]
+                    : []),
                 ],
                 passengers: [{ type: "adult" }],
-                cabin_class: "economy",
               },
             }),
           },
@@ -51,16 +53,22 @@ exports.addFlightWithDuffel = async (req, res) => {
         const data = await response.json();
 
         if (data.data?.offers?.length > 0) {
-          const firstOffer = data.data.offers[0];
-          const firstSegment = firstOffer.slices?.[0]?.segments?.[0];
-          if (firstSegment) {
-            flightNumber = `${firstSegment.marketing_carrier.iata_code}-${firstSegment.marketing_carrier_flight_number}`;
+          const topOffer = data.data.offers[0];
+          const firstSegment =
+            topOffer.slices?.flatMap((s) => s.segments || []) || [];
+          if (segments.length > 0) {
+            flightNumber = segments
+              .map(
+                (sg) =>
+                  `${sg.marketing_carrier.iata_code}-${sg.marketing_carrier_flight_number}`,
+              )
+              .join(" / ");
           }
-          apiDescription = `Best test offer: £${firstOffer.total_amount} through ${firstOffer.owner.name}`;
+          apiDescription = `Best test offer: £${topOffer.total_amount} through ${topOffer.owner.name}`;
         }
       } catch (apiErr) {
         console.warn(
-          "Could not fetch Duffel api data, default test values will be used:",
+          "Could not fetch Duffel api data, falling back to manual details:",
           apiErr.message,
         );
       }
@@ -70,9 +78,12 @@ exports.addFlightWithDuffel = async (req, res) => {
       ? `${notes} (${apiDescription})`
       : apiDescription;
 
-    const [boardResult] = await pool
-      .promise()
-      .query(
+    const connection = await pool.promise().getConnection();
+
+    try {
+      await connection.beginTransaction();
+
+      const [boardResult] = await connection.query(
         'INSERT INTO board_items (trip_id, user_id, category, title, description) VALUES (?, ?, "Flight", ?, ?)',
         [
           tripId,
@@ -82,11 +93,9 @@ exports.addFlightWithDuffel = async (req, res) => {
         ],
       );
 
-    const newItemId = boardResult.insertId;
+      const newItemId = boardResult.insertId;
 
-    await pool
-      .promise()
-      .query(
+      await connection.query(
         "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
         [
           newItemId,
@@ -94,26 +103,32 @@ exports.addFlightWithDuffel = async (req, res) => {
           originCode,
           destinationCode,
           departureDate,
-          returnDate,
-          price || null,
+          returnDate || departureDate,
         ],
       );
 
-    return res.status(201).json({
-      item_id: newItemId,
-      trip_id: parseInt(tripId),
-      category: "Flight",
-      title: `Flight route to ${destinationCode}`,
-      description: mergedDescription,
-      flight_number: flightNumber,
-      departure_airport: originCode,
-      arrival_airport: destinationCode,
-      price: price || null,
-      created_at: new Date(),
-    });
+      await connection.commit();
+
+      return res.status(201).json({
+        item_id: newItemId,
+        trip_id: parseInt(tripId),
+        category: "Flight",
+        title: `Flight route to ${destinationCode}`,
+        description: mergedDescription,
+        flight_number: flightNumber,
+        departure_airport: originCode,
+        arrival_airport: destinationCode,
+        created_at: new Date(),
+      });
+    } catch (dbErr) {
+      await connection.rollback();
+      throw dbErr;
+    } finally {
+      connection.release();
+    }
   } catch (error) {
     console.error(
-      "Duffel or database has failed transaction process:",
+      "Duffel or database transaction processing failed:",
       error.message,
     );
     return res.status(500).json({ error: "Processing flight data failed" });

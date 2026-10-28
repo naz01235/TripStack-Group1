@@ -15,13 +15,6 @@ exports.getAirportRouteCode = async (req, res) => {
     });
   }
 
-  const apiKey = process.env.DUFFEL_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "Duffel API key missing from configuration, check .env",
-    });
-  }
-
   try {
     const response = await fetch(
       `https://api.duffel.com/places/suggestions?query=${encodeURIComponent(query)}`,
@@ -36,7 +29,7 @@ exports.getAirportRouteCode = async (req, res) => {
     );
 
     if (!response.ok) {
-      throw new Error("Duffel API returned status: ${response.status}");
+      throw new Error(`Duffel API returned status: ${response.status}`);
     }
 
     const result = await response.json();
