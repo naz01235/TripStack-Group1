@@ -1,7 +1,7 @@
-const { pool } = require("../database/connection");
+const { pool } = require("../db-connection");
 
 // ---------------------------GET request to retrieve from board items table
-exports.getBoardItems = async (req, res) => {
+exports.getBoardP = async (req, res) => {
   try {
     const user = req.params.user_id;
     const trip = req.params.trip_id;
@@ -13,7 +13,6 @@ exports.getBoardItems = async (req, res) => {
       ]);
     console.log(rows);
     return res.status(200).json({
-      message: "Data retrieved successfully",
       data: rows,
     });
   } catch (error) {
@@ -25,7 +24,7 @@ exports.getBoardItems = async (req, res) => {
 };
 
 // --------------------POST request to insert into board items table
-exports.postBoardItems = async (req, res) => {
+exports.postBoardP = async (req, res) => {
   const discovery = req.body;
   try {
     //result hold information from the INSERT query like id automatically generated , affected row, info etc
