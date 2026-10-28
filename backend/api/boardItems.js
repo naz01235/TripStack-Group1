@@ -23,24 +23,6 @@ exports.getBoardP = async (req, res) => {
   }
 };
 
-// GET CODE for trip boards, retrieves info for board items and loads them
-exports.getBoardS = async (req, res) => {
-  const { tripId } = req.params;
-  try {
-    const query = `
-      SELECT b.*, f.flight_number, f.departure_airport, f.arrival_airport 
-      FROM board_items b
-      LEFT JOIN flight_details f ON b.item_id = f.item_id
-      WHERE b.trip_id = ? 
-      ORDER BY b.created_at DESC
-    `;
-    const [rows] = await pool.promise().query(query, [tripId]);
-    return res.status(200).json(rows);
-  } catch (error) {
-    console.error("Error retrieving the board records:", error.message);
-  }
-};
-
 // --------------------POST request to insert into board items table
 exports.postBoardP = async (req, res) => {
   const discovery = req.body;
