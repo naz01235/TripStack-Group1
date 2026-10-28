@@ -1,6 +1,3 @@
-import { useState } from "react";
-import AddDiscovery from "./AddDiscovery.jsx";
-import GetDiscovery from "./GetDiscovery.jsx";
 import "./App.css";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
@@ -13,9 +10,13 @@ import NewTripPage from "./pages/newTrip/NewTripPage.jsx";
 import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
+import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
+// import GetDiscovery from "./GetDiscovery.jsx";
+
 
 export default function App() {
   return (
+
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
@@ -32,7 +33,7 @@ export default function App() {
           <Route index element={<TripBoardsPage />} />
 
           <Route path="/boards/addflight" element={<AddFlightPage />} />
-          <Route path="/boards/addstack" element={<AddStackPage />} />
+          <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
       </Route>
 
@@ -43,3 +44,4 @@ export default function App() {
     </Routes>
   );
 }
+

@@ -1,0 +1,49 @@
+.textAreaGroup {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: var(--space-xs, 4px) !important;
+  margin-top: var(--space-md, 16px) !important;
+  width: 100% !important;
+}
+
+.fieldLabel {
+  color: var(--color-text-primary) !important;
+  font-size: var(--font-small, 12px) !important;
+  font-weight: var(--weight-semibold, 600) !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  user-select: none;
+}
+
+textarea.customTextArea {
+  background-color: var(--input-background, #ffffff);
+  border: 1px solid var(--input-border, #d2b48c) !important;
+  border-radius: var(--radius-sm, 5px);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  padding: 12px;
+  max-width: 480px;
+  min-height: 140px;
+  width: 100%;
+  resize: vertical !important;
+}
+
+textarea.customTextArea {
+  border-color: var(--input-focus-border, #9aa15c) !important;
+  box-shadow: 0 0 0 3px var(--color-secondary, rgba(154, 161, 92, 0.2)) !important;
+}
+
+.requiredStar {
+  color: (--color-error, #b42318);
+}
+
+.customTextArea:focus {
+  border-color: var(--input-focus-border) !important;
+  box-shadow: 0 0 0 2px var(--color-secondary);
+  outline: none;
+}
