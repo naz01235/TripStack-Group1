@@ -88,7 +88,7 @@ CREATE TABLE board_items (
     item_id INT AUTO_INCREMENT PRIMARY KEY,
     trip_id INT NOT NULL,
     user_id INT NOT NULL,
-    category ENUM('Dining', 'Stay', 'Flight', 'Transport') NOT NULL,
+    category ENUM('Dining', 'Stay', 'Flight', 'Transport', 'Activity') NOT NULL,
     title VARCHAR(200) NULL,
     description TEXT NULL,
     source_url VARCHAR(2048) NULL,
@@ -133,20 +133,25 @@ VALUES
 CREATE TABLE flight_details (
     flight_id INT AUTO_INCREMENT PRIMARY KEY,
     item_id INT NOT NULL,
+    flight_number VARCHAR(20) NOT NULL,
     departure_airport VARCHAR(3) NOT NULL,
     arrival_airport VARCHAR(3) NOT NULL,
     departure_date DATE NOT NULL,
     arrival_date DATE NOT NULL,
+    price DECIMAL(10, 2) NULL,
     notes TEXT NULL,
     FOREIGN KEY (item_id) REFERENCES board_items(item_id) ON DELETE CASCADE
 );
 
-INSERT INTO flight_details (item_id, departure_airport, arrival_airport, departure_date, arrival_date, notes)
+INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date, price, notes)
 VALUES
-(1, "LHR", "LIS", "2027-04-10", "2027-04-10", "Carry-on baggage only."),
-(5, "MAN", "KIX", "2027-05-02", "2027-05-03", "Connecting flight; confirm layover duration."),
-(9, "LGW", "KEF", "2027-02-14", "2027-02-14", "Check winter luggage allowance."),
-(12, "LBA", "BCN", "2027-06-07", "2027-06-07", "Compare departure times."),
-(16, "LHR", "FCO", "2027-09-03", "2027-09-03", "Nonstop flight option."),
-(22, "MAN", "AMS", "2027-03-18", "2027-03-18", "Direct economy flight."),
-(26, "LHR", "CWL", "2027-07-10", "2027-07-10", "test departure and arrival notes.");
+(1, 'TP-1351', 'LHR', 'LIS', '2027-04-10', '2027-04-15', 145.00, 'Direct flight options for the group.'),
+(5, 'EK-022', 'MAN', 'KIX', '2027-05-02', '2027-05-12', 890.50, 'Flight with a connection in Dubai; rail onward to Kyoto.'),
+(9, 'FI-451', 'LHR', 'KEF', '2027-02-14', '2027-02-19', 210.00, 'Morning flight to Iceland.'),
+(12, 'FR-2484', 'LBA', 'BCN', '2027-06-07', '2027-06-13', 95.00, 'Compare flight times and luggage rules.'),
+(16, 'AZ-203', 'LHR', 'FCO', '2027-09-03', '2027-09-09', 185.20, 'Nonstop flight to Fiumicino.'),
+(22, 'KL-1074', 'MAN', 'AMS', '2027-03-18', '2027-03-22', 120.00, 'Short direct flight.'),
+(26, 'DF-77', 'LHR', 'CWL', '2026-10-12', '2026-10-22', 75.00, 'test flight board item for integration testing.');
+
+CREATE INDEX idx_board_items_trip_id ON board_items(trip_id);
+CREATE INDEX idx_trip_collaborators_user_id ON trip_collaborators(user_id);
