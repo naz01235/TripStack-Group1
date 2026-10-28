@@ -162,6 +162,67 @@ api.get("/upcomingtrip", async (req, res) => {
   }
 });
 
+//----------------------------------------DELETE------------
+// ----------------------------DELETE from past trip
+
+api.delete("/pasttrip/:id", async (req, res) => {
+  const tripId = req.params.id;
+
+  try {
+    const [result] = await pool.promise().query(
+      "DELETE FROM trips WHERE trip_id = ?",
+      [tripId]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Trip not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Trip deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting trip:", error.message);
+
+    return res.status(500).json({
+      message: "Deleting trip failed",
+    });
+  }
+});
+
+// ---------------------------DELETE from upcoming trip
+
+api.delete("/upcomingtrip/:id", async (req, res) => {
+  const tripId = req.params.id;
+
+  try {
+    const [result] = await pool.promise().query(
+      "DELETE FROM trips WHERE trip_id = ?",
+      [tripId]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Trip not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Trip deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting trip:", error.message);
+
+    return res.status(500).json({
+      message: "Deleting trip failed",
+    });
+  }
+});
+//----------------------------------------------------------
+
+
 api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);
 });

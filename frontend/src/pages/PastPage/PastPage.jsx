@@ -23,6 +23,31 @@ export default function PastPage() {
           getPastTrip()
       },[]);
 
+  // Delete trip 
+
+  const handleDelete = async (tripId) => {
+    const confirm = window.confirm (
+      "Are you sure you want to delete tris trip?"
+    );
+    if (!confirm) return;
+    try {
+      const response = await fetch(`http://localhost:3000/pasttrip/${tripId}`,
+      {method:"DELETE"}  
+      );
+
+      const data =await response.json();
+      if(!response.ok) {
+        throw new Error(data.message || "Failing to delete trip");
+      }
+      //Remove trip from list
+      setPastTrips((prev) => prev.filter((trip)=> trip.trip_id !== tripId)
+      );
+    } catch(error) {
+      console.error("Error deleting trip:", error.message);
+    }
+  }
+
+
   return (
     <div>
       <h2>Past Trips List</h2>

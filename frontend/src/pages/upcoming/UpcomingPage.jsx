@@ -22,6 +22,30 @@ export default function UpcomingPage() {
           getUpTrip()
       },[]);
 
+  // Delete trip 
+      const handleDelete = async (tripId) => {
+        const confirm = window.confirm (
+          "Are you sure you want to delete tris trip?"
+        );
+        if (!confirm) return;
+        try {
+          const response = await fetch(`http://localhost:3000/upcomingtrip/${tripId}`,
+          {method:"DELETE"}  
+          );
+
+          const data =await response.json();
+          if(!response.ok) {
+            throw new Error(data.message || "Failing to delete trip");
+          }
+          //Remove trip from list
+          setUpTrips((prev) => prev.filter((trip)=> trip.trip_id !== tripId)
+          );
+        } catch(error) {
+          console.error("Error deleting trip:", error.message);
+        }
+      };
+
+      
   return (
     <div>
       <h2>Upcoming Trips List</h2>
