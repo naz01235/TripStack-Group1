@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Button from '../components/Button';
+import Button from '../../components/button/Button';
 
 const categories = ['All', 'Food', 'Activities', 'Accomodation', 'Flights'];
 
