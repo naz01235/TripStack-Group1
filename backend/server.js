@@ -12,7 +12,7 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  dateStrings: true, //added to normalize DATE from trips table
+  dateStrings: true, //added to normalise DATE from trips table
 });
 
 const port = 3000;
