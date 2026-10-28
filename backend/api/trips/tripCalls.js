@@ -1,11 +1,8 @@
+const { pool } = require("../../db-connection");
+
 // --------------------------------- GET request for past trips
 exports.getPastTrips = async (req, res) => {
   try {
-    const [rows] = await pool
-      .promise()
-      .query(
-        "SELECT * FROM trips WHERE start_date < CURRENT_DATE ORDER BY start_date ASC",
-      );
     console.log("Past trips:", rows);
     res.status(200).json({
       message: "Past trips retrieved successfully",
