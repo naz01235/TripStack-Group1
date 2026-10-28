@@ -1,0 +1,63 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--space-xs);
+  padding: var(--space-xs) 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  list-style: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="dark"]) .dropdown {
+  border-color: var(--color-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.item {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-size: var(--font-body);
+  border-bottom: 1px solid var(--divider-border);
+  transition: background-color 0.15s ease;
+}
+
+:global([data-theme="dark"]) .item {
+  border-bottom-color: var(--color-divider);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:hover {
+  background-color: var(--color-background);
+}
+
+.code {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+.cityName {
+  font-size: var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.status {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+}

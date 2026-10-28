@@ -311,9 +311,8 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
 
     const mergedDescription = notes
       ? `${notes} (${apiDescription})`
-      : apiDescription; // Fixed: Changed to backticks
+      : apiDescription;
 
-    // reference to params in board table in db
     const [boardResult] = await pool
       .promise()
       .query(
@@ -347,7 +346,7 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
       item_id: newItemId,
       trip_id: parseInt(tripId),
       category: "Flight",
-      title: `Flight route to ${destinationCode}`, // Fixed: Changed to backticks
+      title: `Flight route to ${destinationCode}`,
       description: mergedDescription,
       flight_number: flightNumber,
       departure_airport: originCode,
@@ -364,6 +363,64 @@ api.post("/api/trips/:tripId/flights", async (req, res) => {
   }
 });
 
+// GET ROUTE CODE to search for airports
+api.get("/api/airports/search", async (req, res) => {
+  const { query } = req.query;
+
+  if (!query || query.length < 2) {
+    return res
+      .status(400)
+      .json({ error: "Query must be at least 2 characters" });
+  }
+
+  if (!process.env.DUFFEL_API_KEY) {
+    return res.status(500).json({
+      error: "Duffel API missing from configuration, ensure you API key",
+    });
+  }
+
+  const apiKey = process.env.DUFFEL_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({
+      error: "Duffel API key missing from configuration, check .env",
+    });
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.duffel.com/places/suggestions?query=${encodeURIComponent(query)}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${process.env.DUFFEL_API_KEY}`,
+          "Duffel-Version": "v2",
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("Duffel API returned status: ${response.status}");
+    }
+
+    const result = await response.json();
+
+    const locations = (result.data || [])
+      .filter((place) => place.iata_code)
+      .map((place) => ({
+        iata_code: place.iata_code,
+        name: place.name,
+        city_name: place.city_name || place.city?.name || place.name,
+      }));
+    return res.status(200).json(locations);
+  } catch (error) {
+    console.error("Duffel autocomplete search failed:", error.message);
+    return res
+      .status(500)
+      .json({ error: "Failed to fetch airport suggestions" });
+  }
+});
+
 // GET ROUTE CODE to fetch airport details using 3-letter IATA code
 api.get("/api/airports/:iataCode", async (req, res) => {
   const { iataCode } = req.params;
@@ -375,9 +432,9 @@ api.get("/api/airports/:iataCode", async (req, res) => {
     const response = await fetch(`https://duffel.com{iataCode.toUpperCase()}`, {
       method: "GET",
       headers: {
-        Authorization: "Bearer ${process.env.DUFFEL_API_KEY}",
+        Authorization: `Bearer ${process.env.DUFFEL_API_KEY}`,
         "Duffel-Version": "v2",
-        "Content-type": "application/json",
+        "Content-Type": "application/json",
       },
     });
 
