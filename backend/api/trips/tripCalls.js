@@ -90,15 +90,26 @@ exports.getUpcomingTrips = async (req, res) => {
     const [rows] = await pool
       .promise()
       .query(
-        "SELECT * FROM trips WHERE start_date > CURRENT_DATE ORDER BY start_date ASC",
+        `SELECT * 
+        FROM trips 
+        WHERE start_date > CURRENT_DATE 
+        ORDER BY start_date ASC`,
       );
+    // no upcoming trips found
+    if (rows.length === 0) {
+      return res.status(200).json({
+        message: "No upcoming trips found",
+        upTrips:[],
+      });
+    }  
+    // return upcoming trips
     console.log("Upcoming trips:", rows);
     res.status(200).json({
       message: "Upcoming trips retrieved successfully",
       upTrips: rows,
     });
   } catch (error) {
-    console.error("Error:", error.message);
+    console.error("Error:", error);
     return res.status(500).json({
       message: "Failed to retrieve upcoming trips",
     });
@@ -114,7 +125,12 @@ exports.deletePastTrip = async (req, res) => {
   try {
     const [result] = await pool
       .promise()
-      .query("DELETE FROM trips WHERE trip_id = ?", [tripId]);
+      .query(
+        `DELETE 
+        FROM trips 
+        WHERE trip_id = ?",
+        [tripId])`
+      );
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
@@ -142,7 +158,12 @@ exports.deleteUpcomingTrip = async (req, res) => {
   try {
     const [result] = await pool
       .promise()
-      .query("DELETE FROM trips WHERE trip_id = ?", [tripId]);
+      .query(
+        `DELETE 
+        FROM trips 
+        WHERE trip_id = ?", 
+        [tripId]`
+      );
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
