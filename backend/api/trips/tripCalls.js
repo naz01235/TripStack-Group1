@@ -27,7 +27,7 @@ exports.postNewTrip = async (req, res) => {
   if (newTrip.start_date && isValidDate(newTrip.start_date)) {
     return res.status(400).json({
       message: "Creating new trip failed",
-      error: "Departure date cannot be a past date",
+      error: "Start date cannot be a past date",
     });
   }
 
