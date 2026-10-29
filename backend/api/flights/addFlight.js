@@ -96,7 +96,7 @@ exports.addFlightWithDuffel = async (req, res) => {
       const newItemId = boardResult.insertId;
 
       await connection.query(
-        "INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO flight_details (board_item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
         [
           newItemId,
           flightNumber,

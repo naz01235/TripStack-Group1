@@ -132,7 +132,7 @@ VALUES
 
 CREATE TABLE flight_details (
     flight_id INT AUTO_INCREMENT PRIMARY KEY,
-    item_id INT NOT NULL,
+    board_item_id INT NOT NULL,
     flight_number VARCHAR(20) NOT NULL,
     departure_airport VARCHAR(3) NOT NULL,
     arrival_airport VARCHAR(3) NOT NULL,
@@ -140,10 +140,10 @@ CREATE TABLE flight_details (
     arrival_date DATE NOT NULL,
     price DECIMAL(10, 2) NULL,
     notes TEXT NULL,
-    FOREIGN KEY (item_id) REFERENCES board_items(item_id) ON DELETE CASCADE
+    FOREIGN KEY (board_item_id) REFERENCES board_items(item_id) ON DELETE CASCADE
 );
 
-INSERT INTO flight_details (item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date, price, notes)
+INSERT INTO flight_details (board_item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date, price, notes)
 VALUES
 (1, 'TP-1351', 'LHR', 'LIS', '2027-04-10', '2027-04-15', 145.00, 'Direct flight options for the group.'),
 (5, 'EK-022', 'MAN', 'KIX', '2027-05-02', '2027-05-12', 890.50, 'Flight with a connection in Dubai; rail onward to Kyoto.'),
