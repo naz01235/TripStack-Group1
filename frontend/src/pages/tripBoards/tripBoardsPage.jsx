@@ -17,13 +17,13 @@ export default function TripBoards() {
         <div className="page-header__details">
           <p className="page-header__trip">Tokyo Oct12 - Oct 22</p>
           <button className="page-header__edit" aria-label="Edit trip details">
-            <PencilIcon />
+            {/* <PencilIcon /> */}
           </button>
         </div>
         <p className="media-detail">42 Items</p>
       </header>
       <div className="board-toolbar">
-        <SearchBar />
+        {/* <SearchBar /> */}
         <div className="board-toolbar__actions">
           <Button>Add Discovery</Button>
           <Button>Add Flight</Button>
