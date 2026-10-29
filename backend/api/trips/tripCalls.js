@@ -21,6 +21,37 @@ exports.getPastTrips = async (req, res) => {
 exports.postNewTrip = async (req, res) => {
   const newTrip = req.body;
   try {
+    // destination name required
+    if (!newTrip.destination_name || !newTrip.destination_name.trim()) {
+      return res.status(400).json({
+        message: "Destination name is required",
+      });
+    }
+    // start date required
+    if (!newTrip.start_date) {
+      return res.status(400).json({
+        message: "You must insert start date",
+      })
+    }
+    //end date required
+    if (!newTrip.end_date) {
+      return res.status(400).json({
+        message: "You must insert end date",
+      })
+    }
+    // date validation condition
+    if (new Date(newTrip.end_date) < new Date(newTrip.start_date)) {
+      return res.status(400).json({
+        message: "End date cannot be earlier than start date",
+      });
+    }
+    // all fields required
+    if (Object.keys(newTrip).length === 0) {
+      return res.status(400).json({
+        message: "You must insert values"
+      });
+    }
+
     const [result] = await pool.promise().query(
       `INSERT INTO trips 
       (destination_name,start_date,end_date,description_text) 
@@ -32,13 +63,20 @@ exports.postNewTrip = async (req, res) => {
         newTrip.description_text,
       ],
     );
+    // return success responce
     console.log("New Trip detatils:", newTrip);
     return res.status(201).json({
       message: "New Trip created successfully",
       id: result.insertId,
     });
   } catch (error) {
-    console.error("Error creting new trip:", error.message);
+    console.error("Error creting new trip:", error);
+    // duplicate code error
+    if (error.code === "ER_DUP_ENTRY") {
+      return res.status(409).json({
+        message: "This trip already exists",
+      });
+    }
     return res.status(500).json({
       message: "Creating new trip failed",
     });
