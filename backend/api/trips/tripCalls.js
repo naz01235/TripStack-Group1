@@ -162,6 +162,12 @@ exports.deleteUpcomingTrip = async (req, res) => {
   const tripId = req.params.id;
 
   try {
+    // check if trip id is provided , if is digit and positive
+    if (!tripId || !/^\d+$/.test(tripId) || Number(tripId)<=0) {
+      return res.status(400).json({
+        message : "Invalid trip id",
+      });
+    }
     const [result] = await pool
       .promise()
       .query(
