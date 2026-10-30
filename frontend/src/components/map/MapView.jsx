@@ -114,30 +114,35 @@ function LocationMarker() {
     const [positions, setPositions] = useState([]);
     useMapEvents({
         click(e) {
+            const newMarker = {
+                id: Date.now(),
+                position: e.latlng,
+                name: "New Event"
+
+            };
             setPositions((previousPositions) => [
                 ...previousPositions,
-                e.latlng
+                newMarker
             ]);
         },
     });
 
     return (
         <>
-            {positions.map((position, index) => (
-                <Marker key={index} position={position}
-                    eventHandlers={{
-                        popupclose: () => {
-                            setPositions((previousPositions) =>
-                                previousPositions.filter((_, i) => i !== index)
-                            );
-                        }
-                    }}
-                >
+            {positions.map((marker) => (
+                <Marker key={marker.id} position={marker.position}>
                     <Popup>
-                        Your Event {index + 1}
+                        <input type="text" value={marker.name}
+                            onChange={(e) => {
+                                setPositions((previousPositions) => previousPositions.map((item) =>
+                                    item.id === marker.id ? { ...item, name: e.target.value } : item)
+                                );
+                            }}
+                        />
                     </Popup>
                 </Marker>
             ))}
         </>
     );
 }
+
