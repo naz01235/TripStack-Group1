@@ -16,8 +16,8 @@ exports.selectSearchResults = async (page, search) => {
         return ([rows] = await pool
           .promise()
           .query(sqlQuery, Array(4).fill(searchTerm)));
-      case "flight":
-        sqlQuery = "SELECT * FROM flight_details;";
+      //   case "flight":
+      //     sqlQuery = "SELECT * FROM flight_details;";
       case "discovery":
         sqlQuery = `SELECT * FROM board_items 
           WHERE category LIKE ?
