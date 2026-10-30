@@ -56,7 +56,7 @@ export default function AddFlightPage() {
       setIsSaving(false);
     }
   };
-
+  // need to center everything here
   return (
     <div className="container" style={{ padding: "20px", maxWidth: "500px" }}>
       <h3 className="title">Add Flight</h3>
@@ -88,7 +88,7 @@ export default function AddFlightPage() {
             name="departureDate"
             value={formData.departureDate}
             onChange={handleChange}
-            required
+            required={true}
           />
           <DateBox
             label="To Date"
@@ -96,7 +96,8 @@ export default function AddFlightPage() {
             name="returnDate"
             value={formData.returnDate}
             onChange={handleChange}
-            required
+            required={false}
+            minDate={formData.departureDate || undefined}
           />
         </div>
 
