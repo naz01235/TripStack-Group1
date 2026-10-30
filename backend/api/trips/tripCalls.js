@@ -96,7 +96,7 @@ exports.postNewTrip = async (req, res) => {
       id: result.insertId,
     });
   } catch (error) {
-    console.error("Error creting new trip:", error);
+    console.error("Error creating new trip:", error);
     // duplicate code error
     if (error.code === "ER_DUP_ENTRY") {
       return res.status(409).json({
