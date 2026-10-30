@@ -8,6 +8,7 @@ Hiya gang! This is just a React template for everyone, here's the commands to ge
 git clone https://github.com/naz01235/TripStack-Group1.git
 npm install
 npm run dev
+npm install leaflet react-leaflet
 ```
 
 # Here is my branch

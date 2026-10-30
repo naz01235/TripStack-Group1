@@ -1,17 +1,16 @@
-import React, {useState} from 'react';
+import React, { useState } from "react";
 import Button from "../../components/button/Button.jsx";
 import DateBox from "../../components/dateBox/dateBox";
 import InputBox from "../../components/inputBox/inputBox";
 import TextArea from "../../components/textArea/textArea";
-import styles from "./NewTripPage.module.css"
+import styles from "./NewTripPage.module.css";
 
 export default function NewTripPage() {
-
-  const [newTrip,setNewTrip] = useState({
-    destination_name:"",
+  const [newTrip, setNewTrip] = useState({
+    destination_name: "",
     start_date: "",
     end_date: "",
-    description_text: ""
+    description_text: "",
   });
 
   const handleSubmit = async (e) => {          
@@ -34,27 +33,26 @@ export default function NewTripPage() {
             throw new Error(data.message || "Save new trip unsuccessful");
         }
 
-        console.log("You successfully saved a new trip:", data);
-        // cleaning form after submission
-        setNewTrip({
-          destination_name: "",
-          start_date: "",
-          end_date: "",
-          description_text: "",
-        });
-        
-        } catch(error) {
-            console.error(error.message);
-        }
-    };
+      console.log("You successfully saved a new trip:", data);
+      // cleaning form after submission
+      setNewTrip({
+        destination_name: "",
+        start_date: "",
+        end_date: "",
+        description_text: "",
+      });
+    } catch (error) {
+      console.error(error.message);
+    }
+  };
 
-  const handleChange = (e)=> {
-    const {name,value} = e.target
-        setNewTrip ((prev)=> ({
-            ...prev,
-            [name]:value
-        }))
-  }  
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setNewTrip((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   return (
   <form  className={styles.container} onSubmit={handleSubmit}>
@@ -93,7 +91,6 @@ export default function NewTripPage() {
             name="end_date"
             value={newTrip.end_date}
             onChange={handleChange}
-            min={newTrip.start_date}
             required
           />
         </div>
@@ -114,4 +111,3 @@ export default function NewTripPage() {
       </form>
   );
 }
-

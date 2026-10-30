@@ -1,5 +1,7 @@
 const { pool } = require("../../db-connection");
 
+const { isValidDate } = require("../dates/dateValidator");
+
 // --------------------------------- GET request for past trips
 exports.getPastTrips = async (req, res) => {
   try {
@@ -20,6 +22,15 @@ exports.getPastTrips = async (req, res) => {
 
 exports.postNewTrip = async (req, res) => {
   const newTrip = req.body;
+
+  // this is to validate the start date, to stop past dates being selected
+  if (newTrip.start_date && isValidDate(newTrip.start_date)) {
+    return res.status(400).json({
+      message: "Creating new trip failed",
+      error: "Start date cannot be a past date",
+    });
+  }
+
   try {
     // destination name required
     if (!newTrip.destination_name || !newTrip.destination_name.trim()) {
