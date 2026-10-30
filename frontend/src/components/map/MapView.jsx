@@ -111,23 +111,33 @@ export default function MapView() {
 }
 
 function LocationMarker() {
-    const [position, setPosition] = useState(null)
+    const [positions, setPositions] = useState([]);
     useMapEvents({
         click(e) {
-            setPosition(e.latlng);
+            setPositions((previousPositions) => [
+                ...previousPositions,
+                e.latlng
+            ]);
         },
     });
 
-    if (position === null) {
-        return null;
-    }
-
     return (
-        <Marker position={position}>
-            <Popup>
-                Event
-            </Popup>
-        </Marker>
+        <>
+            {positions.map((position, index) => (
+                <Marker key={index} position={position}
+                    eventHandlers={{
+                        popupclose: () => {
+                            setPositions((previousPositions) =>
+                                previousPositions.filter((_, i) => i !== index)
+                            );
+                        }
+                    }}
+                >
+                    <Popup>
+                        Your Event {index + 1}
+                    </Popup>
+                </Marker>
+            ))}
+        </>
     );
 }
-
