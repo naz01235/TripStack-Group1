@@ -130,8 +130,15 @@ function LocationMarker() {
     return (
         <>
             {positions.map((marker) => (
-                <Marker key={marker.id} position={marker.position}>
-                    <Popup>
+                <Marker key={marker.id} position={marker.position} eventHandlers={{
+                    popupclose: () => {
+                        setPositions((previousPositions) => previousPositions.filter(
+                            (item) => item.id !== marker.id)
+                        );
+                    }
+                }}
+                >
+                    <Popup closeOnClick={false} autoClose={false}>
                         <input type="text" value={marker.name}
                             onChange={(e) => {
                                 setPositions((previousPositions) => previousPositions.map((item) =>
