@@ -16,7 +16,11 @@ export default function NewTripPage() {
 
   const handleSubmit = async (e) => {          
         e.preventDefault();
-       
+        // check if end date is before start date
+        if (newTrip.end_date <= newTrip.start_date) {
+          alert("End date must be after start date");
+          return;
+        }
         try {   // Post request to database
             const res = await fetch ("http://localhost:3000/newtrip", {
                 method :"POST",
@@ -89,6 +93,7 @@ export default function NewTripPage() {
             name="end_date"
             value={newTrip.end_date}
             onChange={handleChange}
+            min={newTrip.start_date}
             required
           />
         </div>
