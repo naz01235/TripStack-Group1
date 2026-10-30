@@ -5,13 +5,21 @@ const { isValidDate } = require("../dates/dateValidator");
 // --------------------------------- GET request for past trips
 exports.getPastTrips = async (req, res) => {
   try {
+    const [rows] = await pool.promise().query(
+      `SELECT * FROM trips
+      WHERE end_date < CURRENT_DATE
+      ORDER BY start_date DESC`,
+    );
+
     console.log("Past trips:", rows);
+
     res.status(200).json({
       message: "Past trips retrieved successfully",
       pastTrips: rows,
     });
   } catch (error) {
     console.error("Error:", error.message);
+
     return res.status(500).json({
       message: "Failed to retrieve past trips",
     });
