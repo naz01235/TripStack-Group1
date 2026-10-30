@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Bed, Car, Compass, FileText, Plane, Utensils } from "lucide-react";
-import styles from "./tripCard.css";
+import "./tripCard.css";
 
 // connecting categories to lucide icons, might change this later but thought it might be fun!
 const icons_linked = {
