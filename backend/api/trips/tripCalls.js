@@ -21,12 +21,14 @@ exports.getPastTrips = async (req, res) => {
       });
     }  
     console.log("Past trips:", rows);
+
     res.status(200).json({
       message: "Past trips retrieved successfully",
       pastTrips: rows,
     });
   } catch (error) {
     console.error("Error:", error.message);
+
     return res.status(500).json({
       message: "Failed to retrieve past trips",
     });
