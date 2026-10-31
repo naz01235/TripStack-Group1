@@ -1,4 +1,5 @@
 const { isValidDate } = require("../dates/dateValidator");
+const { pool } = require("../../db-connection");
 
 // POST CODE for add flight
 exports.addFlightWithDuffel = async (req, res) => {
@@ -8,9 +9,26 @@ exports.addFlightWithDuffel = async (req, res) => {
     destinationCode, // To: "Tokyo" on wireframe
     departureDate, // From Date: "2026-10-12"
     returnDate, // To Date: "2026-10-22"
+    price,
     notes, // Notes box
     userId,
   } = req.body;
+
+  const extractIata = (str) => {
+    if (!str) return "";
+    const match = str.match(/\(([^)]+)\)/);
+    if (match && match[1]) return match[1].trim().toUpperCase();
+    return str.trim().toUpperCase().substring(0, 3);
+  };
+
+  const cleanOrigin = extractIata(originCode);
+  const cleanDestination = extractIata(destinationCode);
+
+  if (cleanOrigin.length !== 3 || cleanDestination.length !== 3) {
+    return res
+      .status(400)
+      .json({ error: "Please enter valid 3-letter airport codes (e.g. LHR)." });
+  }
 
   if (departureDate && !isValidDate(departureDate)) {
     return res
@@ -116,16 +134,21 @@ exports.addFlightWithDuffel = async (req, res) => {
       );
 
       const newItemId = boardResult.insertId;
+      const formattedPrice = price ? parseFloat(price).toFixed(2) : null;
+      const validArrivalDate =
+        returnDate && returnDate.trim() !== "" ? returnDate : departureDate;
 
       await connection.query(
-        "INSERT INTO flight_details (board_item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO flight_details (board_item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date, price, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
           newItemId,
-          flightNumber,
-          originCode,
-          destinationCode,
+          flightNumber ? flightNumber.substring(0, 20) : "Pending",
+          cleanOrigin,
+          cleanDestination,
           departureDate,
-          returnDate || departureDate,
+          validArrivalDate,
+          formattedPrice,
+          notes || null,
         ],
       );
 
@@ -135,11 +158,12 @@ exports.addFlightWithDuffel = async (req, res) => {
         item_id: newItemId,
         trip_id: parseInt(tripId),
         category: "Flight",
-        title: `Flight route to ${destinationCode}`,
+        title: `Flight route to ${cleanDestination}`,
         description: mergedDescription,
         flight_number: flightNumber,
-        departure_airport: originCode,
-        arrival_airport: destinationCode,
+        departure_airport: cleanOrigin,
+        arrival_airport: cleanDestination,
+        price: formattedPrice ? parseFloat(formattedPrice) : null,
         created_at: new Date(),
       });
     } catch (dbErr) {
@@ -149,10 +173,7 @@ exports.addFlightWithDuffel = async (req, res) => {
       connection.release();
     }
   } catch (error) {
-    console.error(
-      "Duffel or database transaction processing failed:",
-      error.message,
-    );
+    console.error("Critical database transaction failed:", error.message);
     return res.status(500).json({ error: "Processing flight data failed" });
   }
 };

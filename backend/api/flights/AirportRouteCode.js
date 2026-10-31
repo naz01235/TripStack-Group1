@@ -39,7 +39,7 @@ exports.getAirportRouteCode = async (req, res) => {
       .map((place) => ({
         iata_code: place.iata_code,
         name: place.name,
-        city_name: place.city_name || place.city?.name || place.name,
+        city_name: place.city?.name || place.name,
       }));
     return res.status(200).json(locations);
   } catch (error) {
