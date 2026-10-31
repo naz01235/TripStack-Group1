@@ -173,7 +173,7 @@ exports.addFlightWithDuffel = async (req, res) => {
       connection.release();
     }
   } catch (error) {
-    console.error("Critical database transaction failed:", error.message);
+    console.error("Critical database transaction failure:", error.message);
     return res.status(500).json({ error: "Processing flight data failed" });
   }
 };
