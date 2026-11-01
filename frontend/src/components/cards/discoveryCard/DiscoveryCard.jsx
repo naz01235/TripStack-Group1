@@ -39,6 +39,14 @@ export default function DiscoveryCard({ item = sampleItem, onDelete, onEdit }) {
     <article className="discovery-card">
       {/* Display image if the discovery has one */}
       <img src={item.imageUrl} alt={item.title} className="trip-card-image" />
+      <div className="discovery-card-content">
+        {/* Display category icon and title */}
+        <div className="discovery-card-header">
+          <Icon size={20} />
+
+          <h3>{item.title}</h3>
+        </div>
+      </div>
     </article>
   );
 }
