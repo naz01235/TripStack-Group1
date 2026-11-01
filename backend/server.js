@@ -12,6 +12,7 @@ const {
 const { addFlightWithDuffel } = require("./api/flights/addFlight");
 const { getAirportRouteCode } = require("./api/flights/AirportRouteCode");
 const { getAirportDetails } = require("./api/flights/airportDetails");
+const { getSearchResults } = require("./api/searchBar/controllers.js");
 
 const port = 3000;
 const api = express();
@@ -33,6 +34,7 @@ api.get("/pasttrip", getPastTrips);
 api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
 api.get("/api/airports/:iataCode", getAirportDetails);
+api.get("/api/search/:page/:search", getSearchResults);
 
 //post
 api.post("/api/board_items", postBoardP);

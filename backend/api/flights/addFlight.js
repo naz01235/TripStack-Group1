@@ -1,14 +1,36 @@
-// POST CODE for add flight, changed from Amadeus to duffel API because it's free
+const { isValidDate } = require("../dates/dateValidator");
+
+// POST CODE for add flight
 exports.addFlightWithDuffel = async (req, res) => {
   const { tripId } = req.params;
   const {
     originCode, // From: "London" on wireframe
     destinationCode, // To: "Tokyo" on wireframe
-    departureDate, // From Date: "2026-10-12" remember dates are the other way around ME
+    departureDate, // From Date: "2026-10-12"
     returnDate, // To Date: "2026-10-22"
     notes, // Notes box
     userId,
   } = req.body;
+
+  if (departureDate && !isValidDate(departureDate)) {
+    return res
+      .status(400)
+      .json({ error: "Departure date cannot be a past date" });
+  }
+
+  if (returnDate && !isValidDate(returnDate)) {
+    return res.status(400).json({ error: "Return date cannot be a past date" });
+  }
+
+  if (
+    departureDate &&
+    returnDate &&
+    new Date(returnDate) < new Date(departureDate)
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Return date cannot be before the departure date" });
+  }
 
   try {
     let flightNumber = "Pending";
@@ -44,7 +66,7 @@ exports.addFlightWithDuffel = async (req, res) => {
                       ]
                     : []),
                 ],
-                passengers: [{ type: "adult" }],
+                passengers: [{ type: "adult" }], // ignore this, this is for duffel
               },
             }),
           },
@@ -54,7 +76,7 @@ exports.addFlightWithDuffel = async (req, res) => {
 
         if (data.data?.offers?.length > 0) {
           const topOffer = data.data.offers[0];
-          const firstSegment =
+          const segments =
             topOffer.slices?.flatMap((s) => s.segments || []) || [];
           if (segments.length > 0) {
             flightNumber = segments

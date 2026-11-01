@@ -11,6 +11,7 @@ import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
+
 // import GetDiscovery from "./GetDiscovery.jsx";
 
 
@@ -35,6 +36,8 @@ export default function App() {
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
+
+    
       </Route>
 
       {/* <Route path="/discovery">
