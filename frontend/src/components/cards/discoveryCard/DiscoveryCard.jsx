@@ -4,8 +4,20 @@ import React, { useState } from 'react';
 import { Bed, Car, Compass, FileText, Plane, Utensils } from 'lucide-react';
 import './DiscoveryCard.css';
 
+// ADDING THIS TO FEED FRONTEND PAGE BUT AFTER WILL NEED TO BE PULLED FROM DATABASE
+
+const sampleItem = {
+  id: 1,
+  type: 'image',
+  category: 'Dining',
+  title: 'NameOfTheRestaurant',
+  description: 'Amazing restaurant with view',
+  imageUrl: '/images/restaurant.jpg',
+  timeAgo: '5d ago',
+};
+
 // connecting categories to lucide icons, might change this later but thought it might be fun!
-const icons_linked = {
+const iconsLinked = {
   Stay: Bed,
   Dining: Utensils,
   Flight: Plane,
@@ -14,13 +26,19 @@ const icons_linked = {
   Note: FileText,
 };
 
-export default function DiscoveryCard({ item, onDelete, onEdit }) {
-  // add params
-  const {} = item;
+export default function DiscoveryCard({ item = sampleItem, onDelete, onEdit }) {
+  // Get the correct icon for the category
+  const Icon = iconsLinked[item.category];
+
   // put initial state and setter here later
   const [] = useState(false);
 
   // format dates to match wireframe and look nicer
   // should go header -> badge -> actionButtons -> if onClick for onDelete & onEdit
-  return;
+  return (
+    <article className="discovery-card">
+      {/* Display image if the discovery has one */}
+      <img src={item.imageUrl} alt={item.title} className="trip-card-image" />
+    </article>
+  );
 }
