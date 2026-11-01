@@ -46,6 +46,11 @@ export default function DiscoveryCard({ item = sampleItem, onDelete, onEdit }) {
 
           <h3>{item.title}</h3>
         </div>
+        <p>{item.description}</p>
+        <a href={item.url} target="_blank">
+          Visit website
+        </a>
+        <span className="discovery-card-time">{item.timeAgo}</span>
       </div>
     </article>
   );
