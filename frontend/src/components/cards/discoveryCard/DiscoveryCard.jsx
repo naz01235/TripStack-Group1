@@ -12,6 +12,7 @@ const sampleItem = {
   category: 'Dining',
   title: 'NameOfTheRestaurant',
   description: 'Amazing restaurant with view',
+  url: 'http://www.uol.com.br',
   imageUrl: '/images/restaurant.jpg',
   timeAgo: '5d ago',
 };
@@ -36,26 +37,26 @@ export default function DiscoveryCard({ item = sampleItem, onDelete, onEdit }) {
   // format dates to match wireframe and look nicer
   // should go header -> badge -> actionButtons -> if onClick for onDelete & onEdit
   return (
-    <article className="discovery-card">
-      {/* Display image if the discovery has one */}
-      <img
-        src={item.imageUrl}
-        alt={item.title}
-        className="discovery-card-image"
-      />
-      <div className="discovery-card-content">
-        {/* Display category icon and title */}
-        <div className="discovery-card-header">
-          <Icon size={20} />
+    <a href={item.url} target="_blank" className="discovery-card-link">
+      <article className="discovery-card">
+        {/* Display image if the discovery has one */}
+        <img
+          src={item.imageUrl}
+          alt={item.title}
+          className="discovery-card-image"
+        />
+        <div className="discovery-card-content">
+          {/* Display category icon and title */}
+          <div className="discovery-card-header">
+            <Icon size={20} />
 
-          <h3>{item.title}</h3>
+            <h3>{item.title}</h3>
+          </div>
+          <p>{item.description}</p>
+
+          <span className="discovery-card-time">{item.timeAgo}</span>
         </div>
-        <p>{item.description}</p>
-        <a href={item.url} target="_blank">
-          Visit website
-        </a>
-        <span className="discovery-card-time">{item.timeAgo}</span>
-      </div>
-    </article>
+      </article>
+    </a>
   );
 }
