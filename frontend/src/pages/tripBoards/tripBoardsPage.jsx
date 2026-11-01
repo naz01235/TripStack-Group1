@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Button from '../../components/button/Button';
-import TripCard from '../../components/cards/tripCard/tripCard';
+import TripCard from '../../components/cards/discoveryCard/DiscoveryCard';
 
 const categories = ['All', 'Food', 'Activities', 'Accomodation', 'Flights'];
 
@@ -45,10 +45,9 @@ export default function TripBoards() {
           </Button>
         ))}
       </section>
-       <section
-        className="discovery-cards">
-          <TripCard></TripCard>
-        </section>
+      <section className="discovery-cards">
+        {/* <TripCard></TripCard> */}
+      </section>
     </>
   );
 }

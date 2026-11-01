@@ -51,3 +51,9 @@ textarea {
 }
 
 /* Cards */
+.card-base {
+  background-color: var(--color-surface);
+  border: 1px solid var(--divider-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
