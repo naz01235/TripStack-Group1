@@ -1,11 +1,11 @@
 .discovery-card {
-  width: 100%;
+  width: 240px;
 }
 
 .discovery-card-image {
   width: 100%;
   height: 160px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .discovery-card-content {
