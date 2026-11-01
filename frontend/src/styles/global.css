@@ -21,13 +21,22 @@ html[data-theme='dark'] {
 
 body {
   margin: 0;
-  min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-family);
   font-size: var(--font-body);
   line-height: 1.6;
   background: var(--color-background);
-  color: var(--color-text);
+  color: var(--color-text-primary);
+}
+
+.main-container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+  padding-top: 20px;
+}
+
+.main-container-narrow {
+  width: min(100% - 2rem, 720px);
 }
 
 img,
