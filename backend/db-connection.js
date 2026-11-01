@@ -1,4 +1,4 @@
-require("dotenv").config(); //adding dotenv to hide password
+require("dotenv").config();
 const mysql = require("mysql2");
 
 exports.pool = mysql.createPool({
