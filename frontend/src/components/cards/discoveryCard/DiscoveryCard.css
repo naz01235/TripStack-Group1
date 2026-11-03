@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin: var(--space-sm) 0;
 }
 
 .discovery-card-header h3 {
@@ -34,7 +34,11 @@
 .discovery-card-link {
   text-decoration: none;
   display: block;
+  break-inside: avoid;              
+  margin-bottom: var(--space-md);   
+  color: inherit;                  
 }
+
 
 .cardContainer {
   display: flex;
