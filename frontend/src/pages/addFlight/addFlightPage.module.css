@@ -1,16 +1,14 @@
 .title {
-  color: #000000;
-  font-weight: bold;
-  font-size: 18px;
-  margin: 0 0 2px 0;
+  color: var(--color-text-primary);
+  font-weight: var(--weight-bold);
+  font-size: var(--font-heading);
+  margin-bottom: var(--space-lg);
 }
 
 .container {
-  border: 1px solid #000000;
-  background-color: #ffffff;
   box-sizing: border-box;
+  width: 100%;
   max-width: 420px;
-  padding: 15px;
 }
 
 .subtitle {
@@ -46,12 +44,16 @@
 
 .row {
   display: flex;
-  gap: 15px;
-  margin-bottom: 12px;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .fieldGroup {
   flex: 1;
+}
+
+.field {
+  margin-bottom: var(--space-md);
 }
 
 .textarea {
