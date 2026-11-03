@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Button from '../../components/button/Button';
 import DiscoveryCard from '../../components/cards/discoveryCard/DiscoveryCard';
+import './tripBoardsPage.css';
 
 const categories = ['All', 'Food', 'Activities', 'Accomodation', 'Flights'];
 

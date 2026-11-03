@@ -12,6 +12,35 @@
   align-items: center;
   gap: var(--space-sm);
 }
+
+.page-header-trip {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.page-header-edit {
+  display: inline-flex; /* https://www.geeksforgeeks.org/css/what-is-the-difference-between-displayinline-flex-and-displayflex-in-css/*/
+  padding: var(--space-xs);
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+}
+
+/* Toolbar: search + action buttons */
+.board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.board-toolbar-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+
 .board-toolbar .btn {
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -20,10 +49,30 @@
 
 .board-toolbar .btn:hover {
   background: var(--color-background);
-  border-color: var(--color-primary);
+  border-color: var(--color-primary);  
   color: var(--color-primary);
 }
 
+/* Category filters */
+.discovery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.discovery-filters .btn:not(.active) {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--input-border);
+}
+
+.discovery-filters .btn:not(.active):hover {
+  background: var(--color-background);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
 
 .boardPageWrapper {
   width: 100%;
