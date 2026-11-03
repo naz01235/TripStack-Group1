@@ -4,6 +4,7 @@ const { pool } = require("../../db-connection");
 //greenlist approved pages
 //check page is on approved list, then go into the switch
 //at some point we need to make sure the user can only see their own data
+const greenlist = [];
 
 exports.selectSearchResults = async (page, search) => {
   try {
@@ -27,6 +28,7 @@ exports.selectSearchResults = async (page, search) => {
           .promise()
           .query(sqlQuery, Array(3).fill(searchTerm)));
     }
+    console.log(results);
     return results;
   } catch (error) {
     console.error(error);

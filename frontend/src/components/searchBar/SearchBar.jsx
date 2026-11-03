@@ -81,6 +81,7 @@ export function SearchBar() {
         />
       </div>
       <div>
+        {console.log(searchResult, "search bar comp")}
         <SearchResultsCard searchResult={searchResult} />
       </div>
     </form>
