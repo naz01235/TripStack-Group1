@@ -4,8 +4,6 @@ import { Routes, Route } from "react-router-dom";
 import NavLayout from "./components/nav/navLayout.jsx";
 import Home from "./pages/homePage/home.jsx";
 import AllTripsPage from "./pages/AllTrips/AllTripsPage.jsx";
-import UpcomingPage from "./pages/upcoming/UpcomingPage.jsx";
-import PastTrips from "./pages/PastPage/PastPage.jsx";
 import NewTripPage from "./pages/newTrip/NewTripPage.jsx";
 import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
@@ -14,10 +12,8 @@ import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 
 // import GetDiscovery from "./GetDiscovery.jsx";
 
-
 export default function App() {
   return (
-
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
@@ -25,8 +21,6 @@ export default function App() {
         <Route path="/trips">
           <Route index element={<AllTripsPage />} />
 
-          <Route path="/trips/upcoming" element={<UpcomingPage />} />
-          <Route path="/trips/past" element={<PastTrips />} />
           <Route path="/trips/new" element={<NewTripPage />} />
         </Route>
 
@@ -36,8 +30,6 @@ export default function App() {
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-
-    
       </Route>
 
       {/* <Route path="/discovery">
@@ -47,4 +39,3 @@ export default function App() {
     </Routes>
   );
 }
-

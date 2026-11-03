@@ -14,8 +14,6 @@ export default function NavBar() {
 
   const tripTabs = [
     { name: "All trips", path: "/trips" },
-    { name: "Upcoming", path: "/trips/upcoming" },
-    { name: "Past", path: "/trips/past" },
     { name: "New Trips", path: "/trips/new" },
   ];
 
@@ -36,23 +34,21 @@ export default function NavBar() {
       </div>
 
       <div className="nav-links">
-
         {isOnTrips && (
           <>
             {tripTabs.map((subLink) => (
               <NavLink
-              key={subLink.path}
-              to={subLink.path}
-              className={({ isActive }) =>
-                isActive ? "nav-item active" : "nav-item"
-            }
-            end={subLink.path === "/trips"}
-            >
+                key={subLink.path}
+                to={subLink.path}
+                className={({ isActive }) =>
+                  isActive ? "nav-item active" : "nav-item"
+                }
+                end={subLink.path === "/trips"}
+              >
                 {subLink.name}
               </NavLink>
             ))}
-           <span className="nav-divider">|</span>
-
+            <span className="nav-divider">|</span>
           </>
         )}
 
@@ -60,21 +56,20 @@ export default function NavBar() {
           <>
             {boardTabs.map((subLink) => (
               <NavLink
-              key={subLink.path}
-              to={subLink.path}
-              className={({ isActive }) =>
-                isActive ? "nav-item active" : "nav-item"
-            }
-            end={subLink.path === "/boards"}
-            >
+                key={subLink.path}
+                to={subLink.path}
+                className={({ isActive }) =>
+                  isActive ? "nav-item active" : "nav-item"
+                }
+                end={subLink.path === "/boards"}
+              >
                 {subLink.name}
               </NavLink>
             ))}
             <span className="nav-divider">|</span>
-
           </>
         )}
-        
+
         {dashboardTabs.map((link) => (
           <NavLink
             key={link.path}
@@ -93,8 +88,7 @@ export default function NavBar() {
         ))}
       </div>
 
-        <SearchBar />
-
+      <SearchBar />
     </nav>
   );
 }
