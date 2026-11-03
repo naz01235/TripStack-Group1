@@ -36,8 +36,7 @@ export default function TripBoards() {
       >
         {categories.map((category) => (
           <Button
-            key={category}
-            className="filter-button"
+            key={category}           
             active={selectedCategory === category}
             onClick={() => setSelectedCategory(category)} //Updates the selected category when the user clicks a button
           >
