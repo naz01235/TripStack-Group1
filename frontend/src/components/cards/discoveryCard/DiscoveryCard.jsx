@@ -4,18 +4,6 @@ import React, { useState } from 'react';
 import { Bed, Car, Compass, FileText, Plane, Utensils } from 'lucide-react';
 import './DiscoveryCard.css';
 
-// ADDING THIS TO FEED FRONTEND PAGE BUT AFTER WILL NEED TO BE PULLED FROM DATABASE
-
-const sampleItem = {
-  id: 1,
-  type: 'image',
-  category: 'Dining',
-  title: 'NameOfTheRestaurant',
-  description: 'Amazing restaurant with view',
-  url: 'http://www.uol.com.br',
-  imageUrl: '/images/restaurant.jpg',
-  timeAgo: '5d ago',
-};
 
 // connecting categories to lucide icons, might change this later but thought it might be fun!
 const iconsLinked = {
@@ -27,34 +15,64 @@ const iconsLinked = {
   Note: FileText,
 };
 
-export default function DiscoveryCard({ item = sampleItem, onDelete, onEdit }) {
-  // Get the correct icon for the category
-  const Icon = iconsLinked[item.category];
+// "item" is the discovery that the page sends to this card.
+export default function DiscoveryCard({ item }) {
+
+  // Find the icon for this category.
+  // If the category is not in the list, use the file icon instead.
+  const Icon = iconsLinked[item.category] || FileText;
 
   // put initial state and setter here later
   const [] = useState(false);
 
-  // format dates to match wireframe and look nicer
-  // should go header -> badge -> actionButtons -> if onClick for onDelete & onEdit
   return (
-    <a href={item.url} target="_blank" className="discovery-card-link">
+     // The whole card is a link. If the item has no url, it simply won't be clickable.
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="discovery-card-link"
+    >
       <article className="discovery-card">
-        {/* Display image if the discovery has one */}
-        <img
-          src={item.imageUrl}
-          alt={item.title}
-          className="discovery-card-image"
-        />
+        {/* Show the image ONLY if the item has an imageUrl */}
+        {item.imageUrl && (
+          <img
+            src={item.imageUrl}
+            alt={item.title}
+            className="discovery-card-image"
+          />
+        )}
+
         <div className="discovery-card-content">
-          {/* Display category icon and title */}
-          <div className="discovery-card-header">
-            <Icon size={20} />
+          {/* Show the icon and title ONLY if the item has a title */}
+          {item.title && (
+            <div className="discovery-card-header">
+              <Icon size={20} />
+              <h3>{item.title}</h3>
+            </div>
+          )}
 
-            <h3>{item.title}</h3>
+          {/* Flight details: only appear on flight items */}
+          {item.route && <p className="discovery-card-text">{item.route}</p>}
+          {item.dates && <p className="discovery-card-text">{item.dates}</p>}
+
+          {/* Description: only appears if the item has one */}
+          {item.description && (
+            <p className="discovery-card-text">{item.description}</p>
+          )}
+
+          {/* Web address: only appears on link items */}
+          {item.type === 'link' && (
+            <p className="discovery-card-text discovery-card-url">{item.url}</p>
+          )}
+
+          {/* Bottom line: where it came from, and when it was saved */}
+          <div className="discovery-card-footer">
+            {item.source && (
+              <span className="discovery-card-source">{item.source}</span>
+            )}
+            <span className="discovery-card-time">{item.timeAgo}</span>
           </div>
-          <p>{item.description}</p>
-
-          <span className="discovery-card-time">{item.timeAgo}</span>
         </div>
       </article>
     </a>

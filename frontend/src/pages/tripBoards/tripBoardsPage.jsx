@@ -105,7 +105,10 @@ export default function TripBoards() {
         ))}
       </section>
       <section className="discovery-cards">
-        <DiscoveryCard></DiscoveryCard>
+       
+        {sampleDiscoveries.map((item) => (
+          <DiscoveryCard key={item.id} item={item} />
+        ))}
       </section>
     </>
   );
