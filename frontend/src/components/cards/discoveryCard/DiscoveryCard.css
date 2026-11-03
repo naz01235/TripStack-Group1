@@ -39,6 +39,37 @@
   color: inherit;                  
 }
 
+.discovery-card-link:hover .discovery-card,
+.discovery-card-link:focus-visible .discovery-card {
+  border-color: var(--color-secondary);
+}
+
+.discovery-card-text {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+.discovery-card-url {
+  color: var(--color-primary);
+}
+
+.discovery-card-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.discovery-card-source {
+  color: var(--color-text-secondary);
+  font-size: var(--font-small);
+}
+
+.discovery-card-time {
+  color: var(--color-primary);
+  font-size: var(--font-small);
+  font-weight: var(--weight-bold);
+}
 
 .cardContainer {
   display: flex;
