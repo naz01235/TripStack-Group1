@@ -15,9 +15,9 @@ export default function TripBoards() {
       <header className="page-header">
         {/* <h2>Collect. Curate. Travel</h2> */}
         <h2>My trip discoveries</h2>
-        <div className="page-header__details">
-          <p className="page-header__trip">Tokyo Oct12 - Oct 22</p>
-          <button className="page-header__edit" aria-label="Edit trip details">
+        <div className="page-header-details">
+          <p className="page-header-trip">Tokyo Oct12 - Oct 22</p>
+          <button className="page-header-edit" aria-label="Edit trip details">
             {/* <PencilIcon /> */}
           </button>
         </div>
@@ -25,7 +25,7 @@ export default function TripBoards() {
       </header>
       <div className="board-toolbar">
         {/* <SearchBar /> */}
-        <div className="board-toolbar">
+        <div className="board-toolbar-actions">
           <Button>Add Discovery</Button>
           <Button>Add Flight</Button>
         </div>

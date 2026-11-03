@@ -1,4 +1,17 @@
+/* Header */
+.page-header {
+  margin-bottom: var(--space-md);
+}
 
+.page-header h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.page-header-details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
 .board-toolbar .btn {
   background: var(--color-surface);
   color: var(--color-text-primary);
