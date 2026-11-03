@@ -1,5 +1,9 @@
 .discovery-card {
-  width: 240px;
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--divider-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .discovery-card-image {
