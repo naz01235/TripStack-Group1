@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import FilterButton from "../../components/button/FilterButton.jsx";
-// import MapView from "../../components/map/MapView.jsx";
+import MapView from "../../components/map/MapView.jsx";
 
 
 export default function AllTripsPage() {
