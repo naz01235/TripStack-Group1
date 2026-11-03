@@ -25,7 +25,7 @@ export default function TripBoards() {
       </header>
       <div className="board-toolbar">
         {/* <SearchBar /> */}
-        <div className="board-toolbar__actions">
+        <div className="board-toolbar">
           <Button>Add Discovery</Button>
           <Button>Add Flight</Button>
         </div>

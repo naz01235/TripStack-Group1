@@ -1,3 +1,17 @@
+
+.board-toolbar .btn {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.board-toolbar .btn:hover {
+  background: var(--color-background);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+
 .boardPageWrapper {
   width: 100%;
   max-width: 1200px;
