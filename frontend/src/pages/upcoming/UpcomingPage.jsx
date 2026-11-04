@@ -1,5 +1,5 @@
 import { useState,useEffect } from "react";
-
+import styles from "./UpcomingPage.module.css"
 export default function UpcomingPage() {
 
   const [upTrips, setUpTrips] = useState([]); 
@@ -47,12 +47,14 @@ export default function UpcomingPage() {
 
       
   return (
-    <div>
-      <h2>Upcoming Trips List</h2>
+    <div className={styles.container}>
+      <div classname={styles.header}>
+        <h2>Upcoming Trips List</h2>
+      </div>
       {upTrips.length=== 0 ? "You don't have any upcoming trip. You need holiday!" :
-        <ol>
+        <ol className={styles.upcomingList}>
           {upTrips.map((trip) => (
-            <li key={trip.trip_id}>
+            <li className={styles.listItem} key={trip.trip_id}>
               <h3>{trip.destination_name}</h3>
               <p>Departure: {trip.start_date}</p>
               <p>Return: {trip.end_date}</p>
