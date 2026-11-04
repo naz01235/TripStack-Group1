@@ -1,24 +1,30 @@
-/* .custom-btn {
-  background: #ffffff;
-  border: 1px solid #000000;
-  font-size: 0.85rem;
-  cursor: pointer;
+.btnPrimary {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
+  height: 38px;
+  min-width: 140px;
+  padding: 0 var(--space-md, 16px);
+  background-color: var(--color-primary, #385c29);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm, 5px);
+  font-weight: var(--weight-bold, bold);
+  font-size: var(--font-body, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 
-.custom-btn:hover {
-  background-color: #dedddd;
+.btnPrimary:hover {
+  background-color: var(--color-primary-hover, #2c4721);
 }
 
-.custom-btn.active {
-  background-color: #eaeaea;
+.btnPrimary:active {
+  background-color: var(--input-focus-border, #9aa15c);
+  transform: scale(0.98);
 }
-
-.custom-btn {
-  height: 34px;
-  padding: 0 16px;
-}
-
-*/ 

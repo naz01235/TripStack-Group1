@@ -18,7 +18,7 @@
 
 textarea.customTextArea {
   background-color: var(--input-background, #ffffff);
-  border: 1px solid var(--input-border, #d2b48c) !important;
+  border: 1px solid var(--input-border, #d2b48c);
   border-radius: var(--radius-sm, 5px);
   font-family: var(--font-family);
   color: var(--color-text-primary);
@@ -30,20 +30,15 @@ textarea.customTextArea {
   max-width: 480px;
   min-height: 140px;
   width: 100%;
-  resize: vertical !important;
-}
-
-textarea.customTextArea {
-  border-color: var(--input-focus-border, #9aa15c) !important;
-  box-shadow: 0 0 0 3px var(--color-secondary, rgba(154, 161, 92, 0.2)) !important;
+  resize: vertical;
 }
 
 .requiredStar {
-  color: (--color-error, #b42318);
+  color: var(--color-error, #b42318);
 }
 
-.customTextArea:focus {
-  border-color: var(--input-focus-border) !important;
-  box-shadow: 0 0 0 2px var(--color-secondary);
+textarea.customTextArea:focus {
+  border-color: var(--input-focus-border, #9aa15c);
+  box-shadow: 0 0 0 2px rgba(155, 160, 92, 0.2);
   outline: none;
 }
