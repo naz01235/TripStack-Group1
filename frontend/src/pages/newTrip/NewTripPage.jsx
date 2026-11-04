@@ -90,6 +90,7 @@ export default function NewTripPage() {
             id="end_date"
             name="end_date"
             value={newTrip.end_date}
+            min={newTrip.start_date}
             onChange={handleChange}
             required
           />
