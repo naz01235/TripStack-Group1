@@ -62,9 +62,3 @@
 [data-theme="dark"] .input {
   color-scheme: dark;
 }
-
-@supports (-moz-appearance: none) {
-  .input:focus {
-    border: 1.5px solid var(--input-focus-border, #9aa15c);
-  }
-}
