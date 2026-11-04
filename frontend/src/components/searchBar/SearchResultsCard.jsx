@@ -1,5 +1,9 @@
-export default function SearchResultsCard({ results }) {
-  const something = results?.map((e, i) => <li key={e.i}>{e}</li>);
+export default function SearchResultsCard({ searchResult }) {
+  return (
+    <ul>
+      {/* {searchResult.map((e, i) => {
+        <li key={e.i}>{e}</li>;
+      })} */}
+    </ul>
+  );
 
-  return <ul>{something}</ul>;
-}
