@@ -1,37 +1,25 @@
 .filter-button {
-  background-color: #ffeeba;
-  border: 1px solid #6e290e;
-  color: #6e290e;
+  background-color: var(--color-primary, #385c29);
+  border: 1px solid var(--color-primary, #385c29);
+  color: #ffffff;
   font-size: 14px;
   padding: 8px 16px;
   border-radius: 20px;
   cursor: pointer;
   margin-right: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    border-color 0.2s ease;
 }
 
 .filter-button:hover {
-  background-color: #ad5c3e;
-  color: #ffffff;
+  background-color: #b1b77c;
+  border-color: #b1b77c;
 }
 
 .filter-button.active {
-  background-color: #6e290e;
+  background-color: #9aa15c;
+  border-color: #9aa15c;
   color: #ffffff;
-}
-
-.filter-button-container {
-  align-items: center;
-  display: flex;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-md, 16px);
-}
-
-.filter-button-animate {
-  transition: all 0.3s cubic-bezier(0.4, 0 0.2, 1);
-  opacity: 1;
-  transform: scale(1);
-}
-
-.filter-button-animate:hover {
-  transform: translateY(-1px);
 }
