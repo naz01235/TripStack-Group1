@@ -1,3 +1,76 @@
+.discovery-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--divider-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.discovery-card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.discovery-card-content {
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  overflow-wrap: anywhere; /*https://www.w3schools.com/cssref/css3_pr_overflow-wrap.php*/
+}
+
+.discovery-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--space-sm) 0;
+}
+
+.discovery-card-header h3 {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.discovery-card-link {
+  text-decoration: none;
+  display: block;
+  break-inside: avoid;              
+  margin-bottom: var(--space-md);   
+  color: inherit;                  
+}
+
+.discovery-card-link:hover .discovery-card,
+.discovery-card-link:focus-visible .discovery-card {
+  border-color: var(--color-secondary);
+}
+
+.discovery-card-text {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+.discovery-card-url {
+  color: var(--color-primary);
+}
+
+.discovery-card-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.discovery-card-source {
+  color: var(--color-text-secondary);
+  font-size: var(--font-small);
+}
+
+.discovery-card-time {
+  color: var(--color-primary);
+  font-size: var(--font-small);
+  font-weight: var(--weight-bold);
+}
+
 .cardContainer {
   display: flex;
   flex-direction: column;
