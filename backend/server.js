@@ -1,7 +1,11 @@
 require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
-const { getBoardP, postBoardP } = require("./api/boardItems");
+const {
+  getBoardP,
+  postBoardP,
+  getBoardsWithoutUserID,
+} = require("./api/boardItems");
 const {
   postNewTrip,
   getPastTrips,
@@ -31,6 +35,7 @@ api.get("/", (req, res) => {
 
 //get
 api.get("/api/board_items/:user_id/:trip_id", getBoardP);
+api.get("/api/v2/board_items/:trip_id", getBoardsWithoutUserID);
 api.get("/pasttrip", getPastTrips);
 api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
