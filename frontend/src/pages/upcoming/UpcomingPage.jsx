@@ -3,6 +3,8 @@ import styles from "./UpcomingPage.module.css"
 export default function UpcomingPage() {
 
   const [upTrips, setUpTrips] = useState([]); 
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(()=> {
           const getUpTrip= async () => {
@@ -16,7 +18,10 @@ export default function UpcomingPage() {
                   setUpTrips(data.upTrips)  // see line 96 in server.js 
                   console.log(data.upTrips)
               } catch(error) {
-                  console.error("Error fetching past trips:", error.message)
+                  console.error("Error fetching past trips:", error.message);
+                  setError(error.message);
+              }  finally {
+                setLoading(false);
               }  
           };
           getUpTrip()
@@ -29,6 +34,7 @@ export default function UpcomingPage() {
         );
         if (!confirm) return;
         try {
+          setError("");
           const response = await fetch(`http://localhost:3000/upcomingtrip/${tripId}`,
           {method:"DELETE"}  
           );
@@ -42,16 +48,30 @@ export default function UpcomingPage() {
           );
         } catch(error) {
           console.error("Error deleting trip:", error.message);
+          setError(error.message);
         }
       };
 
       
   return (
     <div className={styles.container}>
-      <div classname={styles.header}>
+      <div className={styles.header}>
         <h2>Upcoming Trips List</h2>
       </div>
-      {upTrips.length=== 0 ? "You don't have any upcoming trip. You need holiday!" :
+      {/* if page is loading */}
+      {loading && (
+        <p>
+          Loading upcoming trips...
+        </p>
+      )}
+
+      {/* show error */}
+      {!loading && error && (
+        <div>
+          <p>{error}</p>
+        </div>
+      )}
+      {!loading&&!error&& (upTrips.length=== 0 ? "You don't have any upcoming trip. You need holiday!" :
         <ol className={styles.upcomingList}>
           {upTrips.map((trip) => (
             <li className={styles.listItem} key={trip.trip_id}>
@@ -62,7 +82,7 @@ export default function UpcomingPage() {
             </li>
           ))}
         </ol>
-        }
+        )}
     </div>
   );
 }

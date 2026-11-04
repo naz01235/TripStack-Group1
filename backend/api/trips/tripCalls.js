@@ -162,8 +162,8 @@ exports.deletePastTrip = async (req, res) => {
       .query(
         `DELETE 
         FROM trips 
-        WHERE trip_id = ?",
-        [tripId])`
+        WHERE trip_id = ?`,
+        [tripId]
       );
 
     if (result.affectedRows === 0) {
@@ -201,8 +201,8 @@ exports.deleteUpcomingTrip = async (req, res) => {
       .query(
         `DELETE 
         FROM trips 
-        WHERE trip_id = ?", 
-        [tripId]`
+        WHERE trip_id = ?`, 
+        [tripId]
       );
 
     if (result.affectedRows === 0) {
