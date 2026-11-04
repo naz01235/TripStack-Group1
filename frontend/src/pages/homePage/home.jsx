@@ -1,6 +1,7 @@
 import React from "react";
 import NavLayout from "../../components/nav/navLayout";
 import { useNavigate, Routes, Route } from "react-router-dom";
+import MapView from "../../components/map/MapView";
 
 export default function Home() {
   const navigation = useNavigate();
@@ -15,6 +16,8 @@ export default function Home() {
       <main className="main-content">
         <p>Main content placeholder</p>
       </main>
+
+      <MapView />
 
     </div>
   );
