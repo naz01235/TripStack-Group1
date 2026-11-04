@@ -1,0 +1,11 @@
+.results-list {
+  width: 100%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 0px 8px #9aa15c;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+  max-height: 300px;
+  overflow-y: scroll;
+}

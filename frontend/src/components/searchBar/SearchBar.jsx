@@ -1,17 +1,14 @@
 import axios from "axios";
 import { Search } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Activity, useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
 import { useParams, useSearchParams, useLocation } from "react-router";
 
 export function SearchBar() {
   const [searchBarInput, setSearchBarInput] = useState("");
   const [searchResult, setsearchResult] = useState([]);
-
+  const [isShowingSearchResults, setIsShowingSearchResults] = useState(false);
   const params = useParams();
-  const searchParams = useSearchParams();
-
-  console.log(params, "params");
 
   const baseURL = "http://localhost:3000/api";
 
@@ -22,13 +19,12 @@ export function SearchBar() {
     if (!searchBarInput.trim()) {
       console.log("early exit from search");
       setsearchResult([]);
+      setIsShowingSearchResults(false);
       return;
     }
 
     const timer = setTimeout(async () => {
       try {
-        // CHANGE THIS TO GO TO BACKEND
-        //get the page the user is on, get their search input
         const searchResponse = await axios.get(`${baseURL}${pathname}/search`, {
           params: {
             page: pathname,
@@ -43,6 +39,7 @@ export function SearchBar() {
         }
 
         setsearchResult(searchResponse);
+        setIsShowingSearchResults("true");
       } catch (error) {
         console.error(error);
       }
@@ -58,19 +55,23 @@ export function SearchBar() {
   };
 
   return (
-    <form onSubmit={(e) => e.preventDefault()}>
-      <div className="search-box">
-        <Search className="search-icon" size={20} aria-hidden="true" />
-        <input
-          type="text"
-          placeholder="Search your adventures"
-          aria-label="Search your adventures"
-          onChange={handleInput}
-        />
-      </div>
+    <>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <div className="search-box">
+          <Search className="search-icon" size={20} aria-hidden="true" />
+          <input
+            type="text"
+            placeholder="Search your adventures"
+            aria-label="Search your adventures"
+            onChange={handleInput}
+          />
+        </div>
+      </form>
       <div>
-        <SearchResultsCard searchResult={searchResult} />
+        <Activity mode={isShowingSearchResults ? "visible" : "hidden"}>
+          <SearchResultsCard searchResult={searchResult} />
+        </Activity>
       </div>
-    </form>
+    </>
   );
 }
