@@ -5,6 +5,7 @@
     max-width: 760px;
     margin: 40px auto;
     padding: 32px;
+    box-sizing: border-box;
 }
 
 .header {
@@ -25,5 +26,35 @@
     width: 50%;
 }
 
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 24px;
+        margin: 25px auto;
+    }
+
+    .containerGroup {
+        width: 75%;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 16px;
+        margin: 15px auto;
+        gap: 12px;
+    }
+
+    .header h2 {
+        font-size: 21px;
+        letter-spacing: -0.3px;
+    }
+
+    .containerGroup {
+        width: 100%;
+    }
+}
 
 
