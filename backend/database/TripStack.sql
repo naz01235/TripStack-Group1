@@ -89,6 +89,7 @@ CREATE TABLE board_items (
     trip_id INT NOT NULL,
     user_id INT NOT NULL,
     category ENUM('Dining', 'Stay', 'Flight', 'Transport', 'Activity') NOT NULL,
+    type ENUM('image', 'note', 'link', 'flight') NULL,
     title VARCHAR(200) NULL,
     description TEXT NULL,
     source_url VARCHAR(2048) NULL,
@@ -128,7 +129,13 @@ VALUES
 (8, 21, "Flight", "test flight to Cardiff", "test flight board item for integration testing.", "https://example.com/test/item-26", "https://example.com/test/media-26.jpg"),
 (8, 21, "Stay", "test accommodation", "test stay board item.", "https://example.com/test/item-27", NULL),
 (8, 21, "Dining", "test restaurant", "test dining board item.", "https://example.com/test/item-28", "https://example.com/test/media-28.jpg"),
-(8, 21, "Transport", "test airport transfer", "test transport board item.", "https://example.com/test/item-29", "https://example.com/test/media-29.jpg");
+(8, 21, "Transport", "test airport transfer", "test transport board item.", "https://example.com/test/item-29", "https://example.com/test/media-29.jpg"),
+(2, 4, "Dining", "image", "NameOfTheRestaurant", "Amazing Resto with view", "https://www.instagram.com", "/images/restaurant.jpg"),
+(2, 4, "Activity", "note", NULL, "Here I just wanted to include a massive amount of text", NULL, NULL),
+(2, 4, "Activity", "link", NULL, "Here is a website link", "https://www.websitelink.com", NULL),
+(2, 4, "Activity", "image", "Photo Uploaded", NULL, NULL, "/images/bali.jpg"),
+(2, 4, "Stay", "image", "NameOfHotel", "Amazing 5 star Hotel", "https://www.tiktok.com", "/images/hotel.jpg"),
+(2, 4, "Flight", "flight", "Flight", "London - Tokyo | Oct12 - Oct 22 | I found this direct flight that seems reasonable", NULL, NULL);
 
 CREATE TABLE flight_details (
     flight_id INT AUTO_INCREMENT PRIMARY KEY,
