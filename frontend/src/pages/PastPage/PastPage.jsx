@@ -1,4 +1,5 @@
 import { useState,useEffect } from "react";
+import styles from "./PastPage.module.css";
 
 
 export default function PastPage() {
@@ -49,12 +50,14 @@ export default function PastPage() {
 
 
   return (
-    <div>
-      <h2>Past Trips List</h2>
+    <div className= {styles.container}>
+      <div className={styles.header}>
+        <h2>Past Trips List</h2>
+      </div>
       {pastTrips.length=== 0 ? "No past trips found" :
-        <ol>
+        <ol className = {styles.pastlist}>
           {pastTrips.map((trip) => (
-            <li key={trip.trip_id}>
+            <li className={styles.listItem} key={trip.trip_id}>
               <h3>{trip.destination_name}</h3>
               <p>Departure: {trip.start_date}</p>
               <p>Return: {trip.end_date}</p>
