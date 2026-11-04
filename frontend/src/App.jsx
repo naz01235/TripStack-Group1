@@ -14,10 +14,8 @@ import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 
 // import GetDiscovery from "./GetDiscovery.jsx";
 
-
 export default function App() {
   return (
-
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
@@ -36,15 +34,12 @@ export default function App() {
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-
-    
       </Route>
 
-      {/* <Route path="/discovery">
-        <Route path="/discovery/add" element={<AddDiscovery />} />
-        <Route path="/discovery/get" element={<GetDiscovery />} />
-      </Route> */}
+      <Route path="/discovery">
+        {/* <Route path="/discovery/add" element={<AddDiscovery />} />
+        <Route path="/discovery/get" element={<GetDiscovery />} /> */}
+      </Route>
     </Routes>
   );
 }
-
