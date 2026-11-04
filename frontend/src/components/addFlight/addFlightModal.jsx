@@ -1,14 +1,13 @@
 import React, { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import styles from "./addFlightPage.module.css";
+import { useParams } from "react-router-dom";
+import styles from "./addFlight.module.css";
 import DateBox from "../../components/dateBox/dateBox";
 import InputBox from "../../components/inputBox/inputBox";
 import TextArea from "../../components/textArea/textArea";
 import Button from "../../components/button/Button";
 import AirportInput from "../../components/airportInput/airportInput";
 
-export default function AddFlightPage() {
-  const navigate = useNavigate();
+export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   const { tripId } = useParams();
 
   const [formData, setFormData] = useState({
@@ -21,6 +20,8 @@ export default function AddFlightPage() {
   });
 
   const [isSaving, setIsSaving] = useState(false);
+
+  if (!isOpen) return null;
 
   const handleChange = (e) => {
     const name = e.target.name || e.target.id;
@@ -52,7 +53,8 @@ export default function AddFlightPage() {
       });
 
       if (response.ok) {
-        navigate(`/trips/${tripId || 1}/board`);
+        if (onFlightSaved) onFlightSaved();
+        onClose();
       }
     } catch (err) {
       console.error("Save failed:", err.message);
@@ -62,32 +64,21 @@ export default function AddFlightPage() {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        minHeight: "calc(100vh - 100px)",
-        width: "100vw",
-        position: "absolute",
-        left: 0,
-        boxSizing: "border-box",
-      }}
-    >
+    <div className={styles.backdrop} onClick={onClose}>
       <div
-        className={styles.container}
-        style={{ margin: "0 auto", width: "100%", maxWidth: "420px" }}
+        className={styles.modalContainer}
+        onClick={(e) => e.stopPropagation()}
       >
-        <h3 className={styles.title} style={{ textAlign: "left" }}>
-          Add Flight
-        </h3>
+        <div className={styles.modalHeader}>
+          <h3 className={styles.title}>Add Flight</h3>
+          <Button onClick={onClose} aria-label="Close modal">
+            &times;
+          </Button>
+        </div>
 
-        <form
-          onSubmit={handleSaveFlight}
-          style={{ width: "100%", display: "flex", flexDirection: "column" }}
-        >
-          <div className={styles.row} style={{ width: "100%" }}>
-            <div className={styles.fieldGroup} style={{ maxWidth: "100%" }}>
+        <form onSubmit={handleSaveFlight} className={styles.form}>
+          <div className={styles.row}>
+            <div className={styles.fieldGroup}>
               <AirportInput
                 label="From"
                 id="originCode"
@@ -96,7 +87,7 @@ export default function AddFlightPage() {
                 placeholder="LND"
               />
             </div>
-            <div className={styles.fieldGroup} style={{ maxWidth: "100%" }}>
+            <div className={styles.fieldGroup}>
               <AirportInput
                 label="To"
                 id="destinationCode"
@@ -110,7 +101,7 @@ export default function AddFlightPage() {
           </div>
 
           <div className={styles.row}>
-            <div className={styles.fieldGroup} style={{ maxWidth: "100%" }}>
+            <div className={styles.fieldGroup}>
               <DateBox
                 label="From Date"
                 id="departureDate"
@@ -120,7 +111,7 @@ export default function AddFlightPage() {
                 required={true}
               />
             </div>
-            <div className={styles.fieldGroup} style={{ maxWidth: "100%" }}>
+            <div className={styles.fieldGroup}>
               <DateBox
                 label="To Date"
                 id="returnDate"
@@ -133,10 +124,7 @@ export default function AddFlightPage() {
             </div>
           </div>
 
-          <div
-            className={styles.field}
-            style={{ width: "100%", marginBottom: "16px" }}
-          >
+          <div className={styles.field}>
             <InputBox
               label="Price"
               type="number"
@@ -148,7 +136,7 @@ export default function AddFlightPage() {
             />
           </div>
 
-          <div style={{ width: "100%", marginBottom: "24px" }}>
+          <div className={styles.field}>
             <TextArea
               label="Note about the flight"
               id="notes"
@@ -159,20 +147,12 @@ export default function AddFlightPage() {
             />
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              width: "100%",
-              marginTop: "16px",
-            }}
-          >
+          <div className={styles.actions}>
             <Button
               type="submit"
               className="btn-primary"
               isLoading={isSaving}
               disabled={isSaving}
-              style={{ alignSelf: "center" }}
             >
               {isSaving ? "Saving Flight..." : "Save Flight"}
             </Button>
