@@ -1,56 +1,44 @@
+import axios from "axios";
 import { Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
-// import SearchResultsCard from "./SearchResultsCard";
-
-const sampleData = [
-  {
-    id: 1,
-    title: "React Official Documentation",
-    url: "https://reactjs.org/",
-  },
-  {
-    id: 2,
-    title: "Mozilla Developer Network (MDN)",
-    url: "https://developer.mozilla.org/",
-  },
-  {
-    id: 3,
-    title: "Stack Overflow",
-    url: "https://stackoverflow.com/",
-  },
-  {
-    id: 4,
-    title: "GitHub",
-    url: "https://github.com/",
-  },
-  {
-    id: 5,
-    title: "npm",
-    url: "https://www.npmjs.com/",
-  },
-];
+import { useParams, useSearchParams, useLocation } from "react-router";
 
 export function SearchBar() {
   const [searchBarInput, setSearchBarInput] = useState("");
   const [searchResult, setsearchResult] = useState([]);
 
+  const params = useParams();
+  const searchParams = useSearchParams();
+
+  console.log(params, "params");
+
+  const baseURL = "http://localhost:3000/api";
+
+  const { pathname } = useLocation();
+  console.log("searchbar", useLocation());
+
   useEffect(() => {
-    //early exit for the search
     if (!searchBarInput.trim()) {
+      console.log("early exit from search");
       setsearchResult([]);
       return;
     }
 
     const timer = setTimeout(async () => {
       try {
-        const searchResponse = await sampleData.filter((data) => {
-          return data.title
-            .toLowerCase()
-            .includes(searchBarInput.toLowerCase());
+        // CHANGE THIS TO GO TO BACKEND
+        //get the page the user is on, get their search input
+        const searchResponse = await axios.get(`${baseURL}${pathname}/search`, {
+          params: {
+            page: pathname,
+            search: searchBarInput,
+          },
         });
 
-        if (!searchResponse) {
+        console.log(searchResponse, "searchResponse in searchbar");
+
+        if (!searchResult) {
           throw new Error("error");
         }
 
@@ -81,7 +69,6 @@ export function SearchBar() {
         />
       </div>
       <div>
-        {console.log(searchResult, "search bar comp")}
         <SearchResultsCard searchResult={searchResult} />
       </div>
     </form>
