@@ -36,10 +36,10 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* <Route path="/discovery">
-        <Route path="/discovery/add" element={<AddDiscovery />} />
-        <Route path="/discovery/get" element={<GetDiscovery />} />
-      </Route> */}
+      <Route path="/discovery">
+        {/* <Route path="/discovery/add" element={<AddDiscovery />} />
+        <Route path="/discovery/get" element={<GetDiscovery />} /> */}
+      </Route>
     </Routes>
   );
 }
