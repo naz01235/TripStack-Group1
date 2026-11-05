@@ -31,6 +31,8 @@ export default function App() {
 
         <Route path="/boards">
           <Route index element={<TripBoardsPage />} />
+        {/* For now we will type the address by hand. Later, the trip cards will link to it. */}
+          <Route path="/boards/:tripId" element={<TripBoardsPage />} />
           <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
