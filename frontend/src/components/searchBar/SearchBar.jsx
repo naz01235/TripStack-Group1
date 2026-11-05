@@ -51,6 +51,7 @@ export function SearchBar() {
 
   const handleInput = (e) => {
     setSearchBarInput(e.target.value);
+    setIsShowingSearchResults("true");
   };
 
   return (
@@ -66,9 +67,9 @@ export function SearchBar() {
       </div>
 
       <div>
-        <Activity mode={isShowingSearchResults ? "visible" : "hidden"}>
+        {isShowingSearchResults && (
           <SearchResultsCard searchResult={searchResult} pathname={pathname} />
-        </Activity>
+        )}
       </div>
     </div>
   );
