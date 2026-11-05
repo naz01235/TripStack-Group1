@@ -53,6 +53,11 @@ exports.getTripBoard = async (req, res) => {
       return res.status(404).json({ message: "Trip not found" });
     }
 
+    return res.status(200).json({
+        message: "Trip retrieved successfully",
+        trip: tripRows[0]
+    });
+
     } catch (error) {
     console.error("Error retrieving trip board:", error.message);
     return res.status(500).json({ message: "Failed to retrieve trip board" });

@@ -14,6 +14,7 @@ const { addFlightWithDuffel } = require("./api/flights/addFlight");
 const { getAirportRouteCode } = require("./api/flights/AirportRouteCode");
 const { getAirportDetails } = require("./api/flights/airportDetails");
 const { getSearchResults } = require("./api/searchBar/controllers.js");
+const { getTripBoard } = require("./api/trips/tripBoard");
 
 const port = 3000;
 const api = express();
