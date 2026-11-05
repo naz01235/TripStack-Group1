@@ -9,6 +9,7 @@ git clone https://github.com/naz01235/TripStack-Group1.git
 npm install
 npm run dev
 npm install leaflet react-leaflet
+npm install axios
 ```
 
 # Here is my branch

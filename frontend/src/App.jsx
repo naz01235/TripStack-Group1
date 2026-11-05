@@ -11,7 +11,6 @@ import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 import { ErrorPage } from "./pages/placeHolder/PlaceHolder.jsx";
-
 // import GetDiscovery from "./GetDiscovery.jsx";
 
 export default function App() {

@@ -1,4 +1,4 @@
-const { isValidDate } = require("../dates/dateValidator");
+const { isValidDate } = require("../utils/dates/dateValidator");
 const { pool } = require("../../db-connection");
 
 // POST CODE for add flight

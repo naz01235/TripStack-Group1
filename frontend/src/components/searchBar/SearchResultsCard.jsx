@@ -9,8 +9,8 @@ export default function SearchResultsCard({ searchResult, pathname }) {
       {searchResult.data.map((result) => {
         return (
           <SearchResult
-            result={result.title}
-            id={result.item_id}
+            result={result.title || result.destination_name}
+            id={result.trip_id}
             key={result.item_id}
             pathname={pathname}
           />

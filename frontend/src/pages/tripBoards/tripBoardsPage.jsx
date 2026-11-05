@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
