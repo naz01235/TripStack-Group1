@@ -6,6 +6,11 @@ import './tripBoardsPage.css';
 
 const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note'];
 
+const [selectedCategory, setSelectedCategory] = useState('All');
+const [trip, setTrip] = useState(null);
+const [discoveries, setDiscoveries] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState('');
 
   useEffect(() => {
     async function loadBoard() {
