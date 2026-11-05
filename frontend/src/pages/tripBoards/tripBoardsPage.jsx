@@ -77,34 +77,61 @@ const sampleDiscoveries = [
 ];
 
 export default function TripBoards() {
-  const [selectedCategory, setSelectedCategory] = useState('All'); //Initially sotres all categories.
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
   const navigate = useNavigate();
   const { tripId } = useParams();
 
-  console.log(
-    `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
-  );
+  // Get the trip board information from the backend
+  useEffect(() => {
+    async function loadBoard() {
+      try {
+        const res = await fetch(
+          'http://localhost:3000/api/trips/' + tripId + '/board'
+        );
+
+        const data = await res.json();
+
+        console.log(data);
+      } catch (error) {
+        console.error('Error loading trip board:', error);
+      }
+    }
+
+    loadBoard();
+  }, [tripId]);
+
   return (
     <>
       <header className="page-header">
-        {/* <h2>Collect. Curate. Travel</h2> */}
         <h2>My trip discoveries</h2>
+
         <div className="page-header-details">
           <p className="page-header-trip">Tokyo Oct12 - Oct 22</p>
-          <button className="page-header-edit" aria-label="Edit trip details">
+
+          <button
+            className="page-header-edit"
+            aria-label="Edit trip details"
+          >
             {/* <PencilIcon /> */}
           </button>
         </div>
+
         <p className="media-detail">42 Items</p>
       </header>
+
       <div className="board-toolbar">
-        {/* <SearchBar /> */}
         <div className="board-toolbar-actions">
-          <Button onClick={() => navigate("/boards/addstack")}>Add Discovery</Button>
-          <Button onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}>Add Flight</Button>
+          <Button onClick={() => navigate('/boards/addstack')}>
+            Add Discovery
+          </Button>
+
+          <Button onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}>
+            Add Flight
+          </Button>
         </div>
       </div>
+
       <section
         className="discovery-filters"
         aria-label="Filter discoveries by category"
@@ -113,14 +140,14 @@ export default function TripBoards() {
           <Button
             key={category}
             active={selectedCategory === category}
-            onClick={() => setSelectedCategory(category)} //Updates the selected category when the user clicks a button
+            onClick={() => setSelectedCategory(category)}
           >
             {category}
           </Button>
         ))}
       </section>
-      <section className="discovery-cards">
 
+      <section className="discovery-cards">
         {sampleDiscoveries.map((item) => (
           <DiscoveryCard key={item.id} item={item} />
         ))}
