@@ -23,6 +23,7 @@ export default function App() {
 
         <Route path="/trips">
           <Route index element={<AllTripsPage />} />
+          <Route path="/trips/trip/*" element={<ErrorPage />} />
 
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
@@ -41,6 +42,8 @@ export default function App() {
         {/* <Route path="/discovery/add" element={<AddDiscovery />} />
         <Route path="/discovery/get" element={<GetDiscovery />} /> */}
       </Route>
+
+      <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
 }

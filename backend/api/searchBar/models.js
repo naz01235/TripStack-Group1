@@ -34,7 +34,8 @@ exports.selectSearchResults = async (page, search) => {
       //     sqlQuery = "SELECT * FROM [INSERTHERE] ;";
     }
     throw new Error("400");
-  } catch (error) {
-    console.error(error);
+  } catch ({ status, error }) {
+    error.status = status;
+    return Promise.reject(error);
   }
 };

@@ -2,7 +2,7 @@ const { isValidDate } = require("../dates/dateValidator");
 const { pool } = require("../../db-connection");
 
 // POST CODE for add flight
-exports.addFlightWithDuffel = async (req, res) => {
+exports.addFlightWithDuffel = async (req, res, next) => {
   const { tripId } = req.params;
   const {
     originCode, // From: "London" on wireframe
