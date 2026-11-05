@@ -6,7 +6,7 @@ import "./tripBoardsPage.css";
 
 const categories = ["All", "Food", "Activities", "Accomodation", "Flights"];
 
-// Hardcoded data to build the layout. Later this comes from the database.
+// Hardcoded data to build the layout. Later this comes from the database.  API Call: api.get("/api/v2/board_items/:trip_id", getBoardsWithoutUserID);
 const sampleDiscoveries = [
   {
     id: 1,
@@ -67,8 +67,6 @@ const sampleDiscoveries = [
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All"); //Initially sotres all categories.
-
-  const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
 
   console.log(
     `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
