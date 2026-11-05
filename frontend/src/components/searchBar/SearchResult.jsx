@@ -1,14 +1,21 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import "./searchResult.css";
 
 export const SearchResult = ({ result }) => {
   return (
-    <div
+    <Link
       className="search-result"
-      onClick={(e) => {
-        alert(`you clicked ${result}`);
-      }}
+      //   onClick={(e) => {
+      //     // alert(`you clicked ${result}`);
+      //   }}
+      //   // onMouseEnter={() => {
+      //   //   setHover(true);
+      //   // }}
+      //   // onMouseLeave={() => {
+      //   //   setHover(false);
+      //   // }}
     >
       {result}
-    </div>
+    </Link>
   );
 };

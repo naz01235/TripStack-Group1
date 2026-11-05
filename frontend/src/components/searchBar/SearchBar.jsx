@@ -4,6 +4,8 @@ import { Activity, useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
 import { useParams, useSearchParams, useLocation } from "react-router";
 
+const myStyle = { display: "flex", "flex-direction": "column" };
+
 export function SearchBar() {
   const [searchBarInput, setSearchBarInput] = useState("");
   const [searchResult, setsearchResult] = useState([]);
@@ -55,23 +57,22 @@ export function SearchBar() {
   };
 
   return (
-    <>
-      <form onSubmit={(e) => e.preventDefault()}>
-        <div className="search-box">
-          <Search className="search-icon" size={20} aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Search your adventures"
-            aria-label="Search your adventures"
-            onChange={handleInput}
-          />
-        </div>
-      </form>
+    <div className="anchor">
+      <div className="search-box">
+        <Search className="search-icon" size={20} aria-hidden="true" />
+        <input
+          type="text"
+          placeholder="Search your adventures"
+          aria-label="Search your adventures"
+          onChange={handleInput}
+        />
+      </div>
+
       <div>
         <Activity mode={isShowingSearchResults ? "visible" : "hidden"}>
           <SearchResultsCard searchResult={searchResult} />
         </Activity>
       </div>
-    </>
+    </div>
   );
 }
