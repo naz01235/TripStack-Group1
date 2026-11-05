@@ -1,7 +1,7 @@
 const { pool } = require("../db-connection");
 
 // ---------------------------GET request to retrieve from board items table
-exports.getBoardP = async (req, res) => {
+exports.getBoardP = async (req, res, next) => {
   try {
     // const user = req.params.user_id;
     const trip = req.params.trip_id;
@@ -34,15 +34,16 @@ exports.getBoardsWithoutUserID = async (req, res) => {
       data: rows,
     });
   } catch (error) {
-    console.error("Error retrieving data:", error.message);
-    return res.status(500).json({
-      message: "Attempt to retrieve data failed",
-    });
+    // console.error("Error retrieving data:", error.message);
+    // return res.status(500).json({
+    //   message: "Attempt to retrieve data failed",
+    // });
+    next(error);
   }
 };
 
 // --------------------POST request to insert into board items table
-exports.postBoardP = async (req, res) => {
+exports.postBoardP = async (req, res, next) => {
   const discovery = req.body;
   try {
     //result hold information from the INSERT query like id automatically generated , affected row, info etc
@@ -66,9 +67,10 @@ exports.postBoardP = async (req, res) => {
       id: result.insertId, //return the id automatically generated for future refernces
     });
   } catch (error) {
-    console.error("Error inserting data:", error.message);
-    return res.status(500).json({
-      message: "Saving data failed",
-    });
+    // console.error("Error inserting data:", error.message);
+    // return res.status(500).json({
+    //   message: "Saving data failed",
+    // });
+    next(error);
   }
 };

@@ -1,48 +1,44 @@
 import axios from "axios";
 import { Search } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Activity, useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
-import { useParams, useSearchParams, useLocation } from "react-router";
+import { useParams, useSearchParams, useLocation, Form } from "react-router";
+
+const myStyle = { display: "flex", "flex-direction": "column" };
 
 export function SearchBar() {
   const [searchBarInput, setSearchBarInput] = useState("");
   const [searchResult, setsearchResult] = useState([]);
-
+  const [isShowingSearchResults, setIsShowingSearchResults] = useState(false);
   const params = useParams();
-  const searchParams = useSearchParams();
-
-  console.log(params, "params");
 
   const baseURL = "http://localhost:3000/api";
-
   const { pathname } = useLocation();
-  console.log("searchbar", useLocation());
-
+  console.log(pathname, "in searchbar");
   useEffect(() => {
     if (!searchBarInput.trim()) {
       console.log("early exit from search");
       setsearchResult([]);
+      setIsShowingSearchResults(false);
       return;
     }
 
     const timer = setTimeout(async () => {
       try {
-        // CHANGE THIS TO GO TO BACKEND
-        //get the page the user is on, get their search input
         const searchResponse = await axios.get(`${baseURL}${pathname}/search`, {
           params: {
             page: pathname,
             search: searchBarInput,
           },
         });
-
         console.log(searchResponse, "searchResponse in searchbar");
 
         if (!searchResult) {
-          throw new Error("error");
+          throw new Error(error);
         }
 
         setsearchResult(searchResponse);
+        setIsShowingSearchResults("true");
       } catch (error) {
         console.error(error);
       }
@@ -58,7 +54,7 @@ export function SearchBar() {
   };
 
   return (
-    <form onSubmit={(e) => e.preventDefault()}>
+    <div className="anchor">
       <div className="search-box">
         <Search className="search-icon" size={20} aria-hidden="true" />
         <input
@@ -68,9 +64,12 @@ export function SearchBar() {
           onChange={handleInput}
         />
       </div>
+
       <div>
-        <SearchResultsCard searchResult={searchResult} />
+        <Activity mode={isShowingSearchResults ? "visible" : "hidden"}>
+          <SearchResultsCard searchResult={searchResult} pathname={pathname} />
+        </Activity>
       </div>
-    </form>
+    </div>
   );
 }
