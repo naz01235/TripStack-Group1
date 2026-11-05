@@ -71,6 +71,20 @@ const sampleDiscoveries = [
   },
 ];
 
+const monthNames = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+];
+
+function formatDate(dateString) {
+  const parts = dateString.split('-');
+
+  const day = Number(parts[2]);
+  const month = Number(parts[1]);
+
+  return day + ' ' + monthNames[month - 1];
+}
+
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -123,24 +137,26 @@ export default function TripBoards() {
 
   return (
     <>
-      <header className="page-header">
-        <h2>My trip discoveries</h2>
+    <header className="page-header">
+      <h2>My trip discoveries</h2>
 
-        <div className="page-header-details">
-          <p className="page-header-trip">Tokyo Oct12 - Oct 22</p>
+      <div className="page-header-details">
+        <p className="page-header-trip">
+          {trip.destination} {formatDate(trip.startDate)} - {formatDate(trip.endDate)}
+        </p>
 
-          <button
-            className="page-header-edit"
-            aria-label="Edit trip details"
-          >
-            {/* <PencilIcon /> */}
-          </button>
-        </div>
+        <button
+          className="page-header-edit"
+          aria-label="Edit trip details"
+        >
+          {/* <PencilIcon /> */}
+        </button>
+      </div>
 
-        <p className="media-detail">42 Items</p>
-      </header>
+      <p className="media-detail">{trip.itemCount} Items</p>
+    </header>
 
-      <div className="board-toolbar">
+    <div className="board-toolbar">
         <div className="board-toolbar-actions">
           <Button onClick={() => navigate('/boards/addstack')}>
             Add Discovery
@@ -150,13 +166,13 @@ export default function TripBoards() {
             Add Flight
           </Button>
         </div>
-      </div>
+    </div>
 
-      <section
-        className="discovery-filters"
-        aria-label="Filter discoveries by category"
-      >
-        {categories.map((category) => (
+    <section
+       className="discovery-filters"
+       aria-label="Filter discoveries by category"
+    >
+       {categories.map((category) => (
           <Button
             key={category}
             active={selectedCategory === category}
@@ -165,13 +181,13 @@ export default function TripBoards() {
             {category}
           </Button>
         ))}
-      </section>
+    </section>
 
-      <section className="discovery-cards">
+    <section className="discovery-cards">
         {sampleDiscoveries.map((item) => (
           <DiscoveryCard key={item.id} item={item} />
         ))}
-      </section>
+    </section>
     </>
   );
 }
