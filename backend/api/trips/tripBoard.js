@@ -53,6 +53,19 @@ exports.getTripBoard = async (req, res) => {
       return res.status(404).json({ message: "Trip not found" });
     }
 
+     // 2. Get the board items. LEFT JOIN adds the flight details when they exist.
+    const [itemRows] = await pool.promise().query(
+      `SELECT b.item_id, b.category, b.title, b.description,
+              b.source_url, b.media_url, b.created_at,
+              f.departure_airport, f.arrival_airport,
+              f.departure_date, f.arrival_date
+       FROM board_items b
+       LEFT JOIN flight_details f ON f.item_id = b.item_id
+       WHERE b.trip_id = ?
+       ORDER BY b.created_at DESC`,
+      [tripId],
+    );
+
     return res.status(200).json({
         message: "Trip retrieved successfully",
         trip: tripRows[0]
