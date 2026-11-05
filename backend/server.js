@@ -37,6 +37,7 @@ api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
 api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
+api.get("/api/trips/:tripId/board", getTripBoard);
 
 //post
 api.post("/api/board_items", postBoardP);
