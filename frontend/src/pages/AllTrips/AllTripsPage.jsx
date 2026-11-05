@@ -27,7 +27,7 @@ const [activePage,setActivePage] = useState("upcoming");   //upcoming initial di
           Past
         </FilterButton>
       </div>
-      {/* dispalys whichever is active*/}
+      {/* displays whichever is active*/}
       <div>   
         {activePage === "upcoming"&&<UpcomingTrips/>}
         {activePage === "alltrips"&&<AllTrips/>}

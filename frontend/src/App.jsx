@@ -25,7 +25,6 @@ export default function App() {
         <Route path="/trips">
           <Route index element={<AllTripsPage />} />
           <Route path="/trips/trip/*" element={<ErrorPage />} />
-
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
           <Route path="/trips/new" element={<NewTripPage />} />
