@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import Button from '../../components/button/Button';
 import DiscoveryCard from '../../components/cards/discoveryCard/DiscoveryCard';
 import './tripBoardsPage.css';
@@ -67,6 +68,9 @@ const sampleDiscoveries = [
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState('All'); //Initially sotres all categories.
 
+  const navigate = useNavigate();
+  const { tripId } = useParams();
+
   console.log(
     `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
   );
@@ -87,7 +91,7 @@ export default function TripBoards() {
         {/* <SearchBar /> */}
         <div className="board-toolbar-actions">
           <Button>Add Discovery</Button>
-          <Button>Add Flight</Button>
+          <Button onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}>Add Flight</Button>
         </div>
       </div>
       <section
@@ -96,7 +100,7 @@ export default function TripBoards() {
       >
         {categories.map((category) => (
           <Button
-            key={category}           
+            key={category}
             active={selectedCategory === category}
             onClick={() => setSelectedCategory(category)} //Updates the selected category when the user clicks a button
           >
@@ -105,7 +109,7 @@ export default function TripBoards() {
         ))}
       </section>
       <section className="discovery-cards">
-       
+
         {sampleDiscoveries.map((item) => (
           <DiscoveryCard key={item.id} item={item} />
         ))}
