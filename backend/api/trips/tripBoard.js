@@ -13,4 +13,21 @@ function getItemType(row) {
   }
   return "note";
 
-  
+}
+
+  // Shows a friendly site name on the card (other sites show nothing)
+function getSourceName(url) {
+  if (!url) {
+    return null;
+  }
+  if (url.includes("instagram")) {
+    return "Instagram";
+  }
+  if (url.includes("tiktok")) {
+    return "TikTok";
+  }
+  if (url.includes("youtube")) {
+    return "YouTube";
+  }
+  return null;
+}
