@@ -1,6 +1,6 @@
 const { pool } = require("../../db-connection");
 
-// Decides what kind of card the page should show
+// This decide what kind of card the page should show
 function getItemType(row) {
   if (row.category === "Flight") {
     return "flight";
@@ -15,7 +15,7 @@ function getItemType(row) {
 
 }
 
-  // Shows a friendly site name on the card (other sites show nothing)
+  // This is to show a friendly site name on the card 
 function getSourceName(url) {
   if (!url) {
     return null;
@@ -30,4 +30,32 @@ function getSourceName(url) {
     return "YouTube";
   }
   return null;
+}
+
+exports.getTripBoard = async (req, res) => {
+  // the number in the URL: /api/trips/1/board  ->  tripId is "1"
+  const tripId = req.params.tripId;
+
+// validation: stop if the trip id is not a number
+  if (isNaN(tripId)) {
+    return res.status(400).json({ message: "Invalid trip id" });
+  }
+
+ try {
+    // 1. Get the trip (for the page header)
+    const [tripRows] = await pool.promise().query(
+      "SELECT trip_id, destination_name, start_date, end_date FROM trips WHERE trip_id = ?",
+      [tripId],
+    );
+
+    // no trip with this id
+    if (tripRows.length === 0) {
+      return res.status(404).json({ message: "Trip not found" });
+    }
+
+    } catch (error) {
+    console.error("Error retrieving trip board:", error.message);
+    return res.status(500).json({ message: "Failed to retrieve trip board" });
+  }
+
 }
