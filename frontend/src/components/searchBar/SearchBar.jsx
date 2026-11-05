@@ -2,7 +2,7 @@ import axios from "axios";
 import { Search } from "lucide-react";
 import { Activity, useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
-import { useParams, useSearchParams, useLocation } from "react-router";
+import { useParams, useSearchParams, useLocation, Form } from "react-router";
 
 const myStyle = { display: "flex", "flex-direction": "column" };
 
@@ -13,10 +13,8 @@ export function SearchBar() {
   const params = useParams();
 
   const baseURL = "http://localhost:3000/api";
-
   const { pathname } = useLocation();
-  console.log("searchbar", useLocation());
-
+  console.log(pathname, "in searchbar");
   useEffect(() => {
     if (!searchBarInput.trim()) {
       console.log("early exit from search");
@@ -33,11 +31,10 @@ export function SearchBar() {
             search: searchBarInput,
           },
         });
-
         console.log(searchResponse, "searchResponse in searchbar");
 
         if (!searchResult) {
-          throw new Error("error");
+          throw new Error(error);
         }
 
         setsearchResult(searchResponse);
@@ -70,7 +67,7 @@ export function SearchBar() {
 
       <div>
         <Activity mode={isShowingSearchResults ? "visible" : "hidden"}>
-          <SearchResultsCard searchResult={searchResult} />
+          <SearchResultsCard searchResult={searchResult} pathname={pathname} />
         </Activity>
       </div>
     </div>
