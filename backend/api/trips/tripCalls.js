@@ -1,6 +1,6 @@
 const { pool } = require("../../db-connection");
 
-const { isValidDate } = require("../dates/dateValidator");
+const { isValidDate } = require("../utils/dates/dateValidator");
 
 // --------------------------------- GET request for past trips
 exports.getPastTrips = async (req, res, next) => {
