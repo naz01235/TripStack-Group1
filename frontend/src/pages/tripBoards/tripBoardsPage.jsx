@@ -90,7 +90,7 @@ export default function TripBoards() {
       <div className="board-toolbar">
         {/* <SearchBar /> */}
         <div className="board-toolbar-actions">
-          <Button>Add Discovery</Button>
+          <Button onClick={() => navigate("/boards/addstack")}>Add Discovery</Button>
           <Button onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}>Add Flight</Button>
         </div>
       </div>
