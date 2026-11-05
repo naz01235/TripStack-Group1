@@ -3,7 +3,7 @@ import "./searchResult.css";
 import { Form } from "react-router-dom";
 
 export const SearchResult = ({ result, pathname, id }) => {
-  console.log("in searchResult", pathname);
+  console.log("in searchResult, result", result);
   return (
     <Link
       onClick={(event) => {
