@@ -67,6 +67,7 @@ const sampleDiscoveries = [
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All"); //Initially sotres all categories.
+  const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
 
   console.log(
     `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
