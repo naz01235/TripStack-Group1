@@ -10,8 +10,8 @@ const {
   postNewTrip,
   getPastTrips,
   getUpcomingTrips,
-  deletePastTrip,
-  deleteUpcomingTrip,
+  getAllTrips,
+  deleteTrip,
   getFlight,
 } = require("./api/trips/tripCalls.js");
 const { addFlightWithDuffel } = require("./api/flights/addFlight");
@@ -41,6 +41,7 @@ api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
 api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
+api.get("/alltrips",getAllTrips);
 
 //post
 api.post("/api/board_items", postBoardP);
@@ -48,8 +49,7 @@ api.post("/newtrip", postNewTrip);
 api.post("/api/trips/:tripId/flights", addFlightWithDuffel);
 
 //delete
-api.delete("/pasttrip/:id", deletePastTrip);
-api.delete("/upcomingtrip/:id", deleteUpcomingTrip);
+api.delete("/deletetrip/:id", deleteTrip);
 
 //errors
 api.use((error, req, res, next) => {
