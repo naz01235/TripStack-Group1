@@ -77,7 +77,7 @@ export default function AirportInput({
           setShowDropdown(true);
 
           if (upperVal.length === 0 || upperVal.length === 3) {
-            onSelectCode("");
+            onSelectCode(upperVal);
           }
         }}
         onFocus={() => setShowDropdown(true)}

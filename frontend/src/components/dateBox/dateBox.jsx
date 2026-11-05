@@ -24,7 +24,7 @@ export default function DateBox({
           onChange={onChange}
           required={required}
           min={minDate}
-          className="input"
+          className={styles.input}
         />
       </div>
     </div>

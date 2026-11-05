@@ -53,7 +53,7 @@ export default function UpcomingPage() {
       {upTrips.length === 0 ? "You don't have any upcoming trip. You need holiday!" :
         <ol>
           {upTrips.map((trip) => (
-            <li key={trip.trip_id}>
+            <li className={styles.listItem} key={trip.trip_id}>
               <h3>{trip.destination_name}</h3>
               <p>Departure: {trip.start_date}</p>
               <p>Return: {trip.end_date}</p>

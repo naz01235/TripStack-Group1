@@ -1,3 +1,4 @@
+require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
 const { getBoardP, postBoardP } = require("./api/boardItems");
@@ -12,6 +13,7 @@ const {
 const { addFlightWithDuffel } = require("./api/flights/addFlight");
 const { getAirportRouteCode } = require("./api/flights/AirportRouteCode");
 const { getAirportDetails } = require("./api/flights/airportDetails");
+const { getSearchResults } = require("./api/searchBar/controllers.js");
 
 const port = 3000;
 const api = express();
@@ -23,7 +25,7 @@ api.use(
 );
 api.use(express.json());
 
-api.get("/", (req, res) => {
+api.get("/", (req, res, next) => {
   res.send("My database is working!");
 });
 
@@ -33,6 +35,7 @@ api.get("/pasttrip", getPastTrips);
 api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
 api.get("/api/airports/:iataCode", getAirportDetails);
+api.get("/api/:page/search", getSearchResults);
 
 //post
 api.post("/api/board_items", postBoardP);
@@ -44,6 +47,32 @@ api.delete("/pasttrip/:id", deletePastTrip);
 api.delete("/upcomingtrip/:id", deleteUpcomingTrip);
 
 //errors
+api.use((error, req, res, next) => {
+  if (error.status === 400) {
+    res.status(400).send({ error: "400 - bad request" });
+  } else {
+    next(error);
+  }
+});
+
+api.use((error, req, res, next) => {
+  if (error.status === 404) {
+    res.status(404).send({ error: "404 - page not found" });
+  } else {
+    next(error);
+  }
+});
+
+api.use((err, req, res, next) => {
+  if (err.status && err.msg) {
+    res.status(err.status).send({ error: err.msg });
+  } else next(err);
+});
+
+api.use((error, req, res, next) => {
+  console.log("This is an unhandled error! ->", error, "<- Error");
+  res.status(500).send({ error: "Server error" });
+});
 
 api.listen(port, () => {
   console.log(`Server is now running on port ${port}`);

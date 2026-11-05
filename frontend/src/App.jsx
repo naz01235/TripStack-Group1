@@ -11,19 +11,19 @@ import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
+import { ErrorPage } from "./pages/placeHolder/PlaceHolder.jsx";
 
 // import GetDiscovery from "./GetDiscovery.jsx";
 
-
 export default function App() {
   return (
-
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
 
         <Route path="/trips">
           <Route index element={<AllTripsPage />} />
+          <Route path="/trips/trip/*" element={<ErrorPage />} />
 
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
@@ -32,19 +32,18 @@ export default function App() {
 
         <Route path="/boards">
           <Route index element={<TripBoardsPage />} />
-
+          <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-
-    
       </Route>
 
-      {/* <Route path="/discovery">
-        <Route path="/discovery/add" element={<AddDiscovery />} />
-        <Route path="/discovery/get" element={<GetDiscovery />} />
-      </Route> */}
+      <Route path="/discovery">
+        {/* <Route path="/discovery/add" element={<AddDiscovery />} />
+        <Route path="/discovery/get" element={<GetDiscovery />} /> */}
+      </Route>
+
+      <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
 }
-
