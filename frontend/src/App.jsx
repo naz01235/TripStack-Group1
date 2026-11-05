@@ -12,7 +12,6 @@ import AddFlightPage from "./pages/addFlight/addFlightPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 import { ErrorPage } from "./pages/placeHolder/PlaceHolder.jsx";
-
 // import GetDiscovery from "./GetDiscovery.jsx";
 
 export default function App() {
@@ -35,6 +34,7 @@ export default function App() {
           <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addflight" element={<AddFlightPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
+          <Route path="/boards/trips/:tripId/add-flight" element={<AddFlightPage />} />
         </Route>
       </Route>
 

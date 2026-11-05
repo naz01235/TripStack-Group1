@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import FilterButton from "../../components/button/FilterButton";
 
 export default function UpcomingPage() {
+
+  const navigate = useNavigate();
 
   const [upTrips, setUpTrips] = useState([]);
 
@@ -50,6 +54,11 @@ export default function UpcomingPage() {
   return (
     <div>
       <h2>Upcoming Trips List</h2>
+      <div>
+        <FilterButton onClick={() => navigate("/trips")}> All trips </FilterButton>
+        <FilterButton active> Upcoming </FilterButton>
+        <FilterButton onClick={() => navigate("/trips/past")}> Past </FilterButton>
+      </div>
       {upTrips.length === 0 ? "You don't have any upcoming trip. You need holiday!" :
         <ol>
           {upTrips.map((trip) => (
