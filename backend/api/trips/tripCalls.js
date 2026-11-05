@@ -144,10 +144,10 @@ exports.getUpcomingTrips = async (req, res) => {
   }
 };
 
-//these can be refactored into one /trip/:id call.
-// ----------------------------DELETE from past trip
 
-exports.deletePastTrip = async (req, res) => {
+// ----------------------------DELETE trip
+
+exports.deleteTrip = async (req, res) => {
   const tripId = req.params.id;
 
   try {
@@ -184,41 +184,35 @@ exports.deletePastTrip = async (req, res) => {
   }
 };
 
-// ---------------------------DELETE from upcoming trip
 
-exports.deleteUpcomingTrip = async (req, res) => {
-  const tripId = req.params.id;
-
+// --------------------------------- GET request for all trips
+exports.getAllTrips = async (req, res) => {
   try {
-    // check if trip id is provided , if is digit and positive
-    if (!tripId || !/^\d+$/.test(tripId) || Number(tripId)<=0) {
-      return res.status(400).json({
-        message : "Invalid trip id",
-      });
-    }
-    const [result] = await pool
+    const [rows] = await pool
       .promise()
       .query(
-        `DELETE 
-        FROM trips 
-        WHERE trip_id = ?`, 
-        [tripId]
+        `SELECT * 
+        FROM trips  
+        ORDER BY start_date DESC`,
       );
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        message: "Trip not found",
+    // no trips found
+    if (rows.length === 0) {
+      return res.status(200).json({
+        message: "No trips found",
+        allTrips:[],
       });
-    }
+    }  
+    console.log("Your trips:", rows);
 
-    return res.status(200).json({
-      message: "Trip deleted successfully",
+    res.status(200).json({
+      message: "All trips retrieved successfully",
+      allTrips: rows,
     });
   } catch (error) {
-    console.error("Error deleting trip:", error.message);
+    console.error("Error:", error.message);
 
     return res.status(500).json({
-      message: "Deleting trip failed",
+      message: "Failed to retrieve your trips",
     });
   }
 };
