@@ -104,6 +104,23 @@ export default function TripBoards() {
   loadBoard();
 }, [tripId]);
 
+ // Choose which cards to show
+  let visibleDiscoveries = [];
+
+  if (selectedCategory === 'All') {
+    visibleDiscoveries = discoveries;
+  } else {
+    visibleDiscoveries = discoveries.filter((item) => item.category === selectedCategory);
+  }
+
+  // While waiting, or if something went wrong, show a message instead of the page
+  if (error) {
+    return <p>{error}</p>;
+  }
+  if (trip === null) {
+    return <p>Loading...</p>;
+  }
+
   return (
     <>
       <header className="page-header">
