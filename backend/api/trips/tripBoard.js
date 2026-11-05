@@ -66,9 +66,30 @@ exports.getTripBoard = async (req, res) => {
       [tripId],
     );
 
+    const trip = tripRows[0];
+
+    // 3. Turn each database row into the shape DiscoveryCard expects
+    const items = [];
+
+    for (const row of itemRows) {
+        items.push({
+            id: row.item_id,
+            type: getItemType(row),
+            category: row.category,
+            title: row.title,
+            description: row.description,
+            url: row.source_url,
+            imageUrl: row.media_url,
+            source: getSourceName(row.source_url),
+            route: row.departure_airport + " - " + row.arrival_airport,
+            dates: row.departure_date + " - " + row.arrival_date,
+            createdAt: row.created_at,
+      });
+
+    }
     return res.status(200).json({
         message: "Trip retrieved successfully",
-        trip: tripRows[0]
+        trip: tripRows[0], items: items
     });
 
     } catch (error) {
