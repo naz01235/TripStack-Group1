@@ -43,7 +43,7 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   };
 
   const handleSaveFlight = async (e) => {
-    e.preventDefault(); // STOP RIGHT THERE MISS DEFAULT EVENT lol
+    e.preventDefault();
     setIsSaving(true);
     try {
       const response = await fetch(`/api/trips/${tripId || 1}/flights`, {
