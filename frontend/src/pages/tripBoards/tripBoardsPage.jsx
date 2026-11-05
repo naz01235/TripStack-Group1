@@ -12,17 +12,7 @@ const [discoveries, setDiscoveries] = useState([]);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState('');
 
-  useEffect(() => {
-    async function loadBoard() {
-      const res = await fetch('http://localhost:3000/api/trips/' + tripId + '/board');
-      const data = await res.json();
-      console.log(data);
-    }
-
-    loadBoard();
-  }, [tripId]);
-
-// Hardcoded data to build the layout. Later this comes from the database.
+ // Hardcoded data to build the layout. Later this comes from the database.
 const sampleDiscoveries = [
   {
     id: 1,
@@ -89,22 +79,30 @@ export default function TripBoards() {
 
   // Get the trip board information from the backend
   useEffect(() => {
-    async function loadBoard() {
-      try {
-        const res = await fetch(
-          'http://localhost:3000/api/trips/' + tripId + '/board'
-        );
+  async function loadBoard() {
+    try {
+      const res = await fetch(
+        'http://localhost:3000/api/trips/' + tripId + '/board'
+      );
 
-        const data = await res.json();
+      const data = await res.json();
 
-        console.log(data);
-      } catch (error) {
-        console.error('Error loading trip board:', error);
+      if (!res.ok) {
+        throw new Error(data.message || 'Could not load the board');
       }
-    }
 
-    loadBoard();
-  }, [tripId]);
+      setTrip(data.trip);
+      setDiscoveries(data.items);
+
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadBoard();
+}, [tripId]);
 
   return (
     <>
