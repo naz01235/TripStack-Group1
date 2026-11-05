@@ -1,55 +1,56 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 
 export default function UpcomingPage() {
 
-  const [upTrips, setUpTrips] = useState([]); 
+  const [upTrips, setUpTrips] = useState([]);
 
-  useEffect(()=> {
-          const getUpTrip= async () => {
-              try {
-                  const response = await fetch("http://localhost:3000/upcomingtrip");
-                  const data = await response.json();
-                  if (!response.ok) {
-                      throw new Error (
-                          data.message || "Fetching past trips failed"
-                      )};
-                  setUpTrips(data.upTrips)  // see line 96 in server.js 
-                  console.log(data.upTrips)
-              } catch(error) {
-                  console.error("Error fetching past trips:", error.message)
-              }  
-          };
-          getUpTrip()
-      },[]);
+  useEffect(() => {
+    const getUpTrip = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/upcomingtrip");
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Fetching past trips failed"
+          )
+        };
+        setUpTrips(data.upTrips)  // see line 96 in server.js 
+        console.log(data.upTrips)
+      } catch (error) {
+        console.error("Error fetching past trips:", error.message)
+      }
+    };
+    getUpTrip()
+  }, []);
 
   // Delete trip 
-      const handleDelete = async (tripId) => {
-        const confirm = window.confirm (
-          "Are you sure you want to delete tris trip?"
-        );
-        if (!confirm) return;
-        try {
-          const response = await fetch(`http://localhost:3000/upcomingtrip/${tripId}`,
-          {method:"DELETE"}  
-          );
+  const handleDelete = async (tripId) => {
+    const confirm = window.confirm(
+      "Are you sure you want to delete tris trip?"
+    );
+    if (!confirm) return;
+    try {
+      const response = await fetch(`http://localhost:3000/upcomingtrip/${tripId}`,
+        { method: "DELETE" }
+      );
 
-          const data =await response.json();
-          if(!response.ok) {
-            throw new Error(data.message || "Failing to delete trip");
-          }
-          //Remove trip from list
-          setUpTrips((prev) => prev.filter((trip)=> trip.trip_id !== tripId)
-          );
-        } catch(error) {
-          console.error("Error deleting trip:", error.message);
-        }
-      };
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Failing to delete trip");
+      }
+      //Remove trip from list
+      setUpTrips((prev) => prev.filter((trip) => trip.trip_id !== tripId)
+      );
+    } catch (error) {
+      console.error("Error deleting trip:", error.message);
+    }
+  };
 
-      
+
   return (
     <div>
       <h2>Upcoming Trips List</h2>
-      {upTrips.length=== 0 ? "You don't have any upcoming trip. You need holiday!" :
+      {upTrips.length === 0 ? "You don't have any upcoming trip. You need holiday!" :
         <ol>
           {upTrips.map((trip) => (
             <li key={trip.trip_id}>
@@ -60,7 +61,7 @@ export default function UpcomingPage() {
             </li>
           ))}
         </ol>
-        }
+      }
     </div>
   );
 }
