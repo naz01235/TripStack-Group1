@@ -1,25 +1,23 @@
 const { pool } = require("../../db-connection");
 
-const { isValidDate } = require("../dates/dateValidator");
+const { isValidDate } = require("../utils/dates/dateValidator");
 
 // --------------------------------- GET request for past trips
-exports.getPastTrips = async (req, res) => {
+exports.getPastTrips = async (req, res, next) => {
   try {
-    const [rows] = await pool
-      .promise()
-      .query(
-        `SELECT * 
+    const [rows] = await pool.promise().query(
+      `SELECT * 
         FROM trips 
         WHERE start_date < CURRENT_DATE 
         ORDER BY start_date ASC`,
-      );
+    );
     // no pastcoming trips found
     if (rows.length === 0) {
       return res.status(200).json({
         message: "No past trips found",
-        pastTrips:[],
+        pastTrips: [],
       });
-    }  
+    }
     console.log("Past trips:", rows);
 
     res.status(200).json({
@@ -37,7 +35,7 @@ exports.getPastTrips = async (req, res) => {
 
 // ---------------------------------Post request for new trip
 
-exports.postNewTrip = async (req, res) => {
+exports.postNewTrip = async (req, res, next) => {
   const newTrip = req.body;
 
   // this is to validate the start date, to stop past dates being selected
@@ -59,13 +57,13 @@ exports.postNewTrip = async (req, res) => {
     if (!newTrip.start_date) {
       return res.status(400).json({
         message: "You must insert start date",
-      })
+      });
     }
     //end date required
     if (!newTrip.end_date) {
       return res.status(400).json({
         message: "You must insert end date",
-      })
+      });
     }
     // date validation condition
     if (new Date(newTrip.end_date) < new Date(newTrip.start_date)) {
@@ -76,7 +74,7 @@ exports.postNewTrip = async (req, res) => {
     // all fields required
     if (Object.keys(newTrip).length === 0) {
       return res.status(400).json({
-        message: "You must insert values"
+        message: "You must insert values",
       });
     }
 
@@ -113,23 +111,21 @@ exports.postNewTrip = async (req, res) => {
 
 // --------------------------------- GET request for upcoming trips
 
-exports.getUpcomingTrips = async (req, res) => {
+exports.getUpcomingTrips = async (req, res, next) => {
   try {
-    const [rows] = await pool
-      .promise()
-      .query(
-        `SELECT * 
+    const [rows] = await pool.promise().query(
+      `SELECT * 
         FROM trips 
         WHERE start_date > CURRENT_DATE 
         ORDER BY start_date ASC`,
-      );
+    );
     // no upcoming trips found
     if (rows.length === 0) {
       return res.status(200).json({
         message: "No upcoming trips found",
-        upTrips:[],
+        upTrips: [],
       });
-    }  
+    }
     // return upcoming trips
     console.log("Upcoming trips:", rows);
     res.status(200).json({
@@ -152,19 +148,17 @@ exports.deleteTrip = async (req, res) => {
 
   try {
     // check if trip id is provided , if is digit and positive
-    if (!tripId || !/^\d+$/.test(tripId) || Number(tripId)<=0) {
+    if (!tripId || !/^\d+$/.test(tripId) || Number(tripId) <= 0) {
       return res.status(400).json({
-        message : "Invalid trip id",
+        message: "Invalid trip id",
       });
     }
-    const [result] = await pool
-      .promise()
-      .query(
-        `DELETE 
+    const [result] = await pool.promise().query(
+      `DELETE 
         FROM trips 
         WHERE trip_id = ?`,
-        [tripId]
-      );
+      [tripId],
+    );
 
     if (result.affectedRows === 0) {
       return res.status(404).json({

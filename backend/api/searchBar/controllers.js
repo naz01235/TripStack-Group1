@@ -6,7 +6,6 @@ exports.getSearchResults = async (req, res, next) => {
     const result = await selectSearchResults(page, search);
     res.status(200).send(result[0]);
   } catch (error) {
-    console.log(error);
-    res.status(500).send({ error: error });
+    next(error);
   }
 };
