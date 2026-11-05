@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Button from '../../components/button/Button';
 import DiscoveryCard from '../../components/cards/discoveryCard/DiscoveryCard';
 import './tripBoardsPage.css';
 
 const categories = ['All', 'Food', 'Activities', 'Accomodation', 'Flights'];
+
+  useEffect(() => {
+    async function loadBoard() {
+      const res = await fetch('http://localhost:3000/api/trips/' + tripId + '/board');
+      const data = await res.json();
+      console.log(data);
+    }
+
+    loadBoard();
+  }, [tripId]);
 
 // Hardcoded data to build the layout. Later this comes from the database.
 const sampleDiscoveries = [
