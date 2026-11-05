@@ -19,3 +19,4 @@ export const SearchResult = ({ result }) => {
     </Link>
   );
 };
+//send links to pages, they can be placeholder pages for now.
