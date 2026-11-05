@@ -72,6 +72,15 @@ exports.getTripBoard = async (req, res) => {
     const items = [];
 
     for (const row of itemRows) {
+
+        let route = null;
+        let dates = null;
+
+        // only flights have these values
+        if (row.departure_airport && row.arrival_airport) {
+            route = row.departure_airport + " - " + row.arrival_airport;
+            dates = row.departure_date + " - " + row.arrival_date;
+        }
         items.push({
             id: row.item_id,
             type: getItemType(row),
@@ -81,15 +90,22 @@ exports.getTripBoard = async (req, res) => {
             url: row.source_url,
             imageUrl: row.media_url,
             source: getSourceName(row.source_url),
-            route: row.departure_airport + " - " + row.arrival_airport,
-            dates: row.departure_date + " - " + row.arrival_date,
+            route: route,
+            dates: dates,
             createdAt: row.created_at,
       });
 
     }
+    //Sending everything back to the page
     return res.status(200).json({
-        message: "Trip retrieved successfully",
-        trip: tripRows[0], items: items
+      trip: {
+        id: trip.trip_id,
+        destination: trip.destination_name,
+        startDate: trip.start_date,
+        endDate: trip.end_date,
+        itemCount: items.length,
+      },
+      items: items,
     });
 
     } catch (error) {
