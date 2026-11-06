@@ -4,7 +4,7 @@ import Button from '../../components/button/Button';
 import DiscoveryCard from '../../components/cards/discoveryCard/DiscoveryCard';
 import './tripBoardsPage.css';
 
-const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note'];
+const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
 
 const [selectedCategory, setSelectedCategory] = useState('All');
 const [trip, setTrip] = useState(null);
@@ -184,7 +184,7 @@ export default function TripBoards() {
     </section>
 
     <section className="discovery-cards">
-        {discoveries.map((item) => (
+        {visibleDiscoveries.map((item) => (
           <DiscoveryCard key={item.id} item={item} />
         ))}
     </section>
