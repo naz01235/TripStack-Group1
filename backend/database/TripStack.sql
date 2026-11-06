@@ -51,6 +51,10 @@ VALUES
 ("Edinburgh, Scotland", "2027-08-20", "2027-08-24", "Long weekend exploring the festival and old town."),
 ("Amsterdam, Netherlands", "2027-03-18", "2027-03-22", "Cycling, museums and canal walks."),
 ("test destination - Cardiff", "2027-07-10", "2027-07-12", "test description for end-to-end search and editing.");
+("Madagascar", "2027-10-05", "2027-10-15", "Wildlife adventures, exploring rainforests, lemur spotting and relaxing on beautiful beaches."),
+("Maldives", "2027-11-10", "2027-11-17", "Tropical getaway with snorkelling, diving, island hopping and relaxing in overwater villas."),
+("Mexico", "2027-12-03", "2027-12-12", "Exploring Mexico City, visiting Mayan ruins, discovering local markets and enjoying authentic Mexican food."),
+("New York, USA", "2027-04-20", "2027-04-26", "City break exploring Manhattan, Central Park, Times Square, museums and Broadway shows.");
 
 CREATE TABLE trip_collaborators (
     trip_id INT,
