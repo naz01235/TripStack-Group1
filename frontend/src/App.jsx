@@ -26,7 +26,7 @@ export default function App() {
           <Route path="/trips/trip/*" element={<ErrorPage />} />
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
-          <Route path="/trips/new" element={<NewTripPage />} />
+          {/* <Route path="/trips/new" element={<NewTripPage />} /> */}
           <Route path="/trips/alltrips" element={<AllTrips />} />
         </Route>
 
@@ -37,9 +37,10 @@ export default function App() {
           <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-      </Route>
+      
+        {/* <Route path="/newtrips"element={<NewTripPage />} />  */}
 
-
+      </Route>  
       <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
