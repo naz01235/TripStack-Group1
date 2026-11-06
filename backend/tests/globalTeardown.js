@@ -11,9 +11,9 @@ module.exports = async () => {
 
   try {
     await newConnection.query("DROP DATABASE IF EXISTS test_db_template");
-    newConnection.log("Global clean up successful");
+    console.log("Global clean up successful");
   } catch (error) {
-    newConnection.error("Global teardown failed:", error);
+    throw new Error("Global teardown failed:", error);
   } finally {
     await newConnection.end();
   }

@@ -1,6 +1,6 @@
 const mysql = require("mysql2/promise");
 
-const uniqueDbName = `test_db_${testDbName}` || "1";
+const uniqueDbName = `test_db_worker_${process.env.JEST_WORKER_ID || "1"}`;
 
 let pool;
 
