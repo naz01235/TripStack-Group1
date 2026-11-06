@@ -1,0 +1,20 @@
+const mysql = require("mysql2/promise");
+
+module.exports = async () => {
+  console.log("Cleaning up the template_db");
+
+  const newConnection = await mysql.createConnection({
+    host: "localhost",
+    user: `${process.env.DBUSERADMINUSER}`, //add your user to your .env
+    password: `${process.env.DBUSERADMINPASSWORD}`, //add your password to your .env
+  });
+
+  try {
+    await newConnection.query("DROP DATABASE IF EXISTS test_db_template");
+    console.log("Global clean up successful");
+  } catch (error) {
+    throw new Error("Global teardown failed:", error);
+  } finally {
+    await newConnection.end();
+  }
+};
