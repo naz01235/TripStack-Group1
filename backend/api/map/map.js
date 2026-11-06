@@ -62,9 +62,8 @@ exports.saveMapMarkers = async (req, res, next) => {
     await connection.beginTransaction();
 
     await connection.query(
-      `DELETE FROM map_markers WHERE user_id = ? AND trip_id =?`,
-      [TEST_USER_ID],
-      [TEST_TRIP_ID],
+      `DELETE FROM map_markers WHERE user_id = ? AND trip_id = ?`,
+      [TEST_USER_ID, TEST_TRIP_ID],
     );
 
     for (const marker of markers) {
