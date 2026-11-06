@@ -128,6 +128,7 @@ const [selectedCategory, setSelectedCategory] = useState('All');
   // While waiting, or if something went wrong, show a message instead of the page
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
+  if (!trip) return <p>Trip not found</p>;
 
   return (
     <>
