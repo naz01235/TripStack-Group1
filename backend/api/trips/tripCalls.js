@@ -36,10 +36,12 @@ exports.getPastTrips = async (req, res, next) => {
 // ---------------------------------Post request for new trip
 
 exports.postNewTrip = async (req, res, next) => {
+    console.log("POST NEW TRIP RECEIVED");
+  console.log("BODY:", req.body);
   const newTrip = req.body;
 
   // this is to validate the start date, to stop past dates being selected
-  if (newTrip.start_date && isValidDate(newTrip.start_date)) {
+  if (newTrip.start_date<new Date().setHours(0,0,0,0)) {
     return res.status(400).json({
       message: "Creating new trip failed",
       error: "Start date cannot be a past date",

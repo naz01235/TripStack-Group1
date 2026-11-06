@@ -30,7 +30,7 @@ export default function NewTripPage() {
                 });
             const data = await res.json();
             if (!res.ok) {
-            throw new Error(data.message || "Save new trip unsuccessful");
+            throw new Error(data.error||data.message || "Save new trip unsuccessful");
         }
 
       console.log("You successfully saved a new trip:", data);
