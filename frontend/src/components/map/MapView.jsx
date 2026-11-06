@@ -122,19 +122,13 @@ export default function MapView() {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-                {markers.map((marker) => (
-                    <Marker key={marker.id} position={marker.position}>
-                        <Popup>{marker.name}</Popup>
-                    </Marker>
-                ))}
-                <LocationMarker />
+                <LocationMarker markers={markers} setMarkers={setMarkers} />
             </MapContainer>
         </div>
     );
 }
 
-function LocationMarker() {
-    const [positions, setPositions] = useState([]);
+function LocationMarker({ markers, setMarkers }) {
     useMapEvents({
         click(e) {
             const newMarker = {
@@ -143,8 +137,8 @@ function LocationMarker() {
                 name: "New Event"
 
             };
-            setPositions((previousPositions) => [
-                ...previousPositions,
+            setMarkers((previousMarkers) => [
+                ...previousMarkers,
                 newMarker
             ]);
         },
@@ -152,21 +146,22 @@ function LocationMarker() {
 
     return (
         <>
-            {positions.map((marker) => (
+            {markers.map((marker) => (
                 <Marker key={marker.id} position={marker.position} eventHandlers={{
                     popupclose: () => {
-                        setPositions((previousPositions) => previousPositions.filter(
-                            (item) => item.id !== marker.id)
+                        setMarkers((previousMarkers) => previousMarkers.filter((item) => item.id !== marker.id)
                         );
                     }
                 }}
                 >
+
                     <Popup closeOnClick={false} autoClose={false}>
                         <input type="text" value={marker.name}
                             onChange={(e) => {
-                                setPositions((previousPositions) => previousPositions.map((item) =>
+                                setMarkers((previousMarkers) => previousMarkers.map((item) =>
                                     item.id === marker.id ? { ...item, name: e.target.value } : item)
                                 );
+
                             }}
                         />
                     </Popup>
