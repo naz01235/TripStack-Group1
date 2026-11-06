@@ -1,7 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import "./MapView.css";
 import "leaflet/dist/leaflet.css";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Button from '../button/Button';
 
 export default function MapView() {
@@ -10,6 +10,26 @@ export default function MapView() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [markers, setMarkers] = useState([]);
+
+    useEffect(() => {
+        async function loadMarkers() {
+            try {
+                const response = await fetch("http://localhost:3000/api/map/markers");
+
+                if (!response.ok) {
+                    throw new Error("Markers could not load");
+                }
+
+                const data = await response.json();
+
+                setMarkers(data);
+            } catch (error) {
+                console.error("Error loading markers:", error);
+            }
+        }
+
+        loadMarkers();
+    }, []);
 
     function addMarker(place) {
         const newMarker = {
@@ -70,6 +90,33 @@ export default function MapView() {
         } finally {
             setLoading(false);
         }
+
+    }
+
+    async function saveMap() {
+        try {
+            const response = await fetch("http://localhost:3000/api/map/markers",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        markers: markers
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Map could not be saved");
+            }
+
+            const data = await response.json();
+
+            console.log(data.message);
+        } catch (error) {
+            console.error("Error saving map:", error);
+        }
     }
 
     return (
@@ -99,19 +146,15 @@ export default function MapView() {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-                {markers.map((marker) => (
-                    <Marker key={marker.id} position={marker.position}>
-                        <Popup>{marker.name}</Popup>
-                    </Marker>
-                ))}
-                <LocationMarker />
+                <LocationMarker markers={markers} setMarkers={setMarkers} />
             </MapContainer>
+            <Button onClick={saveMap}> Save Map </Button>
+
         </div>
     );
 }
 
-function LocationMarker() {
-    const [positions, setPositions] = useState([]);
+function LocationMarker({ markers, setMarkers }) {
     useMapEvents({
         click(e) {
             const newMarker = {
@@ -120,8 +163,8 @@ function LocationMarker() {
                 name: "New Event"
 
             };
-            setPositions((previousPositions) => [
-                ...previousPositions,
+            setMarkers((previousMarkers) => [
+                ...previousMarkers,
                 newMarker
             ]);
         },
@@ -129,21 +172,22 @@ function LocationMarker() {
 
     return (
         <>
-            {positions.map((marker) => (
+            {markers.map((marker) => (
                 <Marker key={marker.id} position={marker.position} eventHandlers={{
                     popupclose: () => {
-                        setPositions((previousPositions) => previousPositions.filter(
-                            (item) => item.id !== marker.id)
+                        setMarkers((previousMarkers) => previousMarkers.filter((item) => item.id !== marker.id)
                         );
                     }
                 }}
                 >
+
                     <Popup closeOnClick={false} autoClose={false}>
                         <input type="text" value={marker.name}
                             onChange={(e) => {
-                                setPositions((previousPositions) => previousPositions.map((item) =>
+                                setMarkers((previousMarkers) => previousMarkers.map((item) =>
                                     item.id === marker.id ? { ...item, name: e.target.value } : item)
                                 );
+
                             }}
                         />
                     </Popup>
@@ -152,4 +196,6 @@ function LocationMarker() {
         </>
     );
 }
+
+
 
