@@ -7,7 +7,7 @@ export default function DateBox({
   value,
   onChange,
   required = false,
-  minDate = new Date().toLocaleDateString("en-GB-u-ca-iso8601"),
+  minDate = new Date().toISOString().split("T")[0],
 }) {
   return (
     <div className={styles.fieldGroup}>
