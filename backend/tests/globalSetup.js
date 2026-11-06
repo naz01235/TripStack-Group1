@@ -1,4 +1,4 @@
-const mysql = require("mysql2/promise");
+import mysql from "mysql2/promise";
 
 module.exports = async () => {
   console.log("Connecting to the DB...");
