@@ -40,7 +40,7 @@ describe("isValidDate Test Suite", () => {
     expect(isValidDate("2028-02-29")).toBe(true);
     expect(isValidDate("2028-02-30")).toBe(false);
     expect(isValidDate("2027-02-29")).toBe(false);
-    expect(isValidDate("2027-02-28")).toBe(false);
+    expect(isValidDate("2027-02-28")).toBe(true);
   });
   test("Function returns correctly for months without 31 days", () => {
     expect(isValidDate("2027-04-30")).toBe(true);
