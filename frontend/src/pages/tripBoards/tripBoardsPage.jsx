@@ -1,6 +1,10 @@
 import { useState } from "react";
 import Button from "../../components/button/Button";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
+import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/button/Button";
+import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
+import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
 const categories = ["All", "Food", "Activities", "Accomodation", "Flights"];
@@ -66,6 +70,7 @@ const sampleDiscoveries = [
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All"); //Initially sotres all categories.
+  const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
 
   console.log(
     `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
@@ -87,7 +92,7 @@ export default function TripBoards() {
         {/* <SearchBar /> */}
         <div className="board-toolbar-actions">
           <Button>Add Discovery</Button>
-          <Button>Add Flight</Button>
+          <Button onClick={() => setIsFlightModalOpen(true)}>Add Flight</Button>
         </div>
       </div>
       <section
@@ -109,6 +114,11 @@ export default function TripBoards() {
           <DiscoveryCard key={item.id} item={item} />
         ))}
       </section>
+
+      <AddFlightModal
+        isOpen={isFlightModalOpen}
+        onClose={() => setIsFlightModalOpen(false)}
+      />
     </>
   );
 }

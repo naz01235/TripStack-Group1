@@ -1,8 +1,8 @@
-const { isValidDate } = require("../dates/dateValidator");
+const { isValidDate } = require("../utils/dates/dateValidator");
 const { pool } = require("../../db-connection");
 
 // POST CODE for add flight
-exports.addFlightWithDuffel = async (req, res) => {
+exports.addFlightWithDuffel = async (req, res, next) => {
   const { tripId } = req.params;
   const {
     originCode, // From: "London" on wireframe
@@ -70,15 +70,15 @@ exports.addFlightWithDuffel = async (req, res) => {
               data: {
                 slices: [
                   {
-                    origin: originCode,
-                    destination: destinationCode,
+                    origin: cleanOrigin,
+                    destination: cleanDestination,
                     departure_date: departureDate,
                   },
                   ...(returnDate
                     ? [
                         {
-                          origin: destinationCode,
-                          destination: originCode,
+                          origin: cleanDestination,
+                          destination: cleanOrigin,
                           departure_date: returnDate,
                         },
                       ]
@@ -90,6 +90,11 @@ exports.addFlightWithDuffel = async (req, res) => {
           },
         );
 
+        if (!response.ok) {
+          const rawErrText = await response.text();
+          throw new Error(`HTTP ${response.status}: ${rawErrText}`);
+        }
+
         const data = await response.json();
 
         if (data.data?.offers?.length > 0) {
@@ -97,12 +102,13 @@ exports.addFlightWithDuffel = async (req, res) => {
           const segments =
             topOffer.slices?.flatMap((s) => s.segments || []) || [];
           if (segments.length > 0) {
-            flightNumber = segments
-              .map(
-                (sg) =>
-                  `${sg.marketing_carrier.iata_code}-${sg.marketing_carrier_flight_number}`,
-              )
-              .join(" / ");
+            const flightStrings = segments.map(
+              (sg) =>
+                `${sg.marketing_carrier.iata_code}-${sg.marketing_carrier_flight_number}`,
+            );
+
+            const uniqueFlights = [...new Set(flightStrings)];
+            flightNumber = uniqueFlights.join(" / ");
           }
           apiDescription = `Best test offer: £${topOffer.total_amount} through ${topOffer.owner.name}`;
         }
@@ -111,6 +117,8 @@ exports.addFlightWithDuffel = async (req, res) => {
           "Could not fetch Duffel api data, falling back to manual details:",
           apiErr.message,
         );
+
+        flightNumber = "Pending";
       }
     }
 
@@ -124,11 +132,12 @@ exports.addFlightWithDuffel = async (req, res) => {
       await connection.beginTransaction();
 
       const [boardResult] = await connection.query(
-        'INSERT INTO board_items (trip_id, user_id, category, title, description) VALUES (?, ?, "Flight", ?, ?)',
+        "INSERT INTO board_items (trip_id, user_id, category, title, description) VALUES (?, ?, ?, ?, ?)",
         [
           tripId,
           userId || 1,
-          `Flight route to ${destinationCode}`,
+          "Flight",
+          `Flight route to ${cleanDestination}`,
           mergedDescription,
         ],
       );
@@ -138,16 +147,18 @@ exports.addFlightWithDuffel = async (req, res) => {
       const validArrivalDate =
         returnDate && returnDate.trim() !== "" ? returnDate : departureDate;
 
+      const safeFlightNumberString = String(flightNumber || "Pending");
+
       await connection.query(
         "INSERT INTO flight_details (board_item_id, flight_number, departure_airport, arrival_airport, departure_date, arrival_date, price, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
-          newItemId,
-          flightNumber ? flightNumber.substring(0, 20) : "Pending",
-          cleanOrigin,
-          cleanDestination,
-          departureDate,
-          validArrivalDate,
-          formattedPrice,
+          newItemId || null,
+          safeFlightNumberString.substring(0, 50) || "Pending",
+          cleanOrigin || "",
+          cleanDestination || "",
+          departureDate || null,
+          validArrivalDate || null,
+          formattedPrice || null,
           notes || null,
         ],
       );
