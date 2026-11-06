@@ -1,7 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import "./MapView.css";
 import "leaflet/dist/leaflet.css";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Button from '../button/Button';
 
 export default function MapView() {
@@ -152,4 +152,24 @@ function LocationMarker() {
         </>
     );
 }
+
+useEffect(() => {
+    async function loadMarkers() {
+        try {
+            const response = await fetch("http://localhost:3000/api/map/markers");
+
+            if (!response.ok) {
+                throw new Error("Markers could not load");
+            }
+
+            const data = await response.json();
+
+            setMarkers(data);
+        } catch (error) {
+            console.error("Error loading markers:", error);
+        }
+    }
+
+    loadMarkers();
+}, []);
 

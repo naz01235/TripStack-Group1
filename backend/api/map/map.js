@@ -7,7 +7,7 @@ const TEST_TRIP_ID = 1;
 exports.getMapMarkers = async (req, res, next) => {
   try {
     const [markers] = await pool.promise().query(
-      `SELECT marker_id, name, latitude, longitude, osm_type, osm_id
+      `SELECT marker_id, place_name, latitude, longitude, osm_type, osm_id
              FROM map_markers
              WHERE user_id = ? and trip_id = ?`,
       [TEST_USER_ID, TEST_TRIP_ID],
@@ -15,7 +15,7 @@ exports.getMapMarkers = async (req, res, next) => {
 
     const mapMarkers = markers.map((marker) => ({
       id: marker.marker_id,
-      name: marker.name,
+      name: marker.place_name,
       position: [Number(marker.latitude), Number(marker.longitude)],
       osm_type: marker.osm_type,
       osm_id: marker.osm_id,
@@ -68,7 +68,7 @@ exports.saveMapMarkers = async (req, res, next) => {
 
     for (const marker of markers) {
       await connection.query(
-        `INSERT INTO map_markers (user_id, trip_id, name, latitude, longitude, osm_type, osm_id)
+        `INSERT INTO map_markers (user_id, trip_id, place_name, latitude, longitude, osm_type, osm_id)
              VALUES (?, ?, ?, ?, ?, ?, ?)`,
 
         [
