@@ -93,7 +93,31 @@ export default function MapView() {
 
     }
 
+    async function saveMap() {
+        try {
+            const response = await fetch("http://localhost:3000/api/map/markers",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        markers: markers
+                    })
+                }
+            );
 
+            if (!response.ok) {
+                throw new Error("Map could not be saved");
+            }
+
+            const data = await response.json();
+
+            console.log(data.message);
+        } catch (error) {
+            console.error("Error saving map:", error);
+        }
+    }
 
     return (
         <div className="map-container">
@@ -124,6 +148,8 @@ export default function MapView() {
                 />
                 <LocationMarker markers={markers} setMarkers={setMarkers} />
             </MapContainer>
+            <Button onClick={saveMap}> Save Map </Button>
+
         </div>
     );
 }
