@@ -1,3 +1,4 @@
+// split the logic between iata & addFlight
 const extractIata = () => {
   if (!str) return "";
   const match = str.match(/\(([^)]+)\)/);
