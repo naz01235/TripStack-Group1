@@ -11,6 +11,26 @@ export default function MapView() {
     const [error, setError] = useState("");
     const [markers, setMarkers] = useState([]);
 
+    useEffect(() => {
+        async function loadMarkers() {
+            try {
+                const response = await fetch("http://localhost:3000/api/map/markers");
+
+                if (!response.ok) {
+                    throw new Error("Markers could not load");
+                }
+
+                const data = await response.json();
+
+                setMarkers(data);
+            } catch (error) {
+                console.error("Error loading markers:", error);
+            }
+        }
+
+        loadMarkers();
+    }, []);
+
     function addMarker(place) {
         const newMarker = {
             id: `${place.osm_type}=${place.osm_id}`,
@@ -70,7 +90,10 @@ export default function MapView() {
         } finally {
             setLoading(false);
         }
+
     }
+
+
 
     return (
         <div className="map-container">
@@ -153,23 +176,5 @@ function LocationMarker() {
     );
 }
 
-useEffect(() => {
-    async function loadMarkers() {
-        try {
-            const response = await fetch("http://localhost:3000/api/map/markers");
 
-            if (!response.ok) {
-                throw new Error("Markers could not load");
-            }
-
-            const data = await response.json();
-
-            setMarkers(data);
-        } catch (error) {
-            console.error("Error loading markers:", error);
-        }
-    }
-
-    loadMarkers();
-}, []);
 
