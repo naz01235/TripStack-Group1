@@ -166,3 +166,17 @@ VALUES
 
 CREATE INDEX idx_board_items_trip_id ON board_items(trip_id);
 CREATE INDEX idx_trip_collaborators_user_id ON trip_collaborators(user_id);
+
+CREATE TABLE map_markers (
+    marker_id INT AUTO_INCREMENT PRIMARY KEY,
+    trip_id INT NOT NULL,
+    user_id INT NOT NULL,
+    place_name VARCHAR(255) NOT NULL,
+    latitude DECIMAL(10, 7) NOT NULL,
+    longitude DECIMAL(10, 7) NOT NULL,
+    osm_type VARCHAR(20) NULL,
+    osm_id BIGINT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (trip_id) REFERENCES trips(trip_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
