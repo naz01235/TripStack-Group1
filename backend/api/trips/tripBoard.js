@@ -60,7 +60,7 @@ exports.getTripBoard = async (req, res) => {
               f.departure_airport, f.arrival_airport,
               f.departure_date, f.arrival_date
        FROM board_items b
-       LEFT JOIN flight_details f ON f.item_id = b.item_id
+       LEFT JOIN flight_details f ON f.board_item_id = b.item_id
        WHERE b.trip_id = ?
        ORDER BY b.created_at DESC`,
       [tripId],
