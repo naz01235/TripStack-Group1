@@ -3,21 +3,20 @@ const {
   closeDatabaseConnection,
 } = require("./dbHelper");
 
-describe("Users Test Suite", () => {
-  let db;
+const sum = require("./testing");
 
-  beforeAll(async () => {
-    db = await createDatabaseConnection();
+let db;
 
-    await db.query(`
-      CREATE TABLE users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        name VARCHAR(255)
-      )
-    `);
-  });
+beforeAll(async () => {
+  db = await createDatabaseConnection();
+});
 
-  afterAll(async () => {
-    await closeDatabaseConnection();
+afterAll(async () => {
+  await closeDatabaseConnection();
+});
+
+describe("Testing Test Suite", () => {
+  test("adds 1 + 2 to equal 3", () => {
+    expect(sum(1, 2)).toBe(3);
   });
 });
