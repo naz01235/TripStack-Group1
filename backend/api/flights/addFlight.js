@@ -7,7 +7,7 @@ exports.addFlightWithDuffel = async (req, res, next) => {
   const {
     originCode, // From: "London" on wireframe
     destinationCode, // To: "Tokyo" on wireframe
-    departureDate, // From Date: "2026-10-12"
+    departureDate, // From Date: "2026-10-12" YYYY/DD/MM
     returnDate, // To Date: "2026-10-22"
     price,
     notes, // Notes box
