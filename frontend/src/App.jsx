@@ -38,7 +38,7 @@ export default function App() {
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
       
-        {/* <Route path="/newtrips"element={<NewTripPage />} />  */}
+        <Route path="/newtrips"element={<NewTripPage />} /> 
 
       </Route>  
       <Route path="*" element={<ErrorPage />} />
