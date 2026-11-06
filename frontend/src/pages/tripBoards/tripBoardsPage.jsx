@@ -66,42 +66,97 @@ const sampleDiscoveries = [
   },
 ];
 
+function formatDate(dateString) {
+  const parts = dateString.split('-');
+
+  const day = Number(parts[2]);
+  const month = Number(parts[1]);
+
+  return day + ' ' + monthNames[month - 1];
+}
+
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All"); //Initially sotres all categories.
   const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
 
-  console.log(
-    `selectedCategory ${selectedCategory}, setSelectedCategory ${setSelectedCategory}`,
-  );
+  // Get the trip board information from the backend
+  useEffect(() => {
+  async function loadBoard() {
+    try {
+      const res = await fetch(
+        'http://localhost:3000/api/trips/' + tripId + '/board'
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Could not load the board');
+      }
+
+      setTrip(data.trip);
+      setDiscoveries(data.items);
+
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadBoard();
+}, [tripId]);
+
+ // Choose which cards to show
+  let visibleDiscoveries = [];
+
+  if (selectedCategory === 'All') {
+    visibleDiscoveries = discoveries;
+  } else {
+    visibleDiscoveries = discoveries.filter((item) => item.category === selectedCategory);
+  }
+
+  // While waiting, or if something went wrong, show a message instead of the page
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+  if (!trip) return <p>Trip not found</p>;
+
   return (
     <>
-      <header className="page-header">
-        {/* <h2>Collect. Curate. Travel</h2> */}
-        <h2>My trip discoveries</h2>
-        <div className="page-header-details">
-          <p className="page-header-trip">Tokyo Oct12 - Oct 22</p>
-          <button className="page-header-edit" aria-label="Edit trip details">
-            {/* <PencilIcon /> */}
-          </button>
-        </div>
-        <p className="media-detail">42 Items</p>
-      </header>
-      <div className="board-toolbar">
-        {/* <SearchBar /> */}
+    <header className="page-header">
+      <h2>My trip discoveries</h2>
+
+      <div className="page-header-details">
+        <p className="page-header-trip">
+          {trip.destination} {formatDate(trip.startDate)} - {formatDate(trip.endDate)}
+        </p>
+
+        <button
+          className="page-header-edit"
+          aria-label="Edit trip details"
+        >
+          {/* <PencilIcon /> */}
+        </button>
+      </div>
+
+      <p className="media-detail">{trip.itemCount} Items</p>
+    </header>
+
+    <div className="board-toolbar">
         <div className="board-toolbar-actions">
           <Button>Add Discovery</Button>
           <Button onClick={() => setIsFlightModalOpen(true)}>Add Flight</Button>
         </div>
-      </div>
-      <section
-        className="discovery-filters"
-        aria-label="Filter discoveries by category"
-      >
-        {categories.map((category) => (
+    </div>
+
+    <section
+       className="discovery-filters"
+       aria-label="Filter discoveries by category"
+    >
+       {categories.map((category) => (
           <Button
             key={category}
             active={selectedCategory === category}
-            onClick={() => setSelectedCategory(category)} //Updates the selected category when the user clicks a button
+            onClick={() => setSelectedCategory(category)}
           >
             {category}
           </Button>

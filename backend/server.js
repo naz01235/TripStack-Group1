@@ -18,6 +18,7 @@ const { addFlightWithDuffel } = require("./api/flights/addFlight");
 const { getAirportRouteCode } = require("./api/flights/AirportRouteCode");
 const { getAirportDetails } = require("./api/flights/airportDetails");
 const { getSearchResults } = require("./api/searchBar/controllers.js");
+const { getTripBoard } = require("./api/trips/tripBoard");
 const { getMapMarkers, saveMapMarkers } = require("./api/map/map.js");
 
 const port = 3000;
@@ -42,6 +43,7 @@ api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
 api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
+api.get("/api/trips/:tripId/board", getTripBoard);
 api.get("/api/map/markers", getMapMarkers);
 api.get("/alltrips",getAllTrips);
 
