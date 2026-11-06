@@ -6,12 +6,6 @@ import './tripBoardsPage.css';
 
 const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
 
-const [selectedCategory, setSelectedCategory] = useState('All');
-const [trip, setTrip] = useState(null);
-const [discoveries, setDiscoveries] = useState([]);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState('');
-
  // Hardcoded data to build the layout. Later this comes from the database.
 // const sampleDiscoveries = [
 //   {
@@ -86,7 +80,11 @@ function formatDate(dateString) {
 }
 
 export default function TripBoards() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+const [selectedCategory, setSelectedCategory] = useState('All');
+  const [trip, setTrip] = useState(null);
+  const [discoveries, setDiscoveries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const navigate = useNavigate();
   const { tripId } = useParams();
@@ -128,12 +126,8 @@ export default function TripBoards() {
   }
 
   // While waiting, or if something went wrong, show a message instead of the page
-  if (error) {
-    return <p>{error}</p>;
-  }
-  if (trip === null) {
-    return <p>Loading...</p>;
-  }
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
     <>
