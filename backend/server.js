@@ -1,6 +1,6 @@
-const { registerUser, loginUser } = require("./api/auth/auth.js");
-
 require("dotenv").config();
+
+const { registerUser, loginUser } = require("./api/auth/auth.js");
 const cors = require("cors");
 const express = require("express");
 const {
