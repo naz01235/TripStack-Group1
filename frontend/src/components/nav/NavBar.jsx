@@ -31,7 +31,12 @@ export default function NavBar() {
           </NavLink>
         ))}
       </div>
-      <SearchBar />
+   <div className="nav-actions">
+    <NavLink to="/Login" className="nav-item">
+        Login
+    </NavLink>
+    <SearchBar />
+</div>
     </nav>
   );
 }

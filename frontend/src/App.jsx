@@ -11,6 +11,8 @@ import TripBoardsPage from "./pages/tripBoards/tripBoardsPage.jsx";
 import AddStackPage from "./pages/addStack/addStackPage.jsx";
 import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 import { ErrorPage } from "./pages/placeHolder/PlaceHolder.jsx";
+import LoginPage from "./pages/Login/LoginPage.jsx";
+import SignUp from "./pages/SignUp/SignUp.jsx";
 import AllTrips from "./pages/AllTrips/AllTrips.jsx";
 
 
@@ -20,6 +22,8 @@ export default function App() {
     <Routes>
       <Route element={<NavLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/Login" element={<LoginPage />} />
+        <Route path="/SignUp" element={<SignUp />} />
 
         <Route path="/trips">
           <Route index element={<AllTripsPage />} />

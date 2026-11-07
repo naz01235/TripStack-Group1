@@ -110,3 +110,9 @@
 .search-icon {
   color: var(--color-text-placeholder);
 }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
