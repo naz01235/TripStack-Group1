@@ -1,3 +1,5 @@
+const { registerUser, loginUser } = require("./api/auth/auth.js");
+
 require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
@@ -41,6 +43,8 @@ api.get("/api/:page/search", getSearchResults);
 api.post("/api/board_items", postBoardP);
 api.post("/newtrip", postNewTrip);
 api.post("/api/trips/:tripId/flights", addFlightWithDuffel);
+api.post("/api/auth/register", registerUser);
+api.post("/api/auth/login", loginUser);
 
 //delete
 api.delete("/pasttrip/:id", deletePastTrip);
