@@ -1,12 +1,23 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import Button from '../../components/button/Button';
-import DiscoveryCard from '../../components/cards/discoveryCard/DiscoveryCard';
-import './tripBoardsPage.css';
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../components/button/Button";
+import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
+import AddFlightModal from "../../components/addFlight/addFlightModal";
+import "./tripBoardsPage.css";
 
-const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
+const categories = [
+  "All",
+  "Food",
+  "Activity",
+  "Accommodation",
+  "Flight",
+  "Transport",
+  "Note",
+  "Link",
+  "Image",
+];
 
- // Hardcoded data to build the layout. Later this comes from the database.
+// Hardcoded data to build the layout. Later this comes from the database.
 // const sampleDiscoveries = [
 //   {
 //     id: 1,
@@ -66,63 +77,79 @@ const categories = ['All', 'Food', 'Activity', 'Accommodation', 'Flight', 'Trans
 // ];
 
 const monthNames = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 function formatDate(dateString) {
-  const parts = dateString.split('-');
+  const parts = dateString.split("-");
 
   const day = Number(parts[2]);
   const month = Number(parts[1]);
 
-  return day + ' ' + monthNames[month - 1];
+  return day + " " + monthNames[month - 1];
 }
 
 export default function TripBoards() {
-const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
   const [trip, setTrip] = useState(null);
   const [discoveries, setDiscoveries] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
   const { tripId } = useParams();
 
   // Get the trip board information from the backend
   useEffect(() => {
-  async function loadBoard() {
-    try {
-      const res = await fetch(
-        'http://localhost:3000/api/trips/' + tripId + '/board'
-      );
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || 'Could not load the board');
+    async function loadBoard() {
+      if (!tripId || tripId === "undefined") {
+        return;
       }
 
-      setTrip(data.trip);
-      setDiscoveries(data.items);
+      try {
+        const res = await fetch(
+          "http://localhost:3000/api/trips/" + tripId + "/board",
+        );
 
-    } catch (error) {
-      setError(error.message);
-    } finally {
-      setLoading(false);
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.message || "Could not load the board");
+        }
+
+        setTrip(data.trip);
+        setDiscoveries(data.items);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
     }
-  }
 
-  loadBoard();
-}, [tripId]);
+    loadBoard();
+  }, [tripId]);
 
- // Choose which cards to show
+  // Choose which cards to show
   let visibleDiscoveries = [];
 
-  if (selectedCategory === 'All') {
+  if (selectedCategory === "All") {
     visibleDiscoveries = discoveries;
   } else {
-    visibleDiscoveries = discoveries.filter((item) => item.category === selectedCategory);
+    visibleDiscoveries = discoveries.filter(
+      (item) => item.category === selectedCategory,
+    );
   }
 
   // While waiting, or if something went wrong, show a message instead of the page
@@ -132,42 +159,42 @@ const [selectedCategory, setSelectedCategory] = useState('All');
 
   return (
     <>
-    <header className="page-header">
-      <h2>My trip discoveries</h2>
+      <header className="page-header">
+        <h2>My trip discoveries</h2>
 
-      <div className="page-header-details">
-        <p className="page-header-trip">
-          {trip.destination} {formatDate(trip.startDate)} - {formatDate(trip.endDate)}
-        </p>
+        <div className="page-header-details">
+          <p className="page-header-trip">
+            {trip.destination} {formatDate(trip.startDate)} -{" "}
+            {formatDate(trip.endDate)}
+          </p>
 
-        <button
-          className="page-header-edit"
-          aria-label="Edit trip details"
-        >
-          {/* <PencilIcon /> */}
-        </button>
-      </div>
+          <button className="page-header-edit" aria-label="Edit trip details">
+            {/* <PencilIcon /> */}
+          </button>
+        </div>
 
-      <p className="media-detail">{trip.itemCount} Items</p>
-    </header>
+        <p className="media-detail">{trip.itemCount} Items</p>
+      </header>
 
-    <div className="board-toolbar">
+      <div className="board-toolbar">
         <div className="board-toolbar-actions">
-          <Button onClick={() => navigate('/boards/addstack')}>
+          <Button onClick={() => navigate("/boards/addstack")}>
             Add Discovery
           </Button>
 
-          <Button onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}>
+          <Button
+            onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}
+          >
             Add Flight
           </Button>
         </div>
-    </div>
+      </div>
 
-    <section
-       className="discovery-filters"
-       aria-label="Filter discoveries by category"
-    >
-       {categories.map((category) => (
+      <section
+        className="discovery-filters"
+        aria-label="Filter discoveries by category"
+      >
+        {categories.map((category) => (
           <Button
             key={category}
             active={selectedCategory === category}
@@ -176,13 +203,18 @@ const [selectedCategory, setSelectedCategory] = useState('All');
             {category}
           </Button>
         ))}
-    </section>
+      </section>
 
-    <section className="discovery-cards">
+      <section className="discovery-cards">
         {visibleDiscoveries.map((item) => (
           <DiscoveryCard key={item.id} item={item} />
         ))}
-    </section>
+      </section>
+
+      <AddFlightModal
+        isOpen={isFlightModalOpen}
+        onClose={() => setIsFlightModalOpen(false)}
+      />
     </>
   );
 }
