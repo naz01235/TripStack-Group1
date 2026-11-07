@@ -1,3 +1,4 @@
+import React from "react";
 import "./LoginPage.css";
 import SignUpPage from "../SignUp/SignUp.jsx";
 import { useState } from "react";

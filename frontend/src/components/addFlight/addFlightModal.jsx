@@ -46,15 +46,24 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
     e.preventDefault();
     setIsSaving(true);
     try {
-      const response = await fetch(`/api/trips/${tripId || 1}/flights`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        `http://localhost:3000/api/trips/${tripId || 1}/flights`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...formData,
+            userId: 1,
+          }),
+        },
+      );
 
       if (response.ok) {
         if (onFlightSaved) onFlightSaved();
         onClose();
+      } else {
+        const errData = await response.json();
+        console.error("Backend validation failed:", errData.error);
       }
     } catch (err) {
       console.error("Save failed:", err.message);

@@ -1,5 +1,5 @@
 // split the logic between iata & addFlight
-const extractIata = () => {
+const extractIata = (str) => {
   if (!str) return "";
   const match = str.match(/\(([^)]+)\)/);
   return match?.[1]
