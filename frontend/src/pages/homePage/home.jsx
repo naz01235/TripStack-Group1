@@ -2,7 +2,6 @@ import React from "react";
 import NavLayout from "../../components/nav/navLayout";
 import { useNavigate, Routes, Route } from "react-router-dom";
 import MapView from "../../components/map/MapView";
-import "./home.css";
 
 export default function Home() {
   const navigation = useNavigate();
