@@ -5,7 +5,6 @@ import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
-//  Update it to look exactly like this:
 const categories = [
   "All",
   "Dining",
