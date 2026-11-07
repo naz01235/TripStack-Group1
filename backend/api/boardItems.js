@@ -23,7 +23,7 @@ exports.getBoardP = async (req, res, next) => {
 };
 
 //this is a temporar copy of the above function without the user id
-exports.getBoardsWithoutUserID = async (req, res) => {
+exports.getBoardsWithoutUserID = async (req, res, next) => {
   try {
     // const user = req.params.user_id;
     const trip = req.params.trip_id;
@@ -38,26 +38,6 @@ exports.getBoardsWithoutUserID = async (req, res) => {
     return res.status(500).json({
       message: "Attempt to retrieve data failed",
     });
-  }
-};
-
-//this is a temporar copy of the above function without the user id
-exports.getBoardsWithoutUserID = async (req, res) => {
-  try {
-    // const user = req.params.user_id;
-    const trip = req.params.trip_id;
-    const [rows] = await pool
-      .promise()
-      .query("SELECT * FROM board_items WHERE trip_id = ?", [trip]);
-    return res.status(200).json({
-      data: rows,
-    });
-  } catch (error) {
-    // console.error("Error retrieving data:", error.message);
-    // return res.status(500).json({
-    //   message: "Attempt to retrieve data failed",
-    // });
-    next(error);
   }
 };
 

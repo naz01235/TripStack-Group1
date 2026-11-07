@@ -15,7 +15,7 @@ export default function TextArea({
         {label} {required && <span className="requiredStar">*</span>}
       </label>
 
-      <textArea
+      <textarea
         id={id}
         name={id}
         value={value}

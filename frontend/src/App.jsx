@@ -30,18 +30,21 @@ export default function App() {
           <Route path="/trips/trip/*" element={<ErrorPage />} />
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
-          <Route path="/trips/new" element={<NewTripPage />} />
+          {/* <Route path="/trips/new" element={<NewTripPage />} /> */}
           <Route path="/trips/alltrips" element={<AllTrips />} />
         </Route>
 
         <Route path="/boards">
           <Route index element={<TripBoardsPage />} />
+        {/* For now we will type the address by hand. Later, the trip cards will link to it. */}
+          <Route path="/boards/:tripId" element={<TripBoardsPage />} />
           <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-      </Route>
+      
+        <Route path="/newtrips"element={<NewTripPage />} /> 
 
-
+      </Route>  
       <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
