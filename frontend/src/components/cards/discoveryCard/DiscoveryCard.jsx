@@ -89,7 +89,6 @@ export default function DiscoveryCard({ item }) {
           {item.description &&
             item.description.includes("Best test offer:") && (
               <p className="discovery-card-text">
-                {/* This strips out the "(Best test offer...)" part if there are custom notes before it */}
                 {item.description.split(" (Best test offer:")[0]}
               </p>
             )}
