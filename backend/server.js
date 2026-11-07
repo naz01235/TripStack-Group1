@@ -2,7 +2,6 @@ const { registerUser, loginUser } = require("./api/auth/auth.js");
 
 require("dotenv").config();
 
-const { registerUser, loginUser } = require("./api/auth/auth.js");
 const cors = require("cors");
 const express = require("express");
 const {
@@ -49,7 +48,7 @@ api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
 api.get("/api/trips/:tripId/board", getTripBoard);
 api.get("/api/map/markers", getMapMarkers);
-api.get("/alltrips",getAllTrips);
+api.get("/alltrips", getAllTrips);
 
 //post
 api.post("/api/board_items", postBoardP);
