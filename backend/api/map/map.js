@@ -1,6 +1,4 @@
 const { pool } = require("../../db-connection");
-const TEST_USER_ID = 1;
-const TEST_TRIP_ID = 1;
 
 //GET: Get saved map markers
 
@@ -9,8 +7,8 @@ exports.getMapMarkers = async (req, res, next) => {
     const [markers] = await pool.promise().query(
       `SELECT marker_id, place_name, latitude, longitude, osm_type, osm_id
              FROM map_markers
-             WHERE user_id = ? and trip_id = ?`,
-      [TEST_USER_ID, TEST_TRIP_ID],
+             WHERE user_id = ?`,
+      [req.query.userId],
     );
 
     const mapMarkers = markers.map((marker) => ({
@@ -63,7 +61,7 @@ exports.saveMapMarkers = async (req, res, next) => {
 
     await connection.query(
       `DELETE FROM map_markers WHERE user_id = ? AND trip_id = ?`,
-      [TEST_USER_ID, TEST_TRIP_ID],
+      [req.body.userId, req.body.tripId],
     );
 
     for (const marker of markers) {
@@ -72,8 +70,8 @@ exports.saveMapMarkers = async (req, res, next) => {
              VALUES (?, ?, ?, ?, ?, ?, ?)`,
 
         [
-          TEST_USER_ID,
-          TEST_TRIP_ID,
+          req.body.userId,
+          req.body.tripId,
           marker.name,
           marker.position[0],
           marker.position[1],

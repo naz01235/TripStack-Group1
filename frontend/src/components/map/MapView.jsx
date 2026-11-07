@@ -4,7 +4,8 @@ import "leaflet/dist/leaflet.css";
 import { useState, useEffect } from 'react';
 import Button from '../button/Button';
 
-export default function MapView() {
+export default function MapView({ tripId }) {
+    const userId = localStorage.getItem("userId");
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -14,7 +15,7 @@ export default function MapView() {
     useEffect(() => {
         async function loadMarkers() {
             try {
-                const response = await fetch("http://localhost:3000/api/map/markers");
+                const response = await fetch(`http://localhost:3000/api/map/markers?userId=${userId}`);
 
                 if (!response.ok) {
                     throw new Error("Markers could not load");
@@ -28,8 +29,10 @@ export default function MapView() {
             }
         }
 
-        loadMarkers();
-    }, []);
+        if (userId) {
+            loadMarkers();
+        }
+    }, [userId]);
 
     function addMarker(place) {
         const newMarker = {
@@ -94,14 +97,17 @@ export default function MapView() {
     }
 
     async function saveMap() {
+        const userId = localStorage.getItem("userId")
         try {
-            const response = await fetch("http://localhost:3000/api/map/markers",
+            const response = await fetch(`http://localhost:3000/api/map/markers?userId=${userId}`,
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
+                        userId: localStorage.getItem("userId"),
+                        tripId: localStorage.getItem("tripId"),
                         markers: markers
                     })
                 }
@@ -159,7 +165,7 @@ function LocationMarker({ markers, setMarkers }) {
         click(e) {
             const newMarker = {
                 id: Date.now(),
-                position: e.latlng,
+                position: [e.latlng.lat, e.latlng.lng],
                 name: "New Event"
 
             };
