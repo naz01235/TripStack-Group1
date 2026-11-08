@@ -134,7 +134,26 @@ export default function TripBoards() {
         >
           <Filter size={24} />
         </button>
+        
       </section>
+      {showMoreFilters && (
+        <div className="more-filters">
+
+          {additionalCategories.map((category) => (
+            <FilterButton
+              key={category}
+              active={selectedCategory === category}
+              onClick={() => {
+                setSelectedCategory(category);
+                setShowMoreFilters(false);
+              }}
+            >
+              {category}
+            </FilterButton>
+          ))}
+
+        </div>
+      )}
 
       <section className="discovery-cards">
         {visibleDiscoveries.map((item) => (
