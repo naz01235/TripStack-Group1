@@ -25,7 +25,11 @@ export default function TripsFilter() {
         <FilterButton onClick={() => setActivePage("past")}>Past</FilterButton>
       </div>
       {/* displays whichever is active*/}
-      <div></div>
+      <div>
+        {activePage === "upcoming" && <UpcomingTrips />}
+        {activePage === "alltrips" && <AllTrips />}
+        {activePage === "past" && <PastTrips />}
+      </div>
     </div>
   );
 }
