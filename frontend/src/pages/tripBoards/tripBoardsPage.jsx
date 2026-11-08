@@ -26,17 +26,17 @@ export default function TripBoards() {
 
   const visibleCategories = [
     "All",
-    "Food",
-    "Activities",
+    "Dining",
+    "Activity",
     "Accommodation",
-    "Flights"
+    "Flight"
   ];
 
   const additionalCategories = [
     "Transport",
-    "Notes",
-    "Links",
-    "Images"
+    "Note",
+    "Link",
+    "Image"
   ];
 
   // Get the trip board information from the backend

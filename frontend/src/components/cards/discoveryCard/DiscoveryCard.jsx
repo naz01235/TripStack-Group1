@@ -7,7 +7,7 @@ import "./DiscoveryCard.css";
 
 // connecting categories to lucide icons, might change this later but thought it might be fun!
 const iconsLinked = {
-  Stay: Bed,
+  Accommodation: Bed,
   Dining: Utensils,
   Flight: Plane,
   Activity: Compass,
