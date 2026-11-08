@@ -1,19 +1,36 @@
 import { SearchResult } from "./SearchResult";
 import "./searchResultsCard.css";
 import "./searchResult.css";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import "./searchResult.css";
+import { Form } from "react-router-dom";
+import { useState } from "react";
 
 export default function SearchResultsCard({ searchResult, pathname }) {
-  console.log("in searchResultsCard results", searchResult);
+  console.log(searchResult, "SEARCH RESULTS CARD searchResult para,");
+
+  const navigate = useNavigate();
+  const baseURL = "http://localhost:3000/api";
   return (
     <div className="results-list">
-      {searchResult.data.map((result) => {
+      {searchResult.map((result) => {
+        const handleClick = async () => {
+          navigate(result.dynamicUrl);
+        };
         return (
-          <SearchResult
-            result={result.title || result.destination_name}
-            id={result.trip_id}
+          //   result=
+
+          <Link
             key={result.item_id}
-            pathname={pathname}
-          />
+            onClick={(event) => {
+              event.preventDefault();
+
+              handleClick();
+            }}
+            className="search-result"
+          >
+            {result.title || result.destination_name}
+          </Link>
         );
       })}
     </div>

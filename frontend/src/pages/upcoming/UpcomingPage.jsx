@@ -16,7 +16,6 @@ export default function UpcomingPage() {
           throw new Error(data.message || "Fetching past trips failed");
         }
         setUpTrips(data.upTrips); // see line 96 in server.js
-        console.log(data.upTrips);
       } catch (error) {
         console.error("Error fetching past trips:", error.message);
         setError(error.message);

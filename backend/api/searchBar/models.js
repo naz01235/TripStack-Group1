@@ -7,19 +7,24 @@ const { pool } = require("../../db-connection");
 const greenlist = [];
 
 exports.selectSearchResults = async (page, search) => {
-  console.log("selectSearch:", page);
+  console.log("SelectSearchResults model", page, search);
   try {
     const searchTerm = `%${search}%`;
+
     let sqlQuery = "";
     let results = [];
     switch (page) {
-      case "/trips":
+      case "trips":
         sqlQuery = `SELECT * FROM trips WHERE destination_name LIKE ? OR start_date LIKE ? OR end_date LIKE ? OR description_text LIKE ?`;
         results = [rows] = await pool
           .promise()
           .query(sqlQuery, Array(4).fill(searchTerm));
+        results[0] = results[0].map((e) => {
+          e.dynamicUrl = `/${page}/${e.trip_id}`;
+          return e;
+        });
         return results;
-      case "/boards":
+      case "boards":
         sqlQuery = `SELECT * FROM board_items 
             WHERE category LIKE ?
             OR title LIKE ? 
@@ -27,6 +32,10 @@ exports.selectSearchResults = async (page, search) => {
         results = [rows] = await pool
           .promise()
           .query(sqlQuery, Array(3).fill(searchTerm));
+        results[0] = results[0].map((e) => {
+          e.dynamicUrl = `/${page}/${e.trip_id}`;
+          return e;
+        });
         return results;
       //case "flight":
       //     sqlQuery = "SELECT * FROM flight_details;";
@@ -34,8 +43,8 @@ exports.selectSearchResults = async (page, search) => {
       //     sqlQuery = "SELECT * FROM [INSERTHERE] ;";
     }
     throw new Error("400");
-  } catch ({ status, error }) {
-    error.status = status;
+  } catch (error) {
+    console.log("error - ", error);
     return Promise.reject(error);
   }
 };
