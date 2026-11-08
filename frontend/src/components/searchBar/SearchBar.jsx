@@ -4,6 +4,7 @@ import { Activity, useState, useEffect } from "react";
 import SearchResultsCard from "./SearchResultsCard";
 import { useParams, useSearchParams, useLocation, Form } from "react-router";
 
+let timer;
 const myStyle = { display: "flex", "flex-direction": "column" };
 
 export function SearchBar() {
@@ -13,9 +14,12 @@ export function SearchBar() {
   const params = useParams();
 
   const baseURL = "http://localhost:3000/api";
+  console.log("IN SEARCH BAR:", "base url", baseURL);
   const { pathname } = useLocation();
-  console.log(pathname, "in searchbar");
+  console.log("IN SEARCH BAR:", "pathname", pathname);
+
   useEffect(() => {
+    console.log("IN USE EFFECT");
     if (!searchBarInput.trim()) {
       console.log("early exit from search");
       setsearchResult([]);
@@ -23,35 +27,42 @@ export function SearchBar() {
       return;
     }
 
-    const timer = setTimeout(async () => {
+    const something = async () => {
       try {
-        const searchResponse = await axios.get(`${baseURL}${pathname}/search`, {
-          params: {
-            page: pathname,
-            search: searchBarInput,
+        const searchResponse = await axios.get(
+          `${baseURL}/${pathname.split("/")[1]}/search`,
+          {
+            params: {
+              page: pathname.split("/")[1],
+              search: searchBarInput,
+            },
           },
-        });
-        console.log(searchResponse, "searchResponse in searchbar");
-
-        if (!searchResult) {
-          throw new Error(error);
-        }
-
-        setsearchResult(searchResponse);
+        );
+        //     if (!searchResult) {
+        //       throw new Error(error);
+        //     }
+        console.log(searchResponse, "SEARCH BAR SEARCH RESULT");
+        setsearchResult(searchResponse.data);
         setIsShowingSearchResults("true");
-      } catch (error) {
-        console.error(error);
-      }
-    }, 500);
-
-    return () => {
-      clearTimeout(timer);
+      } catch (error) {}
     };
+    something();
+    //   } catch (error) {
+    //     console.error(error);
+    //   }
+    // }, 500);
   }, [searchBarInput]);
 
   const handleInput = (e) => {
-    setSearchBarInput(e.target.value);
-    setIsShowingSearchResults("true");
+    if (timer) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+
+    timer = setTimeout(() => {
+      setSearchBarInput(e.target.value);
+      setIsShowingSearchResults(true);
+    }, 1000);
   };
 
   return (

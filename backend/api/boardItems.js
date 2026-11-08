@@ -60,7 +60,6 @@ exports.postBoardP = async (req, res, next) => {
         discovery.media_url,
       ],
     );
-    console.log("Insert result:", discovery);
     return res.status(201).json({
       message: "Data added successfully",
       id: result.insertId, //return the id automatically generated for future refernces

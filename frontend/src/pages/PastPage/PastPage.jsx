@@ -18,7 +18,6 @@ export default function PastPage() {
           throw new Error(data.message || "Fetching past trips failed");
         }
         setPastTrips(data.pastTrips);
-        console.log(data.pastTrips);
       } catch (error) {
         console.error("Error fetching past trips:", error.message);
         setError(error.message);

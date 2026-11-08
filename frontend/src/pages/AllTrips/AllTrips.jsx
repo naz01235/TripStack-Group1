@@ -17,7 +17,6 @@ export default function AllTrips() {
           throw new Error(data.message || "Fetching your trips failed");
         }
         setAllTrips(data.allTrips);
-        console.log(data.allTrips);
       } catch (error) {
         console.error("Error fetching your trips:", error.message);
         setError(error.message);
