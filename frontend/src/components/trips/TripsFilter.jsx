@@ -5,6 +5,7 @@ import FilterButton from "../button/FilterButton.jsx";
 import AllTrips from "./AllTrips.jsx";
 import UpcomingTrips from "../../pages/upcoming/UpcomingPage.jsx";
 import PastTrips from "../../pages/PastPage/PastPage.jsx";
+import { Filter } from "lucide-react";
 
 export default function TripsFilter() {
   // const navigate = useNavigate();
@@ -13,19 +14,18 @@ export default function TripsFilter() {
     <div style={{ padding: "24px" }}>
       <h2>My Trips</h2>
 
-      <div>
-        <FilterButton onClick={() => setActivePage("alltrips")}>
-          All Trips
-        </FilterButton>
-
-        <FilterButton onClick={() => setActivePage("upcoming")}>
-          Upcoming
-        </FilterButton>
-
-        <FilterButton onClick={() => setActivePage("past")}>Past</FilterButton>
+      <div className="filterPillsGroup">
+        <FilterButton active={activePage === "alltrips"} onClick={() => setActivePage("alltrips")}> All Trips </FilterButton>
+        <FilterButton active={activePage === "upcoming"} onClick={() => setActivePage("upcoming")}> Upcoming </FilterButton>
+        <FilterButton active={activePage === "past"} onClick={() => setActivePage("past")}> Past </FilterButton>
       </div>
-      {/* displays whichever is active*/}
-      <div></div>
+
+      <div>
+        {activePage === "alltrips" && <AllTrips />}
+        {activePage === "upcoming" && <UpcomingTrips />}
+        {activePage === "past" && <PastTrips />}
+
+      </div>
     </div>
   );
 }

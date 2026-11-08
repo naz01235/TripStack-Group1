@@ -87,7 +87,30 @@
 /* Cards */
 .discovery-cards {
   columns: 260px;
-  column-gap: var(--space-md);
+  column-gap: var(--space-lg);
+  padding: var(--space-sm);
+}
+.discovery-card {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+  padding-top: 20px;
+  padding-bottom: 10px;
+}
+
+.discovery-card-content {
+  text-align: center;
+  padding: var(--space-lg);
+  min-height: 220px;
+}
+
+.discovery-card-content h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.discovery-card-content p {
+  margin-top: 0;
+  margin: var(--space-sm);
 }
 
 .discovery-empty {

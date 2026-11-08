@@ -44,17 +44,20 @@ export default function UpcomingPage() {
         (upTrips.length === 0 ? (
           "You don't have any upcoming trip. You need holiday!"
         ) : (
-          <ol className={styles.upcomingList}>
+          <div className="discovery-cards">
             {upTrips.map((trip) => (
-              <li className={styles.listItem} key={trip.trip_id}>
-                <h3>{trip.destination_name}</h3>
-                <p>Departure: {formatDateToUK(trip.start_date)}</p>
-                <p>Return: {formatDateToUK(trip.end_date)}</p>
-                <p>Description:{trip.description_text}</p>
-              </li>
+              <div className="discovery-card" key={trip.trip_id}>
+                <div className="discovery-card-content">
+                  <h3>{trip.destination_name}</h3>
+                  <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                  <p>Return: {formatDateToUK(trip.end_date)}</p>
+                  <p>Description:{trip.description_text}</p>
+                </div>
+              </div>
             ))}
-          </ol>
+          </div>
         ))}
     </div>
   );
 }
+

@@ -47,16 +47,18 @@ export default function PastPage() {
         (pastTrips.length === 0 ? (
           "No past trips found"
         ) : (
-          <ol className={styles.pastlist}>
+          <div className="discovery-cards">
             {pastTrips.map((trip) => (
-              <li className={styles.listItem} key={trip.trip_id}>
-                <h3>{trip.destination_name}</h3>
-                <p>Departure: {formatDateToUK(trip.start_date)}</p>
-                <p>Return: {formatDateToUK(trip.end_date)}</p>
-                <p>Description: {trip.description_text}</p>
-              </li>
+              <div className="discovery-card" key={trip.trip_id}>
+                <div className="discovery-card-content">
+                  <h3>{trip.destination_name}</h3>
+                  <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                  <p>Return: {formatDateToUK(trip.end_date)}</p>
+                  <p>Description: {trip.description_text}</p>
+                </div>
+              </div>
             ))}
-          </ol>
+          </div>
         ))}
     </div>
   );

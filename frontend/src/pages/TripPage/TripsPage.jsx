@@ -5,8 +5,7 @@ export default function TripsPage() {
   return (
     <>
       <h2>All Trips List</h2>
-      {/* <TripsFilter></TripsFilter> */}
-      <AllTripsCard></AllTripsCard>;
+      <TripsFilter />;
     </>
   );
 }
