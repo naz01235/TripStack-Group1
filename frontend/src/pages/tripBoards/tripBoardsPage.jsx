@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Filter } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
 import FilterButton from "../../components/button/FilterButton";
@@ -114,11 +115,8 @@ export default function TripBoards() {
         </div>
       </div>
 
-      <section
-        className="discovery-filters"
-        aria-label="Filter discoveries by category"
-      >
-        {categories.map((category) => (
+      <section className="discovery-filters" aria-label="Filter discoveries by category">
+        {visibleCategories.map((category) => (
           <FilterButton
             key={category}
             active={selectedCategory === category}
@@ -127,6 +125,15 @@ export default function TripBoards() {
             {category}
           </FilterButton>
         ))}
+
+        <button
+          className="filter-icon-button"
+          onClick={() => setShowMoreFilters(!showMoreFilters)}
+          aria-label="Show more categories"
+          aria-expanded={showMoreFilters}
+        >
+          <Filter size={24} />
+        </button>
       </section>
 
       <section className="discovery-cards">
