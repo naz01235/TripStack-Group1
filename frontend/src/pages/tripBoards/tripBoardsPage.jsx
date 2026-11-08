@@ -82,8 +82,9 @@ export default function TripBoards() {
 
         <div className="page-header-details">
           <p className="page-header-trip">
-            {trip.destination} {formatDateToText(trip.startDate)} -{" "}
-            {formatDateToText(trip.endDate)}
+            {trip.destination_name || trip.destination}{" "}
+            {formatDateToText(trip.start_date)} -{" "}
+            {formatDateToText(trip.end_date)}
           </p>
 
           <button className="page-header-edit" aria-label="Edit trip details">
