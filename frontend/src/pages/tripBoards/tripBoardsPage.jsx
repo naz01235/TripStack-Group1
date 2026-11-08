@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
+import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
@@ -16,31 +17,6 @@ const categories = [
   "Link",
   "Image",
 ];
-
-const monthNames = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-function formatDate(dateString) {
-  if (!dateString) return "";
-  const parts = dateString.split("-");
-
-  const day = Number(parts[2]);
-  const month = Number(parts[1]);
-
-  return day + " " + monthNames[month - 1];
-}
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -106,8 +82,8 @@ export default function TripBoards() {
 
         <div className="page-header-details">
           <p className="page-header-trip">
-            {trip.destination} {formatDate(trip.startDate)} -{" "}
-            {formatDate(trip.endDate)}
+            {trip.destination} {formatDateToText(trip.startDate)} -{" "}
+            {formatDateToText(trip.endDate)}
           </p>
 
           <button className="page-header-edit" aria-label="Edit trip details">

@@ -61,12 +61,8 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
       if (response.ok) {
         if (onFlightSaved) onFlightSaved();
         onClose();
-      } else {
-        const errData = await response.json();
-        console.error("Backend validation failed:", errData.error);
       }
     } catch (err) {
-      console.error("Save failed:", err.message);
     } finally {
       setIsSaving(false);
     }

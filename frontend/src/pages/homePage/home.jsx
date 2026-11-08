@@ -7,17 +7,34 @@ export default function Home() {
   const navigation = useNavigate();
 
   return (
-    <div className="home-dashboard">
-      <header className="hero-section">
-        <h1>TripStack</h1>
-        <p>Your all in one trip planner!</p>
-      </header>
+    <div className="main-container">
+      <div className="home-dashboard">
+        <header
+          className="hero-section"
+          style={{ marginBottom: "var(--space-xs)" }}
+        >
+          <h2
+            style={{
+              fontSize: "var(--font-heading)",
+              color: "var(--color-text-primary)",
+            }}
+          >
+            Your all in one trip planner
+          </h2>
+        </header>
 
-      <main className="main-content">
-        <p>Main content placeholder</p>
-      </main>
-
-      <MapView />
+        <main
+          className="main-content"
+          style={{ marginBottom: "var(--space-md)" }}
+        >
+          <p style={{ color: "var(--color-text-secondary)", margin: 0 }}>
+            Welcome!
+          </p>
+        </main>
+        <section className="map-wrapper">
+          <MapView />
+        </section>
+      </div>
     </div>
   );
 }

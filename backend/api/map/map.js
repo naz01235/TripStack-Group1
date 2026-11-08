@@ -1,4 +1,5 @@
 const { pool } = require("../../db-connection");
+const { validateMarkerData } = require("../utils/dates/dateValidator");
 
 //GET: Get saved map markers
 
@@ -30,28 +31,9 @@ exports.getMapMarkers = async (req, res, next) => {
 exports.saveMapMarkers = async (req, res, next) => {
   const { markers } = req.body;
 
-  if (!Array.isArray(markers)) {
-    return res.status(400).send({
-      error: "Markers required to be an array",
-    });
-  }
-
-  for (const marker of markers) {
-    const [latitude, longitude] = marker.position || [];
-
-    if (
-      !marker.name ||
-      !Number.isFinite(Number(latitude)) ||
-      !Number.isFinite(Number(longitude)) ||
-      Number(latitude) < -90 ||
-      Number(latitude) > 90 ||
-      Number(longitude) < -180 ||
-      Number(longitude) > 180
-    ) {
-      return res.status(400).send({
-        error: "Marker data not valid",
-      });
-    }
+  const validation = validateMarkerData(markers);
+  if (!validation.isValid) {
+    return res.status(400).send({ error: validation.error });
   }
 
   const connection = await pool.promise().getConnection();

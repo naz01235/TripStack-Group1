@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Bed, Car, Compass, FileText, Plane, Utensils } from "lucide-react";
+import { formatDateToUK } from "../../../utils/dateFormatter";
 import "./DiscoveryCard.css";
 
 // connecting categories to lucide icons, might change this later but thought it might be fun!
@@ -13,22 +14,6 @@ const iconsLinked = {
   Transport: Car,
   Note: FileText,
 };
-
-function formatDateToUK(dateString) {
-  if (!dateString) return "";
-
-  if (dateString.includes(" - ")) {
-    const doubleDates = dateString.split(" - ");
-    return `${formatDateToUK(doubleDates[0])} - ${formatDateToUK(doubleDates[1])}`;
-  }
-
-  if (dateString.includes("/")) return dateString;
-
-  const parts = dateString.split("-");
-  if (parts.length !== 3) return dateString;
-
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
-}
 
 // "item" is the discovery that the page sends to this card.
 export default function DiscoveryCard({ item }) {
