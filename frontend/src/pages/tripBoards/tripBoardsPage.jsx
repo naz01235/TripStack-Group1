@@ -6,17 +6,7 @@ import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
-const categories = [
-  "All",
-  "Dining",
-  "Activity",
-  "Stay",
-  "Flight",
-  "Transport",
-  "Note",
-  "Link",
-  "Image",
-];
+const categories = ['All', 'Dining', 'Activity', 'Stay', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
