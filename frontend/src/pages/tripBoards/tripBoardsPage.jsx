@@ -7,18 +7,36 @@ import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
-const categories = ['All', 'Dining', 'Activity', 'Stay', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
+const categories = ['All', 'Dining', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
+
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
   const [trip, setTrip] = useState(null);
   const [discoveries, setDiscoveries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  
 
   const navigate = useNavigate();
   const { tripId = 1 } = useParams();
+
+  const visibleCategories = [
+    "All",
+    "Food",
+    "Activities",
+    "Accommodation",
+    "Flights"
+  ];
+
+  const additionalCategories = [
+    "Transport",
+    "Notes",
+    "Links",
+    "Images"
+  ];
 
   // Get the trip board information from the backend
   useEffect(() => {
