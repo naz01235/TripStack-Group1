@@ -1,19 +1,15 @@
 require("dotenv").config();
 
+const { registerUser, loginUser } = require("./api/auth/auth.js");
 const cors = require("cors");
 const express = require("express");
-const {
-  getBoardP,
-  postBoardP,
-  getBoardsWithoutUserID,
-} = require("./api/boardItems");
+const { getBoardP, postBoardP } = require("./api/boardItems");
 const {
   postNewTrip,
   getPastTrips,
   getUpcomingTrips,
   getAllTrips,
   deleteTrip,
-  getFlight,
 } = require("./api/trips/tripCalls.js");
 const { addFlightWithDuffel } = require("./api/flights/addFlight");
 const { getAirportRouteCode } = require("./api/flights/AirportRouteCode");
@@ -38,7 +34,6 @@ api.get("/", (req, res, next) => {
 
 //get
 api.get("/api/board_items/:user_id/:trip_id", getBoardP);
-// api.get("/api/v2/board_items/:trip_id", getBoardsWithoutUserID);
 api.get("/pasttrip", getPastTrips);
 api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
