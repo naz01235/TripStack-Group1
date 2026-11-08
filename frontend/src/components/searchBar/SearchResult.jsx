@@ -6,7 +6,7 @@ import { useState } from "react";
 export const SearchResult = ({ result, pathname, id }) => {
   // const [newUrlPath, setUrlPath] = useState("");
   console.log("in searchResult, result", result);
-  let urlPath = `${pathname}/trip/${id}`;
+  let urlPath = `${pathname}/${id}`;
   let newUrlPath = `${pathname}`;
   const navigate = useNavigate();
 
@@ -18,9 +18,9 @@ export const SearchResult = ({ result, pathname, id }) => {
     <Link
       onClick={(event) => {
         event.preventDefault();
-        console.log("clicked");
 
         handleClick(urlPath);
+        console.log(handleClick(urlPath));
       }}
       className="search-result"
     >

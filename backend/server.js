@@ -1,5 +1,3 @@
-const { registerUser, loginUser } = require("./api/auth/auth.js");
-
 require("dotenv").config();
 
 const { registerUser, loginUser } = require("./api/auth/auth.js");
@@ -36,12 +34,12 @@ api.use(
 api.use(express.json());
 
 api.get("/", (req, res, next) => {
-  res.send("My database is working!");
+  res.send("Ping!");
 });
 
 //get
 api.get("/api/board_items/:user_id/:trip_id", getBoardP);
-api.get("/api/v2/board_items/:trip_id", getBoardsWithoutUserID);
+// api.get("/api/v2/board_items/:trip_id", getBoardsWithoutUserID);
 api.get("/pasttrip", getPastTrips);
 api.get("/upcomingtrip", getUpcomingTrips);
 api.get("/api/airports/search", getAirportRouteCode);
@@ -49,7 +47,7 @@ api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
 api.get("/api/trips/:tripId/board", getTripBoard);
 api.get("/api/map/markers", getMapMarkers);
-api.get("/alltrips",getAllTrips);
+api.get("/alltrips", getAllTrips);
 
 //post
 api.post("/api/board_items", postBoardP);

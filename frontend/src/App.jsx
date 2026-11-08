@@ -15,8 +15,6 @@ import LoginPage from "./pages/Login/LoginPage.jsx";
 import SignUp from "./pages/SignUp/SignUp.jsx";
 import AllTrips from "./pages/AllTrips/AllTrips.jsx";
 
-
-
 export default function App() {
   return (
     <Routes>
@@ -36,15 +34,14 @@ export default function App() {
 
         <Route path="/boards">
           <Route index element={<TripBoardsPage />} />
-        {/* For now we will type the address by hand. Later, the trip cards will link to it. */}
+          {/* For now we will type the address by hand. Later, the trip cards will link to it. */}
           <Route path="/boards/:tripId" element={<TripBoardsPage />} />
           <Route path="/boards/trip/*" element={<ErrorPage />} />
           <Route path="/boards/addstack" element={<AddDiscovery />} />
         </Route>
-      
-        <Route path="/newtrips"element={<NewTripPage />} /> 
 
-      </Route>  
+        <Route path="/newtrips" element={<NewTripPage />} />
+      </Route>
       <Route path="*" element={<ErrorPage />} />
     </Routes>
   );
