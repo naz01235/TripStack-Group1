@@ -3,18 +3,13 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Button from "../button/Button.jsx";
 import { formatDateToUK } from "../../utils/dateFormatter.js";
 
-import DiscoveryCard from "../cards/discoveryCard/DiscoveryCard.jsx";
-import FilterButton from "../button/FilterButton.jsx";
 import AddFlightModal from "../addFlight/addFlightModal.jsx";
-import UpcomingTrips from "../../pages/upcoming/UpcomingPage.jsx";
-import PastTrips from "../../pages/PastPage/PastPage.jsx";
 
 export default function AllTripsCard() {
   const [allTrips, setAllTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const navigate = useNavigate();
   useEffect(() => {
     const getAllTrip = async () => {
       try {
