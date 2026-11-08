@@ -21,8 +21,20 @@ export default function DiscoveryCard({ item }) {
   // If the category is not in the list, use the file icon instead.
   const Icon = iconsLinked[item.category] || FileText;
 
-  // put initial state and setter here later
-  const [] = useState(false);
+  // If an image fails to load (bad or fake URL), we hide it instead of showing a broken icon
+  const [imageFailed, setImageFailed] = useState(false);
+
+  // Only show an image when there is a real URL in the database and it hasn't failed 
+  let showImage = true;
+
+  if (!item.imageUrl?.trim()) {
+    showImage = false; // no image URL in the database
+  }
+
+    if (imageFailed) {
+    showImage = false; // the image tried to load and broke
+  }
+  
 
   return (
     // The whole card is a link. If the item has no url, it simply won't be clickable.
@@ -34,11 +46,12 @@ export default function DiscoveryCard({ item }) {
     >
       <article className="discovery-card">
         {/* Show the image ONLY if the item has an imageUrl */}
-        {item.imageUrl && (
+        {showImage && (
           <img
             src={item.imageUrl}
-            alt={item.title}
+            alt={item.title || ""}
             className="discovery-card-image"
+            onError={() => setImageFailed(true)}
           />
         )}
 
