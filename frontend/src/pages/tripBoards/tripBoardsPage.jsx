@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
+import FilterButton from "../../components/button/FilterButton";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
 import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
@@ -100,13 +101,13 @@ export default function TripBoards() {
         aria-label="Filter discoveries by category"
       >
         {categories.map((category) => (
-          <Button
+          <FilterButton
             key={category}
             active={selectedCategory === category}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
-          </Button>
+          </FilterButton>
         ))}
       </section>
 
