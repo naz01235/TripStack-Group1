@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Button from "../../components/button/Button.jsx";
 import { formatDateToUK } from "../../utils/dateFormatter";
-import styles from "./AllTrips.module.css";
 
 export default function AllTrips() {
   const [allTrips, setAllTrips] = useState([]);
