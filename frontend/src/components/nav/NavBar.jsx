@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import "./navBar.css";
+import { NavLink, useNavigate } from "react-router-dom";
 import { SearchBar } from "../searchBar/SearchBar";
+import "./navBar.css";
 
 export default function NavBar() {
+  const navigate = useNavigate();
+
   const [userName, setUserName] = useState(localStorage.getItem("userName"));
 
   useEffect(() => {
@@ -19,7 +21,7 @@ export default function NavBar() {
     localStorage.removeItem("userId");
     localStorage.removeItem("userName");
     setUserName(null);
-    Navigate("/Login");
+    navigate("/Login");
   };
 
   const tabs = [

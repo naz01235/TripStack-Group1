@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import styles from "./addFlight.module.css";
 import DateBox from "../../components/dateBox/dateBox";
@@ -6,6 +6,8 @@ import InputBox from "../../components/inputBox/inputBox";
 import TextArea from "../../components/textArea/textArea";
 import Button from "../../components/button/Button";
 import AirportInput from "../../components/airportInput/airportInput";
+import { playModalEntrance, playModalExit } from "../../utils/modalAnimation";
+import { useGSAP } from "@gsap/react";
 
 export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   const { tripId } = useParams();
@@ -20,6 +22,19 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   });
 
   const [isSaving, setIsSaving] = useState(false);
+
+  const backdropRef = useRef(null);
+  const modalRef = useRef(null);
+
+  useGSAP(() => {
+    if (isOpen) {
+      playModalEntrance(backdropRef.current, modalRef.current);
+    }
+  }, [isOpen]);
+
+  const handleAnimateClose = () => {
+    playModalExit(backdropRef.current, modalRef.current, onClose);
+  };
 
   if (!isOpen) return null;
 
@@ -60,7 +75,7 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
 
       if (response.ok) {
         if (onFlightSaved) onFlightSaved();
-        onClose();
+        handleAnimateClose();
       }
     } catch (err) {
     } finally {
@@ -69,14 +84,25 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   };
 
   return (
-    <div className={styles.backdrop} onClick={onClose}>
+    <div
+      className={styles.backdrop}
+      ref={backdropRef}
+      onClick={handleAnimateClose}
+    >
       <div
         className={styles.modalContainer}
+        ref={modalRef}
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles.modalHeader}>
           <h3 className={styles.title}>Add Flight</h3>
-          <Button onClick={onClose} aria-label="Close modal">
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleAnimateClose();
+            }}
+            aria-label="Close modal"
+          >
             &times;
           </Button>
         </div>
