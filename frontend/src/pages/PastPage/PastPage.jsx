@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./PastPage.module.css";
-
+import { formatDateToUK } from "../../utils/dateFormatter";
 
 export default function PastPage() {
   // const navigate = useNavigate();
@@ -15,12 +15,10 @@ export default function PastPage() {
         const response = await fetch("http://localhost:3000/pasttrip");
         const data = await response.json();
         if (!response.ok) {
-          throw new Error(
-            data.message || "Fetching past trips failed"
-          )
-        };
-        setPastTrips(data.pastTrips)   
-        console.log(data.pastTrips)
+          throw new Error(data.message || "Fetching past trips failed");
+        }
+        setPastTrips(data.pastTrips);
+        console.log(data.pastTrips);
       } catch (error) {
         console.error("Error fetching past trips:", error.message);
         setError(error.message);
@@ -28,9 +26,8 @@ export default function PastPage() {
         setLoading(false);
       }
     };
-    getPastTrip()
+    getPastTrip();
   }, []);
-
 
   return (
     <div className={styles.container}>
@@ -38,11 +35,7 @@ export default function PastPage() {
         <h2>Past Trips List</h2>
       </div>
       {/* if page is loading */}
-      {loading && (
-        <p>
-          Loading past trips...
-        </p>
-      )}
+      {loading && <p>Loading past trips...</p>}
       {/* showing error */}
       {!loading && error && (
         <div>
@@ -50,18 +43,22 @@ export default function PastPage() {
         </div>
       )}
 
-      {!loading && !error && (pastTrips.length === 0 ? "No past trips found" :
-        <ol className={styles.pastlist}>
-          {pastTrips.map((trip) => (
-            <li className={styles.listItem} key={trip.trip_id}>
-              <h3>{trip.destination_name}</h3>
-              <p>Departure: {trip.start_date}</p>
-              <p>Return: {trip.end_date}</p>
-              <p>Description: {trip.description_text}</p>
-            </li>
-          ))}
-        </ol>
-      )}
+      {!loading &&
+        !error &&
+        (pastTrips.length === 0 ? (
+          "No past trips found"
+        ) : (
+          <ol className={styles.pastlist}>
+            {pastTrips.map((trip) => (
+              <li className={styles.listItem} key={trip.trip_id}>
+                <h3>{trip.destination_name}</h3>
+                <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                <p>Return: {formatDateToUK(trip.end_date)}</p>
+                <p>Description: {trip.description_text}</p>
+              </li>
+            ))}
+          </ol>
+        ))}
     </div>
   );
 }
