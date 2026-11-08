@@ -78,19 +78,28 @@ Head to http://localhost:5173/ on your preferred browser to start exploring Trip
 
 This project wouldn't have been possible without everyone on the team!
 
-@TathianaReis - thank your for contributing your idea to the team and making us our lovely wireframes. Tathiana worked on all of the website CSS styling and the individual board pages on both the frontend and backend. She gave feedback for the database schema and provided updated SQL code and data. She used her business analytics skills to help the group write documentation and reports.
+@TathianaReis / Tathiana - thank your for contributing your idea to the team and making us our lovely wireframes. Tathiana worked on all of the website CSS styling and the individual board pages on both the frontend and backend. She gave feedback for the database schema and provided updated SQL code and data. She used her business analytics skills to help the group write documentation and reports.
 
-@ChickenDodger - thank you for grabbing things both big and small, from drafting our first database, implementing external APIs to cleaning up people's code. Stephanie did the backend & frontend code and external API implmentation for our flights pages and functionality. She did the initial set up for the repo and then added React Route later on. Stephanie also researched, reccomended and implemented code for several dependencies on the project which helped make the website look that extra bit more professional.
+@ChickenDodger / Stephanie - thank you for grabbing things both big and small, from drafting our first database, implementing external APIs to cleaning up people's code. Stephanie did the backend & frontend code and external API implmentation for our flights pages and functionality. She did the initial set up for the repo and then added React Route later on. Stephanie also researched, reccomended and implemented code for several dependencies on the project which helped make the website look that extra bit more professional.
 
-@naz01235 - thank you for reviewing code and providing feedback on people's work and ideas whilst implementing your own code TripStack. Nazifa worked on the Dashboard page and wrote code for the map functionality for TripStack to be integrated with OpenSteetMap. She added the neccessary code and more to the API, database and frontend.
+@naz01235 / Nazifa - thank you for reviewing code and providing feedback on people's work and ideas whilst implementing your own code TripStack. Nazifa worked on the Dashboard page and wrote code for the map functionality for TripStack to be integrated with OpenSteetMap. She added the neccessary code and more to the API, database and frontend.
 
-@Patrizia-Potere - thank you for your early bulk contribution to the frontend and API for the trips page and continuing to pick stuff up after your part was done. Patrizia provided the application architecture figures as well as the code for the trips page, trips filter (coming soon), and API implementation of the trips pages & filtering.
+@Patrizia-Potere / Patrizia - thank you for your early bulk contribution to the frontend and API for the trips page and continuing to pick stuff up after your part was done. Patrizia provided the application architecture figures as well as the code for the trips page, trips filter (coming soon), and API implementation of the trips pages & filtering.
 
-@filipajoao - thank you for sharing your ideas and setting up all the user code for us. Filipa wrote the code for the frontend and backend user log in and sign up pages, including encryption for user passwords, and refactoring the database to support users. She also created the footer and contributed to the buttons & navigation bar.
+@filipajoao / Filipa - thank you for sharing your ideas and setting up all the user code for us. Filipa wrote the code for the frontend and backend user log in and sign up pages, including encryption for user passwords, and refactoring the database to support users. She also created the footer and contributed to the buttons & navigation bar.
 
-@artiechokeheart - thank you for writing such a wonderful readme document. Artemis contributed to code reviews and refactors. She wrote the functionality for the search bar, implementing it in both the backend and across the frontend. She wrote unit tests, some integration tests that were lost (hopefully to be found soon), added test database functionality and start up scripts, and wrote the SQL to add data to the database and generated database data for the team to use.
+@artiechokeheart / Artemis - thank you for writing such a wonderful readme document. Artemis contributed to code reviews and refactors. She wrote the functionality for the search bar, implementing it in both the backend and across the frontend. She wrote unit tests, some integration tests that were lost (hopefully to be found soon), added test database functionality and start up scripts, and wrote the SQL to add data to the database and generated database data for the team to use.
 
 Everyone on the team contributed to writing the reports, organising, attending meetings and working together to create TripStack.
+
+| Team Member | Core Contributions |
+| :--- | :--- |
+| **Tathiana** | Wireframes, CSS styling, and board pages (frontend/backend). |
+| **Stephanie** | Repo setup, database schema, React Router, and flights API. |
+| **Naz** | Dashboard page, OpenStreetMap integration, and map API. |
+| **Patrizia** | Architecture figures, trips pages, filtering, and trip API. |
+| **Filipa** | Login/signup pages, password encryption, and navbar/footer. |
+| **Artemis** | Search bar functionality, test database/scripts, and README. |
 
 ## Our Teachers
 
