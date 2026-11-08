@@ -10,6 +10,7 @@ npm install
 npm run dev
 npm install leaflet react-leaflet
 npm install axios
+npm install gsap @gsap/react
 ```
 
 # Here is my branch
