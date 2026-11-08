@@ -32,7 +32,7 @@ function LoginPage() {
 
       window.dispatchEvent(new Event("storage"));
 
-      window.location.href = "/boards/1";
+      window.location.href = "/trips";
     } else {
       setMessage(loginResult.message || "Invalid credentials");
     }

@@ -60,15 +60,18 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   const handleSaveFlight = async (e) => {
     e.preventDefault();
     setIsSaving(true);
+
+    const dynamicUserId = localStorage.getItem("userId");
+
     try {
       const response = await fetch(
-        `http://localhost:3000/api/trips/${tripId || 1}/flights`,
+        `http://localhost:3000/api/trips/${tripId}/flights`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...formData,
-            userId: 1,
+            userId: dynamicUserId,
           }),
         },
       );
