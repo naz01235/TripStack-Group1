@@ -16,20 +16,24 @@ function getItemType(row) {
 
 // This is to show a friendly site name on the card
 function getSourceName(url) {
-  if (!url) {
+  if (!url) return null;
+
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+
+    if (hostname.includes("instagram.com")) return "Instagram";
+    if (hostname.includes("tiktok.com")) return "TikTok";
+    if (hostname.includes("youtube.com") || hostname === "youtu.be") return "YouTube";
+    if (hostname.includes("pinterest.")) return "Pinterest";
+    if (hostname.includes("facebook.com")) return "Facebook";
+    if (hostname.includes("booking.com")) return "Booking.com";
+
+    return "Website";
+  } catch {
     return null;
   }
-  if (url.includes("instagram")) {
-    return "Instagram";
-  }
-  if (url.includes("tiktok")) {
-    return "TikTok";
-  }
-  if (url.includes("youtube")) {
-    return "YouTube";
-  }
-  return null;
 }
+
 
 exports.getTripBoard = async (req, res) => {
   // the number in the URL: /api/trips/1/board  ->  tripId is "1"
