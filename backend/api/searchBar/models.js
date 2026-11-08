@@ -20,7 +20,7 @@ exports.selectSearchResults = async (page, search) => {
           .promise()
           .query(sqlQuery, Array(4).fill(searchTerm));
         results[0] = results[0].map((e) => {
-          e.dynamicUrl = `/${page}/${e.trip_id}`;
+          e.dynamicUrl = `/boards/${e.trip_id}`;
           return e;
         });
         return results;
