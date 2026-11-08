@@ -145,7 +145,7 @@ export default function TripBoards() {
               active={selectedCategory === category}
               onClick={() => {
                 setSelectedCategory(category);
-                setShowMoreFilters(false);
+               
               }}
             >
               {category}

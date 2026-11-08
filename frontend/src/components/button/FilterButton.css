@@ -21,6 +21,22 @@
   border-color: #385C29;
 }
 
+.filter-icon-button {
+  background-color: white;
+  color: #385C29;
+  border: 1px solid #DED4C5;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-icon-button:hover {
+  background-color: #F5F1E9;
+}
+
 
 
 
