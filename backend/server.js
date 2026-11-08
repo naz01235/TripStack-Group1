@@ -41,7 +41,7 @@ api.get("/api/airports/:iataCode", getAirportDetails);
 api.get("/api/:page/search", getSearchResults);
 api.get("/api/trips/:tripId/board", getTripBoard);
 api.get("/api/map/markers", getMapMarkers);
-api.get("/alltrips", getAllTrips);
+api.get("/api/trips", getAllTrips);
 
 //post
 api.post("/api/board_items", postBoardP);
