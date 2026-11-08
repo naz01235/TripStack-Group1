@@ -88,7 +88,13 @@ This project wouldn't have been possible without everyone on the team!
 
 @filipajoao - thank you for sharing your ideas and setting up all the user code for us. Filipa wrote the code for the frontend and backend user log in and sign up pages, including encryption for user passwords, and refactoring the database to support users. She also created the footer and contributed to the buttons & navigation bar.
 
-@artiechokeheart - thank you for writing such a wonderful readme document. Artemis contributed to code reviews, refactors, as well as providing general feedback for future code improvements. She wrote the functionality for the search bar, implementing it in both the backend and across the frontend. She wrote unit tests, some integration tests that were lost in the merge conflict of '26, added test database functionality and start up scripts, and wrote the SQL to add data to the database and generated data for the team to use.
+@artiechokeheart - thank you for writing such a wonderful readme document. Artemis contributed to code reviews and refactors. She wrote the functionality for the search bar, implementing it in both the backend and across the frontend. She wrote unit tests, some integration tests that were lost (hopefully to be found soon), added test database functionality and start up scripts, and wrote the SQL to add data to the database and generated database data for the team to use.
+
+Everyone on the team contributed to writing the reports, organising, attending meetings and working together to create TripStack.
+
+## Our Teachers
+
+Thank you to Kenny, Erin, Gemma and Federico for teaching us and giving us your developer knowledge so we could make this project.
 
 ## Contributing
 
