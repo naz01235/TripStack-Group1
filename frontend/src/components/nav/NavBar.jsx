@@ -27,7 +27,6 @@ export default function NavBar() {
   const tabs = [
     { name: "Dashboard", path: "/" },
     { name: "Trips", path: "/trips" },
-    { name: "Boards", path: "/boards" },
     { name: "New Trip", path: "/newtrips" },
   ];
 
