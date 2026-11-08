@@ -1,0 +1,35 @@
+{
+  "name": "tripstack-group1",
+  "version": "1.0.0",
+  "description": "A monorepo for group1",
+  "main": "index.js",
+  "directories": {
+    "backend": "backend",
+    "doc": "docs",
+    "frontend": "frontend"
+  },
+  "scripts": {
+    "test": "cd backend && npm run test",
+    "frontend-init": "cd frontend && npm install",
+    "backend-init": "cd backend && npm install",
+    "start:first-time": "run-p frontend-init backend-init",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && npm run dev",
+    "start:dev": "run-p frontend backend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naz01235/TripStack-Group1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/naz01235/TripStack-Group1/issues"
+  },
+  "homepage": "https://github.com/naz01235/TripStack-Group1#readme",
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}

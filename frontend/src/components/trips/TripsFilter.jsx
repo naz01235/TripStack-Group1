@@ -26,6 +26,8 @@ export default function TripsFilter() {
         {activePage === "past" && <PastTrips />}
 
       </div>
+      {/* displays whichever is active*/}
+      <div></div>
     </div>
   );
 }

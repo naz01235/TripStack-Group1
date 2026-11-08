@@ -1,5 +1,5 @@
 const { pool } = require("../../db-connection");
-const { validateMarkerData } = require("../utils/dates/dateValidator");
+const { validateMarkerData } = require("../utils/maps/mapValidator");
 
 //GET: Get saved map markers
 
