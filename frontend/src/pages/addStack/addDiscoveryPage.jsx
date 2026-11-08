@@ -7,9 +7,13 @@ import Button from "../../components/button/Button";
 
 const categoryOptions = [
   { label: "Dining", value: "Dining" },
-  { label: "Stay", value: "Stay" },
+  { label: "Activity", value: "Activity" },
+  { label: "Accommodation", value: "Accommodation" },
   { label: "Flight", value: "Flight" },
   { label: "Transport", value: "Transport" },
+  { label: "Note", value: "Note" },
+  { label: "Link", value: "Link" },
+  { label: "Image", value: "Image" },
 ];
 
 function AddDiscovery() {

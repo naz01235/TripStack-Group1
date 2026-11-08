@@ -1,23 +1,43 @@
 import { useState, useEffect } from "react";
+import { Filter } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
+import FilterButton from "../../components/button/FilterButton";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
 import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
-const categories = ['All', 'Dining', 'Activity', 'Stay', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
+const categories = ['All', 'Dining', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
+
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [isFlightModalOpen, setIsFlightModalOpen] = useState(false);
   const [trip, setTrip] = useState(null);
   const [discoveries, setDiscoveries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  
 
   const navigate = useNavigate();
   const { tripId = 1 } = useParams();
+
+  const visibleCategories = [
+    "All",
+    "Dining",
+    "Activity",
+    "Accommodation",
+    "Flight"
+  ];
+
+  const additionalCategories = [
+    "Transport",
+    "Note",
+    "Link",
+    "Image"
+  ];
 
   // Get the trip board information from the backend
   useEffect(() => {
@@ -95,20 +115,45 @@ export default function TripBoards() {
         </div>
       </div>
 
-      <section
-        className="discovery-filters"
-        aria-label="Filter discoveries by category"
-      >
-        {categories.map((category) => (
-          <Button
+      <section className="discovery-filters" aria-label="Filter discoveries by category">
+        {visibleCategories.map((category) => (
+          <FilterButton
             key={category}
             active={selectedCategory === category}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
-          </Button>
+          </FilterButton>
         ))}
+
+        <button
+          className="filter-icon-button"
+          onClick={() => setShowMoreFilters(!showMoreFilters)}
+          aria-label="Show more categories"
+          aria-expanded={showMoreFilters}
+        >
+          <Filter size={24} />
+        </button>
+        
       </section>
+      {showMoreFilters && (
+        <div className="more-filters">
+
+          {additionalCategories.map((category) => (
+            <FilterButton
+              key={category}
+              active={selectedCategory === category}
+              onClick={() => {
+                setSelectedCategory(category);
+               
+              }}
+            >
+              {category}
+            </FilterButton>
+          ))}
+
+        </div>
+      )}
 
       <section className="discovery-cards">
         {visibleDiscoveries.map((item) => (
