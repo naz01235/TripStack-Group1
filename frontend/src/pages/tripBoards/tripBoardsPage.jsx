@@ -15,9 +15,11 @@ export default function TripBoards() {
   const [discoveries, setDiscoveries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // If an image fails to load (bad or fake URL), we hide it instead of showing a broken icon
+  const [imageFailed, setImageFailed] = useState(false);
 
   const navigate = useNavigate();
-  const { tripId } = useParams();
+  const { tripId = 1 } = useParams();
 
   // Get the trip board information from the backend
   useEffect(() => {
