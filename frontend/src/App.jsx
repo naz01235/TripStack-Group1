@@ -2,7 +2,7 @@ import "./App.css";
 import { Routes, Route } from "react-router-dom";
 import NavLayout from "./components/nav/navLayout.jsx";
 import Home from "./pages/homePage/home.jsx";
-import AllTripsPage from "./pages/AllTrips/AllTripsPage.jsx";
+import AllTripsPage from "./components/trips/TripsFilter.jsx";
 import UpcomingPage from "./pages/upcoming/UpcomingPage.jsx";
 import PastTrips from "./pages/PastPage/PastPage.jsx";
 import NewTripPage from "./pages/newTrip/NewTripPage.jsx";
@@ -11,7 +11,7 @@ import AddDiscovery from "./pages/addStack/addDiscoveryPage.jsx";
 import { ErrorPage } from "./pages/placeHolder/ErrorPage.jsx";
 import LoginPage from "./pages/Login/LoginPage.jsx";
 import SignUp from "./pages/SignUp/SignUp.jsx";
-import AllTrips from "./pages/AllTrips/AllTrips.jsx";
+import TripsPage from "./pages/TripPage/TripsPage.jsx";
 
 export default function App() {
   return (
@@ -22,12 +22,12 @@ export default function App() {
         <Route path="/SignUp" element={<SignUp />} />
 
         <Route path="/trips">
-          <Route index element={<AllTripsPage />} />
+          <Route index element={<TripsPage />} />
           {/* <Route path="/trips/:tripId" element={<ErrorPage />} /> */}
           <Route path="/trips/upcoming" element={<UpcomingPage />} />
           <Route path="/trips/past" element={<PastTrips />} />
           {/* <Route path="/trips/new" element={<NewTripPage />} /> */}
-          <Route path="/trips/alltrips" element={<AllTrips />} />
+          <Route path="/trips/alltrips" element={<TripsPage />} />
         </Route>
 
         <Route path="/boards">
