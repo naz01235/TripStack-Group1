@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./PastPage.module.css";
+import { formatDateToUK } from "../../utils/dateFormatter";
 
 export default function PastPage() {
   // const navigate = useNavigate();
@@ -50,8 +51,8 @@ export default function PastPage() {
             {pastTrips.map((trip) => (
               <li className={styles.listItem} key={trip.trip_id}>
                 <h3>{trip.destination_name}</h3>
-                <p>Departure: {trip.start_date}</p>
-                <p>Return: {trip.end_date}</p>
+                <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                <p>Return: {formatDateToUK(trip.end_date)}</p>
                 <p>Description: {trip.description_text}</p>
               </li>
             ))}

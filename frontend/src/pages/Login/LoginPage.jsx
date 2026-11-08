@@ -1,3 +1,4 @@
+import React from "react";
 import "./LoginPage.css";
 import SignUpPage from "../SignUp/SignUp.jsx";
 import { useState } from "react";
@@ -26,8 +27,14 @@ function LoginPage() {
 
     if (response.ok) {
       setMessage(loginResult.message);
+      localStorage.setItem("userId", loginResult.userId);
+      localStorage.setItem("userName", loginResult.name);
+
+      window.dispatchEvent(new Event("storage"));
+
+      window.location.href = "/boards/1";
     } else {
-      setMessage(loginResult.message);
+      setMessage(loginResult.message || "Invalid credentials");
     }
   }
 

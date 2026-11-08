@@ -2,103 +2,21 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
 import DiscoveryCard from "../../components/cards/discoveryCard/DiscoveryCard";
+import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
 const categories = [
   "All",
-  "Food",
+  "Dining",
   "Activity",
-  "Accommodation",
+  "Stay",
   "Flight",
   "Transport",
   "Note",
   "Link",
   "Image",
 ];
-
-// Hardcoded data to build the layout. Later this comes from the database.
-// const sampleDiscoveries = [
-//   {
-//     id: 1,
-//     type: 'image',
-//     category: 'Food',
-//     title: 'NameOfTheRestaurant',
-//     description: 'Amazing Resto with view',
-//     url: 'https://www.instagram.com',
-//     imageUrl: '/images/restaurant.jpg',
-//     source: 'Instagram',
-//     timeAgo: '5d ago',
-//   },
-//   {
-//     id: 2,
-//     type: 'note',
-//     category: 'Activities',
-//     description: 'Here I just wanted to include a massive amount of text',
-//     timeAgo: '3d ago',
-//   },
-//   {
-//     id: 3,
-//     type: 'link',
-//     category: 'Activities',
-//     description: 'Here is a website link',
-//     url: 'https://www.websitelink.com',
-//     timeAgo: '3d ago',
-//   },
-//   {
-//     id: 4,
-//     type: 'image',
-//     category: 'Activities',
-//     title: 'Photo Uploaded',
-//     imageUrl: '/images/bali.jpg', // replace with a real photo
-//     timeAgo: '5d ago',
-//   },
-//   {
-//     id: 5,
-//     type: 'image',
-//     category: 'Accommodation',
-//     title: 'NameOfHotel',
-//     description: 'Amazing 5 star Hotel',
-//     url: 'https://www.tiktok.com',
-//     imageUrl: '/images/hotel.jpg', // replace with a real photo
-//     source: 'TikTok',
-//     timeAgo: '2h ago',
-//   },
-//   {
-//     id: 6,
-//     type: 'flight',
-//     category: 'Flights',
-//     title: 'Flight',
-//     route: 'London - Tokyo',
-//     dates: 'Oct12 - Oct 22',
-//     description: 'I found this direct flight that seems reasonable',
-//     timeAgo: '1d ago',
-//   },
-// ];
-
-const monthNames = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-function formatDate(dateString) {
-  const parts = dateString.split("-");
-
-  const day = Number(parts[2]);
-  const month = Number(parts[1]);
-
-  return day + " " + monthNames[month - 1];
-}
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -164,8 +82,9 @@ export default function TripBoards() {
 
         <div className="page-header-details">
           <p className="page-header-trip">
-            {trip.destination} {formatDate(trip.startDate)} -{" "}
-            {formatDate(trip.endDate)}
+            {trip.destination_name || trip.destination}{" "}
+            {formatDateToText(trip.start_date)} -{" "}
+            {formatDateToText(trip.end_date)}
           </p>
 
           <button className="page-header-edit" aria-label="Edit trip details">
@@ -182,11 +101,7 @@ export default function TripBoards() {
             Add Discovery
           </Button>
 
-          <Button
-            onClick={() => navigate(`/boards/trips/${tripId}/add-flight`)}
-          >
-            Add Flight
-          </Button>
+          <Button onClick={() => setIsFlightModalOpen(true)}>Add Flight</Button>
         </div>
       </div>
 

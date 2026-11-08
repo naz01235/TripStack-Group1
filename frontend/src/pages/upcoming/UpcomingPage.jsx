@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { formatDateToUK } from "../../utils/dateFormatter";
 import styles from "./UpcomingPage.module.css";
 
 export default function UpcomingPage() {
@@ -47,8 +48,8 @@ export default function UpcomingPage() {
             {upTrips.map((trip) => (
               <li className={styles.listItem} key={trip.trip_id}>
                 <h3>{trip.destination_name}</h3>
-                <p>Departure: {trip.start_date}</p>
-                <p>Return: {trip.end_date}</p>
+                <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                <p>Return: {formatDateToUK(trip.end_date)}</p>
                 <p>Description:{trip.description_text}</p>
               </li>
             ))}

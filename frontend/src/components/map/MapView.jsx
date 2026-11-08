@@ -55,6 +55,9 @@ export default function MapView({ tripId }) {
       }
       return [...previousMarkers, newMarker];
     });
+
+    setResults([]);
+    setQuery("");
   }
 
   async function searchForPlaces(event) {
@@ -76,12 +79,14 @@ export default function MapView({ tripId }) {
       url.searchParams.set("limit", "6");
 
       const response = await fetch(url);
+      console.log("response status", response.status);
 
       if (!response.ok) {
         throw new Error("Search failed.");
       }
 
       const data = await response.json();
+      console.log("places found", data);
 
       setResults(data);
 
@@ -119,49 +124,83 @@ export default function MapView({ tripId }) {
       }
 
       const data = await response.json();
+
+      console.log(data.message);
     } catch (error) {
       console.error("Error saving map:", error);
     }
   }
 
   return (
-    <div className="map-container">
-      <form onSubmit={searchForPlaces}>
-        <input
-          type="text"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search for your event"
-        />
-        <Button type="submit"> {loading ? "Searching..." : "Search"} </Button>
-      </form>
+    <div className="map-view-wrapper">
+      <div className="map-search-container">
+        <h3
+          style={{
+            margin: "0 0 var(--space-xs) 0",
+            fontSize: "var(--font-medium)",
+          }}
+        >
+          Plan Destinations
+        </h3>
 
-      {error && <p>{error}</p>}
+        <form onSubmit={searchForPlaces}>
+          <input
+            type="text"
+            className="input"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search for your event"
+          />
+          <Button type="submit"> {loading ? "Searching..." : "Search"} </Button>
+        </form>
 
-      {results.length > 0 && (
-        <ul>
-          {results.map((place, index) => (
-            <li key={`${place.osm_type}-${place.osm_id}-${index}`}>
-              <Button onClick={() => addMarker(place)}>
+        <Button
+          onClick={saveMap}
+          className="btn-primary"
+          style={{ marginTop: "var(--space-xs)" }}
+        >
+          Save Map
+        </Button>
+
+        {results.length > 0 && (
+          <ul className="map-search-results-overlay">
+            {results.map((place, index) => (
+              <li
+                key={`${place.osm_type}-${place.osm_id}-${index}`}
+                onClick={() => addMarker(place)}
+              >
                 {place.display_name}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
+              </li>
+            ))}
+          </ul>
+        )}
 
-      <MapContainer
-        center={[51.505, -0.09]}
-        zoom={2}
-        style={{ height: "500px", width: "100%" }}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        <LocationMarker markers={markers} setMarkers={setMarkers} />
-      </MapContainer>
-      <Button onClick={saveMap}> Save Map </Button>
+        {error && (
+          <p
+            style={{
+              color: "var(--color-error)",
+              marginTop: "var(--space-sm)",
+              marginBottom: 0,
+            }}
+          >
+            {error}
+          </p>
+        )}
+      </div>
+
+      <div className="map-display-canvas">
+        <MapContainer
+          center={[51.505, -0.09]}
+          zoom={2}
+          style={{ height: "100%", width: "100%" }}
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <LocationMarker markers={markers} setMarkers={setMarkers} />
+        </MapContainer>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import styles from "./AllTrips.module.css";
 import Button from "../../components/button/Button.jsx";
+import { formatDateToUK } from "../../utils/dateFormatter";
+import styles from "./AllTrips.module.css";
 
 export default function AllTrips() {
   const [allTrips, setAllTrips] = useState([]);
@@ -74,8 +75,8 @@ export default function AllTrips() {
             {allTrips.map((trip) => (
               <li className={styles.listItem} key={trip.trip_id}>
                 <h3>{trip.destination_name}</h3>
-                <p>Departure: {trip.start_date}</p>
-                <p>Return: {trip.end_date}</p>
+                <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                <p>Return: {formatDateToUK(trip.end_date)}</p>
                 <p>Description:{trip.description_text}</p>
                 <Button
                   type="button"

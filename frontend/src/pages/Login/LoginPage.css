@@ -1,9 +1,7 @@
-
 /* Main page background */
 .login-page {
   width: 100vw;
-  min-height: 100vh;
-  margin-left: calc(50% - 50vw);
+  min-height: calc(100vh - 120px);
 
   background-color: #ffffff;
 
@@ -18,16 +16,16 @@
 
 /* heading */
 .login-title {
-  color: #6E290E;
+  color: #6e290e;
   font-size: 32px;
   margin-bottom: 25px;
 }
 
 /* White login card */
 
-  /* Floating login card */
+/* Floating login card */
 .login-container {
-  background-color: #FFEEBA;
+  background-color: #ffeeba;
   width: 100%;
   max-width: 400px;
   padding: 40px;
@@ -37,17 +35,16 @@
   box-shadow: 0 8px 30px rgba(110, 41, 14, 0.15);
 }
 
-
 /* heading */
 .login-container h2 {
-  color: #6E290E;
+  color: #6e290e;
   text-align: center;
   margin-bottom: 10px;
 }
 
 /*  paragraph */
 .login-container p {
-  color: #AD5C3E;
+  color: #ad5c3e;
   text-align: center;
   margin-bottom: 30px;
 }
@@ -60,14 +57,14 @@
 }
 
 .form-group label {
-  color: #6E290E;
+  color: #6e290e;
   font-weight: 600;
   margin-bottom: 8px;
 }
 
 .form-group input {
   padding: 12px;
-  border: 1px solid #AD5C3E;
+  border: 1px solid #ad5c3e;
   border-radius: 6px;
   font-size: 14px;
 }
@@ -76,8 +73,8 @@
 .login-container button {
   width: 100%;
   padding: 13px;
-  background-color: #385C29;
-  color: #FFFFFF;
+  background-color: #385c29;
+  color: #ffffff;
   border: none;
   border-radius: 6px;
   font-size: 16px;
@@ -86,9 +83,8 @@
 }
 
 .login-container button:hover {
-  background-color: #9AA15C;
+  background-color: #9aa15c;
 }
-
 
 .form-options {
   display: flex;
@@ -109,13 +105,12 @@
 }
 
 .login-container h2 {
-  color: #6E290E;
+  color: #6e290e;
   text-align: center;
   margin-bottom: 10px;
 }
 
-
 .form-options button.selected {
-    background-color: #9AA15C;
-    color: #FFFFFF;
+  background-color: #9aa15c;
+  color: #ffffff;
 }

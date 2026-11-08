@@ -89,6 +89,7 @@ exports.postNewTrip = async (req, res, next) => {
       ],
     );
     // return success responce
+
     return res.status(201).json({
       message: "New Trip created successfully",
       id: result.insertId,
@@ -125,6 +126,7 @@ exports.getUpcomingTrips = async (req, res, next) => {
       });
     }
     // return upcoming trips
+
     res.status(200).json({
       message: "Upcoming trips retrieved successfully",
       upTrips: rows,
