@@ -1,55 +1,65 @@
-# Group1Test
+# Welcome to Tripstack!
 
-A test repo for our group 1!
+_your all-in-one web app to inspire & organise travel & holiday!_
 
-Hiya gang! This is just a React template for everyone, here's the commands to get it up & running!
+---
+
+# Setting up
+
+## Cloning
+
+Clone this repo into your preferred directory using
 
 ```
 git clone https://github.com/naz01235/TripStack-Group1.git
-npm install
-npm run dev
-npm install leaflet react-leaflet
-npm install axios
-npm install gsap @gsap/react
 ```
 
-# Here is my branch
+or fork it on GitHub and then clone your new repo's link into your preferred directory.
 
-added my branch called Patrizia where I am going to push all my work!
+If you need further instruction on how cloning works for GitHub, the TripStack team recommend learning from the source itself.
+[Click here for knowledge](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
 
-# Here is Naz's branch
+After cloning make sure to open your repo your preferred way.
 
-Hi My name is Naz!
+## The database
 
-# Here is Steph's branch
+An integral part to getting this locally hosted application running is having the developer database script running.
 
-Hellooooooo! I'm currently listening to Dive by Nirvana :P and I endeavour to code despite my melting brain lol
+This API does not have a database seed to run, but an SQL script [TripStack-DeveloperDB](./backend/database/TripStack-DeveloperDB.sql) has been provided in the backend folder. Copy and paste this into a client such as Dbeaver and execute the script.
 
-# Here is Filipa's Branch
+## First time start up
 
-Testing it out
+To make this as easy as possible, we have provided some scripts in our root folder to help you get started. Run the following:
 
-# Here is Tathiana's branch
+```
+npm install
+npm run start:first-time
+```
 
-Hi My name is Tathiana!
+This should download all packages and dependancies for both the frontend and backend.
 
-# What is TripStack app (MVP)
+## API keys
 
-TripStack is a travel research and organisation app.
+This repo uses Duffel API and requires an API key for some functionality to work. We reccomend getting yourself setup using Duffel's own guide, ["Getting Started With Flights"](https://duffel.com/docs/guides/getting-started-with-flights).
 
-It helps users collect all the information they discover while planning a trip. From Instagram, TikTok, Pinterest, websites, flight searches, hotels, restaurants, activities and personal notes. It keeps everything organiesed in one place.
+It is important to remember that API keys should be kept secret and never posted publically online, which is why we use a .env file in our backend folder.
 
-# The Product Idea
+## dotenv Enviromental Variables
 
-Most travel apps start with the itinerary. TripStack starts with the inspiration.
+Host names, databse names, API keys, usernames and log in details should never be posted publically online. We keep these hidden using enviromental variables.
 
-# The MVP should allow users to:
+In order to run this project, you will need to create a .env file called '.env'. A copy without credentials has been provided in the docs folder called ["env copy"](./docs//env%20copy). Make sure you replace the variables with the relevant information for your database and API keys.
 
-- Create a trip
-- Save travel discoveries and ideas
-- Save flight options the user is considering
-- Organise saved items into categories
-- See everything associated with a trip in one visual overview
-- Select the ideas they want to include in their trip and update
-- View selected ideas in a future itinerary
-  Testing it out
+## Running the app
+
+You should now be able to run the code using
+
+```
+npm run start:dev
+```
+
+This allow you to will run your frontend and backend server on your local host.
+
+## Using the app
+
+Head to http://localhost:5173/ on your preferred browser to start exploring Tripstack.
