@@ -72,28 +72,25 @@ export default function AllTripsCard() {
           "You don't have any trip!"
         ) : (
           <ol className="a-list">
-            {allTrips.map((trip) => {
-              return (
-                <div className="discovery-card">
+            {allTrips.map((trip) => (
+              <li key={trip.trip_id} className="discovery-card">
+                <div className="discovery-card-content">
                   <Link to={`/boards/${trip.trip_id}`}>
-                    <li key={trip.trip_id} className="discovery-card-content">
-                      <h3>{trip.destination_name}</h3>
-
-                      <p>Departure: {formatDateToUK(trip.start_date)}</p>
-                      <p>Return: {formatDateToUK(trip.end_date)}</p>
-                      <p>Description:{trip.description_text}</p>
-                      <Button
-                        type="button"
-                        className="btn"
-                        onClick={() => handleDelete(trip.trip_id)}
-                      >
-                        Delete trip
-                      </Button>
-                    </li>
+                    <h3>{trip.destination_name}</h3>
+                    <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                    <p>Return: {formatDateToUK(trip.end_date)}</p>
+                    <p>Description:{trip.description_text}</p>
                   </Link>
+                  <Button
+                    type="button"
+                    className="btn"
+                    onClick={() => handleDelete(trip.trip_id)}
+                  >
+                    Delete trip
+                  </Button>
                 </div>
-              );
-            })}
+              </li>
+            ))}
           </ol>
         ))}
     </div>

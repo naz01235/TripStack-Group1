@@ -22,7 +22,7 @@ export default function TripBoards() {
   
 
   const navigate = useNavigate();
-  const { tripId = 1 } = useParams();
+  const { tripId } = useParams();
 
   const visibleCategories = [
     "All",

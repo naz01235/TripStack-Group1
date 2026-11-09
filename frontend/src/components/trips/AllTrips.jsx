@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Button from "../../components/button/Button.jsx";
 import { formatDateToUK } from "../../utils/dateFormatter";
 import "./TripsPage.css";
+import { Link } from "react-router-dom";
 
 export default function AllTrips() {
   const [allTrips, setAllTrips] = useState([]);
@@ -74,10 +75,13 @@ export default function AllTrips() {
           <div className="discovery-cards">
             {allTrips.map((trip) => (
               <div className="discovery-card" key={trip.trip_id}>
-                <h3>{trip.destination_name}</h3>
-                <p>Departure: {formatDateToUK(trip.start_date)}</p>
-                <p>Return: {formatDateToUK(trip.end_date)}</p>
-                <p>Description:{trip.description_text}</p>
+                <Link to={`/boards/${trip.trip_id}`}>
+                  <h3>{trip.destination_name}</h3>
+                  <p>Departure: {formatDateToUK(trip.start_date)}</p>
+                  <p>Return: {formatDateToUK(trip.end_date)}</p>
+                  <p>Description:{trip.description_text}</p>
+                </Link>
+
                 <Button
                   type="button"
                   onClick={() => handleDelete(trip.trip_id)}
@@ -87,7 +91,8 @@ export default function AllTrips() {
               </div>
             ))}
           </div>
-        ))}
-    </div>
+        ))
+      }
+    </div >
   );
 }
