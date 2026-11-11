@@ -4,6 +4,7 @@ import InputBox from "../../components/inputBox/inputBox";
 import TextArea from "../../components/textArea/textArea";
 import Dropdown from "../../components/dropdown/dropDown";
 import Button from "../../components/button/Button";
+import { useParams } from "react-router-dom";
 
 const categoryOptions = [
   { label: "Dining", value: "Dining" },
@@ -17,10 +18,11 @@ const categoryOptions = [
 ];
 
 function AddDiscovery() {
+  const { tripId } = useParams();
   const [discovery, setDiscovery] = useState({
     //set the initial state of input to empty
-    trip_id: 1,
-    user_id: 1,
+    trip_id: Number(tripId),
+    user_id: Number(localStorage.getItem("userId")),
     category: "",
     title: "",
     description: "",
@@ -33,7 +35,7 @@ function AddDiscovery() {
 
     try {
       // Post request to database
-      const res = await fetch("http://localhost:3000/board_items", {
+      const res = await fetch("http://localhost:3000/api/board_items", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,8 +49,8 @@ function AddDiscovery() {
 
       // cleaning form after submission
       setDiscovery({
-        trip_id: 1,
-        user_id: 1,
+        trip_id: Number(tripId),
+        user_id: Number(localStorage.getItem("userId")),
         category: "",
         title: "",
         description: "",
@@ -69,7 +71,7 @@ function AddDiscovery() {
   };
 
   return (
-    <form className={styles.container} onSubmit={handleChange}>
+    <form className={styles.container} onSubmit={handleSubmit}>
       <div className={styles.header}>
         <h2>Create a Discovery</h2>
       </div>
@@ -151,7 +153,6 @@ function AddDiscovery() {
           onChange={handleChange}
           placeholder="Link..."
           maxLength={2048}
-          required
         />
       </div>
       {/* photos field */}
@@ -165,7 +166,6 @@ function AddDiscovery() {
           onChange={handleChange}
           placeholder="media url"
           maxLength={2048}
-          required
         />
       </div>
       <div className={styles.containerGroup}>

@@ -60,7 +60,7 @@ exports.addFlightWithDuffel = async (req, res, next) => {
         "INSERT INTO board_items (trip_id, user_id, category, title, description) VALUES (?, ?, 'Flight', ?, ?)",
         [
           tripId,
-          userId || 1,
+          userId,
           `Flight route to ${cleanDestination}`,
           mergedDescription,
         ],

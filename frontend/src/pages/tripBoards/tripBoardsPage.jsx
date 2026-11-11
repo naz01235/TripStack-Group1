@@ -19,7 +19,7 @@ export default function TripBoards() {
   const [discoveries, setDiscoveries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  
+
 
   const navigate = useNavigate();
   const { tripId } = useParams();
@@ -107,7 +107,7 @@ export default function TripBoards() {
 
       <div className="board-toolbar">
         <div className="board-toolbar-actions">
-          <Button onClick={() => navigate("/boards/addstack")}>
+          <Button onClick={() => navigate(`/boards/addstack/${tripId}`)}>
             Add Discovery
           </Button>
 
@@ -134,7 +134,7 @@ export default function TripBoards() {
         >
           <Filter size={24} />
         </button>
-        
+
       </section>
       {showMoreFilters && (
         <div className="more-filters">
@@ -145,7 +145,7 @@ export default function TripBoards() {
               active={selectedCategory === category}
               onClick={() => {
                 setSelectedCategory(category);
-               
+
               }}
             >
               {category}
@@ -164,6 +164,7 @@ export default function TripBoards() {
       <AddFlightModal
         isOpen={isFlightModalOpen}
         onClose={() => setIsFlightModalOpen(false)}
+        tripId={tripId}
       />
     </>
   );

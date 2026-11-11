@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 
 function GetDiscovery() {
   const [discovery, setDiscovery] = useState([]);
 
-  const userId = 1; // this is just an example till we receive these parameter as props
-  const tripId = 1;
+  const userId = localStorage.getItem("userId"); // this is just an example till we receive these parameter as props
+  const tripId = useParams();
 
   useEffect(() => {
     const getData = async () => {
