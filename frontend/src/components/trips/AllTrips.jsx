@@ -75,7 +75,11 @@ export default function AllTrips() {
           <div className="discovery-cards">
             {allTrips.map((trip) => (
               <div className="discovery-card" key={trip.trip_id}>
-                <Link to={`/boards/${trip.trip_id}`}>
+
+                <Link
+                  style={{ textDecoration: "none" }}
+                  to={`/boards/${trip.trip_id}`}
+                >
                   <h3>{trip.destination_name}</h3>
                   <p>Departure: {formatDateToUK(trip.start_date)}</p>
                   <p>Return: {formatDateToUK(trip.end_date)}</p>
