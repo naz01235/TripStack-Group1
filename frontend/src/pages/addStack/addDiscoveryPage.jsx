@@ -19,8 +19,8 @@ const categoryOptions = [
 function AddDiscovery() {
   const [discovery, setDiscovery] = useState({
     //set the initial state of input to empty
-    trip_id: "",
-    user_id: "",
+    trip_id: 1,
+    user_id: 1,
     category: "",
     title: "",
     description: "",
@@ -47,8 +47,8 @@ function AddDiscovery() {
 
       // cleaning form after submission
       setDiscovery({
-        trip_id: "",
-        user_id: "",
+        trip_id: 1,
+        user_id: 1,
         category: "",
         title: "",
         description: "",
@@ -75,7 +75,7 @@ function AddDiscovery() {
       </div>
       {/* trip id field */}
       <div className={styles.containerGroup}>
-        <InputBox
+        {/* <InputBox
           label="Trip Id"
           type="number"
           id="trip_id"
@@ -85,12 +85,12 @@ function AddDiscovery() {
           placeholder="trip Id"
           maxLength={9}
           required
-        />
+        /> */}
       </div>
 
       {/* user id field */}
       <div className={styles.containerGroup}>
-        <InputBox
+        {/* <InputBox
           label="User Id"
           type="number"
           id="user_id"
@@ -100,7 +100,7 @@ function AddDiscovery() {
           placeholder="user Id"
           maxLength={9}
           required
-        />
+        /> */}
       </div>
       {/* category field */}
       <div className={styles.containerGroup}>
