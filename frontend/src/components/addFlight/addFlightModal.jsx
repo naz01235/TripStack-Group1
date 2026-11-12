@@ -9,17 +9,19 @@ import AirportInput from "../../components/airportInput/airportInput";
 import { playModalEntrance, playModalExit } from "../../utils/modalAnimation";
 import { useGSAP } from "@gsap/react";
 
+const startFormData = {
+  departureDate: "",
+  returnDate: "",
+  originCode: "",
+  destinationCode: "",
+  price: "",
+  notes: "",
+};
+
 export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   const { tripId } = useParams();
 
-  const [formData, setFormData] = useState({
-    departureDate: "",
-    returnDate: "",
-    originCode: "",
-    destinationCode: "",
-    price: "",
-    notes: "",
-  });
+  const [formData, setFormData] = useState(startFormData);
 
   const [isSaving, setIsSaving] = useState(false);
 
@@ -33,6 +35,7 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
   }, [isOpen]);
 
   const handleAnimateClose = () => {
+    setFormData(startFormData);
     playModalExit(backdropRef.current, modalRef.current, onClose);
   };
 
@@ -77,7 +80,8 @@ export default function AddFlightModal({ isOpen, onClose, onFlightSaved }) {
       );
 
       if (response.ok) {
-        if (onFlightSaved) onFlightSaved();
+        setFormData(startFormData);
+        if (onFlightSaved) await onFlightSaved();
         handleAnimateClose();
       }
     } catch (err) {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Filter } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../components/button/Button";
@@ -8,8 +8,17 @@ import { formatDateToText } from "../../utils/dateFormatter";
 import AddFlightModal from "../../components/addFlight/addFlightModal";
 import "./tripBoardsPage.css";
 
-const categories = ['All', 'Dining', 'Activity', 'Accommodation', 'Flight', 'Transport', 'Note', 'Link', 'Image'];
-
+const categories = [
+  "All",
+  "Dining",
+  "Activity",
+  "Accommodation",
+  "Flight",
+  "Transport",
+  "Note",
+  "Link",
+  "Image",
+];
 
 export default function TripBoards() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -20,7 +29,6 @@ export default function TripBoards() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-
   const navigate = useNavigate();
   const { tripId } = useParams();
 
@@ -29,45 +37,40 @@ export default function TripBoards() {
     "Dining",
     "Activity",
     "Accommodation",
-    "Flight"
+    "Flight",
   ];
 
-  const additionalCategories = [
-    "Transport",
-    "Note",
-    "Link",
-    "Image"
-  ];
+  const additionalCategories = ["Transport", "Note", "Link", "Image"];
 
   // Get the trip board information from the backend
-  useEffect(() => {
-    async function loadBoard() {
-      if (!tripId || tripId === "undefined") {
-        return;
-      }
-
-      try {
-        const res = await fetch(
-          "http://localhost:3000/api/trips/" + tripId + "/board",
-        );
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          throw new Error(data.message || "Could not load the board");
-        }
-
-        setTrip(data.trip);
-        setDiscoveries(data.items);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
+  const loadBoard = useCallback(async () => {
+    if (!tripId || tripId === "undefined") {
+      return;
     }
 
-    loadBoard();
+    try {
+      const res = await fetch(
+        "http://localhost:3000/api/trips/" + tripId + "/board",
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Could not load the board");
+      }
+
+      setTrip(data.trip);
+      setDiscoveries(data.items);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
   }, [tripId]);
+
+  useEffect(() => {
+    loadBoard();
+  }, [loadBoard]);
 
   // Choose which cards to show
   let visibleDiscoveries = [];
@@ -115,7 +118,10 @@ export default function TripBoards() {
         </div>
       </div>
 
-      <section className="discovery-filters" aria-label="Filter discoveries by category">
+      <section
+        className="discovery-filters"
+        aria-label="Filter discoveries by category"
+      >
         {visibleCategories.map((category) => (
           <FilterButton
             key={category}
@@ -134,24 +140,20 @@ export default function TripBoards() {
         >
           <Filter size={24} />
         </button>
-
       </section>
       {showMoreFilters && (
         <div className="more-filters">
-
           {additionalCategories.map((category) => (
             <FilterButton
               key={category}
               active={selectedCategory === category}
               onClick={() => {
                 setSelectedCategory(category);
-
               }}
             >
               {category}
             </FilterButton>
           ))}
-
         </div>
       )}
 
@@ -164,6 +166,7 @@ export default function TripBoards() {
       <AddFlightModal
         isOpen={isFlightModalOpen}
         onClose={() => setIsFlightModalOpen(false)}
+        onFlightSaved={loadBoard}
         tripId={tripId}
       />
     </>
