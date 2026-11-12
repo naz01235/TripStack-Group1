@@ -9,7 +9,7 @@ exports.getMapMarkers = async (req, res, next) => {
       `SELECT marker_id, place_name, latitude, longitude, osm_type, osm_id
              FROM map_markers
              WHERE user_id = ?`,
-      [req.query.userId],
+      [req.query.userId, req.query.tripId],
     );
 
     const mapMarkers = markers.map((marker) => ({
@@ -30,6 +30,7 @@ exports.getMapMarkers = async (req, res, next) => {
 
 exports.saveMapMarkers = async (req, res, next) => {
   const { markers } = req.body;
+  const tripId = 1;
 
   const validation = validateMarkerData(markers);
   if (!validation.isValid) {
@@ -43,7 +44,7 @@ exports.saveMapMarkers = async (req, res, next) => {
 
     await connection.query(
       `DELETE FROM map_markers WHERE user_id = ? AND trip_id = ?`,
-      [req.body.userId, req.body.tripId],
+      [req.body.userId, tripId],
     );
 
     for (const marker of markers) {

@@ -32,7 +32,7 @@ export default function Home() {
           </p>
         </main>
         <section className="map-wrapper">
-          <MapView />
+          <MapView tripId={1} />
         </section>
       </div>
     </div>

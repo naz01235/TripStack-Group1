@@ -1,6 +1,6 @@
 function validateMarkerData(markers) {
   if (!Array.isArray(markers)) {
-    return { isValidate: false, error: "Markers required to be an array" };
+    return { isValid: false, error: "Markers required to be an array" };
   }
 
   for (const marker of markers) {
@@ -16,6 +16,7 @@ function validateMarkerData(markers) {
       Number(longitude) > 180
     ) {
       return res.status(400).send({
+        isValid: false,
         error: "Marker data not valid",
       });
     }

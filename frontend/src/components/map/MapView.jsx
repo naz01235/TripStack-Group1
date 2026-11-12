@@ -102,18 +102,17 @@ export default function MapView({ tripId }) {
   }
 
   async function saveMap() {
-    const userId = localStorage.getItem("userId");
     try {
       const response = await fetch(
-        `http://localhost:3000/api/map/markers?userId=${userId}`,
+        `http://localhost:3000/api/map/markers?userId=${userId}&tripId=${tripId}`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            userId: localStorage.getItem("userId"),
-            tripId: localStorage.getItem("tripId"),
+            userId: userId,
+            tripId: tripId,
             markers: markers,
           }),
         },
